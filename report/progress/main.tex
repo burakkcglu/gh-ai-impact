@@ -43,12 +43,15 @@ These items are defined but have no results yet. (1)~Manual labelling of a large
 
 \section{Planned Work}
 \begin{itemize}
-\item Spark: a cluster run with 2 and 4 workers, machine types, 8 workers, smaller time spans (1 and 6 months), a Pandas baseline, and peak memory and cost.
-\item Opus 4.6 (5 Feb 2026) and Opus 5.5 (22 Sep 2026)~\cite{opus46,opus55}: GH Archive has trimmed payloads in this period, so we will use the remaining fields (agent PR share) and \texttt{git log} trends in selected repositories.
-\item Control repositories (Wine, Gentoo and at least one comparable open repository), with monthly commits and trailer counts.
-\item Ablation results, language breakdown, and the final report.
+\item \textbf{Cluster.} Nodes, worker nodes and machine types are not measured yet. We plan 2, 4 and 8 workers and two machine types on the same job, with time, shuffle volume, peak memory and cost. Locally we add 1 and 6 months and a Pandas baseline.
+\item \textbf{Control repositories.} Monthly commits, message style and trailer counts from \texttt{git log} for Wine, Gentoo and at least one comparable repository without such a policy.
+\item \textbf{Ablation.} Both scenarios from Section~III on the existing Parquet data.
+\item \textbf{Opus 4.6 (5 Feb 2026) and Opus 5.5 (22 Sep 2026)}~\cite{opus46,opus55}. GH Archive payloads are trimmed in this period, so we use agent PR share and \texttt{git log} trends in selected repositories.
+\item \textbf{Signals.} About 100 items per signal type, labelled by two members separately, with agreement reported. PR signals will be split into certain (agent account), likely (branch prefix) and unknown.
+\item \textbf{Sampling.} Two or three days per month and bootstrap intervals, since one day of six hours gives no error estimate. We will look for single accounts behind the unexplained spikes, and for script accounts without \texttt{[bot]} in their name, which now count as human.
+\item \textbf{Language breakdown} and the final report.
 \end{itemize}
-Schedule: cluster runs first, then control repositories and ablation, then the Opus analysis and language breakdown, and the final report last.
+Order: cluster runs, control repositories and ablation, Opus analysis, then larger samples, language breakdown and the final report.
 
 \begin{thebibliography}{9}
 \footnotesize
