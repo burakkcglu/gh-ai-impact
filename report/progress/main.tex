@@ -1,0 +1,63 @@
+\documentclass[conference]{IEEEtran}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{graphicx,booktabs,url}
+\usepackage[font=footnotesize]{caption}
+\hyphenation{time-stamp}
+\begin{document}
+\title{Public GitHub Activity Around the Release of AI Coding Tools: Progress Report}
+\author{\IEEEauthorblockN{Muhammed Hasan Bilal Cebeci}\IEEEauthorblockA{150220339\\YZV411E, Istanbul Technical University}
+\and\IEEEauthorblockN{Mehmet Burak Ko\c{c}o\u{g}lu}\IEEEauthorblockA{150220738\\YZV411E, Istanbul Technical University}
+\and\IEEEauthorblockN{Muhammet Ahmet Saydam}\IEEEauthorblockA{150230720\\YZV411E, Istanbul Technical University}}
+\maketitle
+
+\section{Introduction}
+We study how public GitHub activity changed around the release of AI coding tools, and how often AI traces appear in commits and pull requests (PRs). The study is descriptive: we report associations with release dates, not causes. After the proposal feedback we added an ablation, a control group of repositories that restrict AI code, two more milestones (Claude Opus 4.6 and 5.5), and a wider set of Spark comparisons.
+
+\section{Completed Work}
+\textbf{Data.} The source is GH Archive~\cite{gharchive}. We sample the second Wednesday of each month, 12--17 UTC, from January 2021 to September 2025: 342 hourly files, 36.4~GB compressed. A PySpark~\cite{spark} job keeps Push, PullRequest, Create and Issues events and writes Parquet, partitioned by year and month (8.5~GB: 54.6~million events and 57.2~million commits). The job took 9.4~minutes on one machine (Intel i5-10500H, 6 cores, 14~GiB RAM, Spark 4.1.4). Row counts match an independent count for 12 sample files, and 20 of 20 sampled events match the raw JSON.
+
+\textbf{Two data problems.} We checked them on our own files.
+(1)~From 24 May 2025 GH Archive misses many events~\cite{gh310}. At 15 UTC on Wednesdays, the mean event count fell from 267{,}963 (14 and 21 May) to 161{,}173 (28 May and 11 June), a change of $-39.9\%$ (two files per side). The share of closed PRs that were merged stayed close (81.1\%, 81.1\% before; 80.5\%, 82.5\% after). We therefore report absolute counts only until April 2025 and use ratios until September 2025.
+(2)~GitHub trimmed event payloads in October 2025~\cite{ghtrim}. The fields needed for commit messages, merge status, PR size and language have 91--100\% coverage on 8 October and 0\% on 15 October. Push size and repository-creation events are also gone (Table~\ref{tab:fields}). Branch names and account names remain, so agent PR shares can still be measured after this date.
+
+\textbf{AI signals.} We flag commits with co-author trailers or tool signatures, and PRs by branch prefix or agent account. They miss AI use that leaves no mark, and branch names can also be used by people. Inspection of sampled matches showed that human first names and a release bot were matched as tools, so we narrowed those rules. One team member labelled 25 items: one per signal type and tool, plus 8 unflagged commits. All 8 flagged commits and all 4 agent-account PRs were judged AI. Of 5 branch-prefix PRs, the 2 from agent accounts were judged AI and the 3 from human accounts were not. None of the 8 unflagged commits was. The sample is small and stratified, so it is not a precision estimate. A check on commits before November~2022 then showed 58 false Devin matches, so we narrowed that rule too. On 10 September 2025, 4{,}194 of 714{,}499 commits carry a trailer (0.59\%), and 4{,}716 more have no trailer but an AI tool as commit author. Trailers alone therefore miss many AI commits, so we report both.
+
+\textbf{First results.} From the first half of 2021 to February--April 2025 the index for human accounts rose to 175 (pushes), 157 (PRs opened) and 156 (new repositories). October 2021 is excluded because its source files hold only about 20\% of the median event count. We do not explain the spikes in late 2022 (new repositories) and early 2024 (pushes). Human merge rate moved from 84.7\% (Jan--Jun 2021) to 82.0\% (Jun--Sep 2025). Agent PRs (by account or branch) were merged in 91.3\% of closed cases. The share of opened PRs with an agent signal was 0.10\% on 14 May 2025, 8.1\% on 11 June and 6.7\% in September; 2{,}845 of the 2{,}973 in June use \texttt{codex/} branches. The Codex and Copilot agent launches (16 and 19 May) and the data loss (24 May) fall within eight days, so a share reduces but does not remove the overlap. In one sample hour on 21 May, before the loss, 306 of 9{,}551 opened PRs (3.2\%) used \texttt{codex/} branches; the same hour had none on 14 May and 1.1\% on 28 May. The rise therefore starts before the loss, but single hours are noisy. These shares rest mostly on branch names used by human accounts, which the labels above question. Counting agent accounts only gives a lower bound: 0.10\% in May, 0.28\% in June and 1.5\% in September. Commits with an AI trailer rose from 0.05\% (May) to 0.59\% (September), and with AI author names from 0.30\% to 1.25\%. With the final rules, 5 of 13.2~million commits before November 2022 are flagged and no PRs. On 10 September 2025 the trailers are mostly Claude (3{,}285), then Copilot (688), Gemini (119), aider (64), Cursor (61) and Devin (28); agent PRs are Codex (2{,}004), Copilot (603), Cursor (253), Jules (60), Claude (55) and Devin (13). Around ChatGPT ($\pm$6 months) human pushes and opened PRs rose 15.4\% and 16.9\%; around GPT-4 they fell 7.7\% and 5.3\%. These windows overlap and are not read as effects. Fig.~\ref{fig:trend} shows the series.
+
+\input{fields_table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/fig_trends.pdf}
+\caption{Top: human accounts, sample counts, indexed (bot accounts removed). Bottom: shares of AI signals (PR signal: agent branch prefix or account). Dashed lines are milestones, numbered: 1 Copilot preview, 2 Copilot GA, 3 ChatGPT (secondary source), 4 GPT-4, 5 Claude Code preview, 6 Codex, 7 Copilot coding agent, 8 Claude Code GA. Dotted red line: 24 May 2025 data loss.}
+\label{fig:trend}
+\end{figure}
+
+\textbf{Spark experiments.} All runs use one machine, three repetitions, and the median (Table~\ref{tab:bench}). Input is 2024 (12 months of Parquet) for the first three rows, and the six raw files of June 2024 for caching, cores and plain Python. Repartitioning to 512 is slower than 8--128 (9.1 s against 6.0--6.6 s). Shuffle partition counts and AQE change little at this size (2.4--2.8 s). Caching reduces four repeated queries on raw JSON from 16.1 s to 8.0 s. Going from 1 to 8 cores reduces the read from 17.5 s to 4.0 s (4.3 times); gzip files cannot be split, so six files allow at most six parallel tasks. The plain Python baseline took 38.4 s, but it parses every full JSON record while Spark reads only the needed fields, so it is not a like-for-like comparison; a Pandas baseline is still to do. All runs use a single physical machine.
+
+\input{bench_table}
+
+\section{Ongoing Work}
+These items are defined but have no results yet. (1)~Manual labelling of a larger sample, with more than one labeller, to report precision. (2)~Ablation: we compare trailer-flagged commits with all other commits (message length, \texttt{feat:}/\texttt{fix:} prefix, bullet use, multi-line share) under two scenarios: only flagged activity counts as AI (lower bound), or all activity after a threshold date counts as AI-exposed (upper bound). (3)~Control repositories: Wine is developed on its own GitLab, so we use git history instead of events. We have not yet checked the AI policy text of Wine beyond a search result. The Gentoo Council voted on 14 April 2024 to forbid AI-assisted contributions~\cite{gentoo}. We have not verified dates or policies for QEMU and NetBSD, and they are not used until we do.
+
+\section{Planned Work}
+\begin{itemize}
+\item Spark: a cluster run with 2 and 4 workers, machine types, 8 workers, smaller time spans (1 and 6 months), a Pandas baseline, and peak memory and cost.
+\item Opus 4.6 (5 Feb 2026) and Opus 5.5 (22 Sep 2026)~\cite{opus46,opus55}: GH Archive has trimmed payloads in this period, so we will use the remaining fields (agent PR share) and \texttt{git log} trends in selected repositories.
+\item Control repositories (Wine, Gentoo and at least one comparable open repository), with monthly commits and trailer counts.
+\item Ablation results, language breakdown, and the final report.
+\end{itemize}
+Schedule: cluster runs first, then control repositories and ablation, then the Opus analysis and language breakdown, and the final report last.
+
+\begin{thebibliography}{9}
+\footnotesize
+\bibitem{gharchive} I. Grigorik, ``GH Archive,'' \url{https://www.gharchive.org/}.
+\bibitem{spark} M. Zaharia \emph{et al.}, ``Apache Spark: a unified engine for big data processing,'' \emph{Commun. ACM}, vol.~59, no.~11, 2016.
+\bibitem{gh310} GH Archive issue 310, \url{https://github.com/igrigorik/gharchive.org/issues/310}.
+\bibitem{ghtrim} GitHub Changelog, ``Upcoming changes to GitHub Events API payloads,'' Aug. 2025.
+\bibitem{gentoo} Gentoo, ``Council AI policy,'' \url{https://wiki.gentoo.org/wiki/Project:Council/AI_policy}.
+\bibitem{opus46} Anthropic, ``Claude Opus 4.6,'' Feb. 2026, \url{https://www.anthropic.com/news/claude-opus-4-6}.
+\bibitem{opus55} Anthropic, ``Introducing Claude Opus 5.5,'' Sep. 2026.
+\end{thebibliography}
+\end{document}

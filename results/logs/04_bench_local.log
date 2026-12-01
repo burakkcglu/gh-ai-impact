@@ -1,0 +1,39 @@
+WARNING: Using incubator modules: jdk.incubator.vector
+Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
+Setting default log level to "WARN".
+To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+26/12/01 22:13:11 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+{'year': 2024, 'repartition': 8, 'median_s': 6.33, 'min_s': 6.07, 'max_s': 6.86, 'shuffle_read_mb': 614.3, 'shuffle_write_mb': 614.3, 'cpu': 'x86_64', 'threads': '12', 'ram_gb': '16.1', 'spark': '4.1.4'}
+{'year': 2024, 'repartition': 32, 'median_s': 6.02, 'min_s': 5.97, 'max_s': 6.28, 'shuffle_read_mb': 724.9, 'shuffle_write_mb': 724.9, 'cpu': 'x86_64', 'threads': '12', 'ram_gb': '16.1', 'spark': '4.1.4'}
+{'year': 2024, 'repartition': 128, 'median_s': 6.55, 'min_s': 6.5, 'max_s': 6.69, 'shuffle_read_mb': 795.5, 'shuffle_write_mb': 795.5, 'cpu': 'x86_64', 'threads': '12', 'ram_gb': '16.1', 'spark': '4.1.4'}
+{'year': 2024, 'repartition': 512, 'median_s': 9.1, 'min_s': 8.88, 'max_s': 9.13, 'shuffle_read_mb': 881.0, 'shuffle_write_mb': 881.0, 'cpu': 'x86_64', 'threads': '12', 'ram_gb': '16.1', 'spark': '4.1.4'}
+WARNING: Using incubator modules: jdk.incubator.vector
+Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
+Setting default log level to "WARN".
+To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+26/12/01 22:15:16 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+{'year': 2024, 'aqe': 'true', 'shuffle_partitions': 50, 'median_s': 2.5, 'min_s': 2.38, 'max_s': 2.87, 'shuffle_read_mb': 159.2, 'shuffle_write_mb': 159.2, 'cpu': 'x86_64', 'threads': '12', 'ram_gb': '16.1', 'spark': '4.1.4'}
+{'year': 2024, 'aqe': 'true', 'shuffle_partitions': 200, 'median_s': 2.51, 'min_s': 2.43, 'max_s': 2.65, 'shuffle_read_mb': 160.2, 'shuffle_write_mb': 160.2, 'cpu': 'x86_64', 'threads': '12', 'ram_gb': '16.1', 'spark': '4.1.4'}
+{'year': 2024, 'aqe': 'true', 'shuffle_partitions': 800, 'median_s': 2.45, 'min_s': 2.39, 'max_s': 2.63, 'shuffle_read_mb': 161.4, 'shuffle_write_mb': 161.4, 'cpu': 'x86_64', 'threads': '12', 'ram_gb': '16.1', 'spark': '4.1.4'}
+{'year': 2024, 'aqe': 'false', 'shuffle_partitions': 50, 'median_s': 2.45, 'min_s': 2.34, 'max_s': 2.57, 'shuffle_read_mb': 159.2, 'shuffle_write_mb': 159.2, 'cpu': 'x86_64', 'threads': '12', 'ram_gb': '16.1', 'spark': '4.1.4'}
+{'year': 2024, 'aqe': 'false', 'shuffle_partitions': 200, 'median_s': 2.42, 'min_s': 2.39, 'max_s': 2.54, 'shuffle_read_mb': 160.2, 'shuffle_write_mb': 160.2, 'cpu': 'x86_64', 'threads': '12', 'ram_gb': '16.1', 'spark': '4.1.4'}
+{'year': 2024, 'aqe': 'false', 'shuffle_partitions': 800, 'median_s': 2.84, 'min_s': 2.73, 'max_s': 3.12, 'shuffle_read_mb': 161.4, 'shuffle_write_mb': 161.4, 'cpu': 'x86_64', 'threads': '12', 'ram_gb': '16.1', 'spark': '4.1.4'}
+WARNING: Using incubator modules: jdk.incubator.vector
+Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
+Setting default log level to "WARN".
+To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+26/12/01 22:16:28 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+{'month': '2024-06', 'mode': 'none', 'files': 6, 'queries': 4, 'median_s': 16.11, 'min_s': 16.05, 'max_s': 16.62, 'shuffle_read_mb': 0.0, 'shuffle_write_mb': 0.0, 'cpu': 'x86_64', 'threads': '12', 'ram_gb': '16.1', 'spark': '4.1.4'}
+26/12/01 22:17:41 WARN SparkStringUtils: Truncated the string representation of a plan since it was too large. This behavior can be adjusted by setting 'spark.sql.debug.maxToStringFields'.
+{'month': '2024-06', 'mode': 'cache', 'files': 6, 'queries': 4, 'median_s': 7.99, 'min_s': 7.92, 'max_s': 8.27, 'shuffle_read_mb': 0.0, 'shuffle_write_mb': 0.0, 'cpu': 'x86_64', 'threads': '12', 'ram_gb': '16.1', 'spark': '4.1.4'}
+{'month': '2024-06', 'mode': 'disk_only', 'files': 6, 'queries': 4, 'median_s': 8.18, 'min_s': 7.84, 'max_s': 10.54, 'shuffle_read_mb': 0.0, 'shuffle_write_mb': 0.0, 'cpu': 'x86_64', 'threads': '12', 'ram_gb': '16.1', 'spark': '4.1.4'}
+WARNING: Using incubator modules: jdk.incubator.vector
+Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
+Setting default log level to "WARN".
+To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+26/12/01 22:18:53 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+{'engine': 'spark', 'month': '2024-06', 'cores': 1, 'files': 6, 'median_s': 17.46, 'min_s': 17.05, 'max_s': 19.65, 'shuffle_read_mb': 0.0, 'shuffle_write_mb': 0.0, 'cpu': 'x86_64', 'threads': '12', 'ram_gb': '16.1', 'spark': '4.1.4'}
+{'engine': 'spark', 'month': '2024-06', 'cores': 2, 'files': 6, 'median_s': 9.12, 'min_s': 8.88, 'max_s': 9.16, 'shuffle_read_mb': 0.0, 'shuffle_write_mb': 0.0, 'cpu': 'x86_64', 'threads': '12', 'ram_gb': '16.1', 'spark': '4.1.4'}
+{'engine': 'spark', 'month': '2024-06', 'cores': 4, 'files': 6, 'median_s': 6.23, 'min_s': 6.17, 'max_s': 6.46, 'shuffle_read_mb': 0.0, 'shuffle_write_mb': 0.0, 'cpu': 'x86_64', 'threads': '12', 'ram_gb': '16.1', 'spark': '4.1.4'}
+{'engine': 'spark', 'month': '2024-06', 'cores': 8, 'files': 6, 'median_s': 4.02, 'min_s': 3.81, 'max_s': 4.09, 'shuffle_read_mb': 0.0, 'shuffle_write_mb': 0.0, 'cpu': 'x86_64', 'threads': '12', 'ram_gb': '16.1', 'spark': '4.1.4'}
+{'engine': 'python_single', 'month': '2024-06', 'cores': 1, 'files': 6, 'median_s': 38.36, 'min_s': 38.22, 'max_s': 38.71, 'shuffle_read_mb': 0.0, 'shuffle_write_mb': 0.0, 'cpu': 'x86_64', 'threads': '12', 'ram_gb': '16.1', 'spark': '4.1.4'}

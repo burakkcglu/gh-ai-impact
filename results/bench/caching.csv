@@ -1,0 +1,4 @@
+month,mode,files,queries,median_s,min_s,max_s,shuffle_read_mb,shuffle_write_mb,cpu,threads,ram_gb,spark
+2024-06,none,6,4,16.11,16.05,16.62,0.0,0.0,x86_64,12,16.1,4.1.4
+2024-06,cache,6,4,7.99,7.92,8.27,0.0,0.0,x86_64,12,16.1,4.1.4
+2024-06,disk_only,6,4,8.18,7.84,10.54,0.0,0.0,x86_64,12,16.1,4.1.4

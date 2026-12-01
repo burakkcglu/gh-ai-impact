@@ -1,0 +1,12 @@
+period,signal,unit,total,flagged
+< 2022-11-01,claude,commit,13211965,3
+< 2022-11-01,copilot,commit,13211965,0
+< 2022-11-01,cursor,commit,13211965,0
+< 2022-11-01,codex,commit,13211965,0
+< 2022-11-01,devin,commit,13211965,0
+< 2022-11-01,gemini,commit,13211965,2
+< 2022-11-01,jules,commit,13211965,0
+< 2022-11-01,aider,commit,13211965,0
+< 2022-11-01,author_signal,commit,13211965,0
+< 2022-11-01,pr_branch_prefix,pr_opened,1229475,0
+< 2022-11-01,pr_agent_login,pr_opened,1229475,0

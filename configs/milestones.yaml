@@ -1,0 +1,16 @@
+# date: YYYY-MM-DD (gün) veya YYYY-MM (ay).
+# verified: true = resmi kaynaktan kontrol edildi (2026-12-01 web araması). secondary = yalnız ikincil kaynak.
+# verified: false olanlar rapora girmez.
+milestones:
+  - {label: "Copilot technical preview", short: "Copilot preview", date: "2021-06-29", verified: true, source: "https://github.blog/news-insights/product-news/introducing-github-copilot-ai-pair-programmer/"}
+  - {label: "Copilot GA", short: "Copilot GA", date: "2022-06-21", verified: true, source: "https://github.blog/2022-06-21-github-copilot-is-generally-available-to-all-developers/"}
+  - {label: "ChatGPT", short: "ChatGPT", date: "2022-11-30", verified: secondary, source: "https://en.wikipedia.org/wiki/ChatGPT"}
+  - {label: "GPT-4", short: "GPT-4", date: "2023-03-14", verified: true, source: "https://openai.com/index/gpt-4/"}
+  - {label: "Cursor", short: "Cursor", date: "2023-03", verified: false, source: null}
+  - {label: "Copilot agent mode", short: "Copilot agent mode", date: "2025-02-06", verified: false, source: null}
+  - {label: "Claude Code research preview", short: "Claude Code preview", date: "2025-02-24", verified: true, source: "https://www.anthropic.com/news/models"}
+  - {label: "Codex cloud agent", short: "Codex agent", date: "2025-05-16", verified: true, source: "https://openai.com/index/introducing-codex/"}
+  - {label: "Copilot coding agent", short: "Copilot coding agent", date: "2025-05-19", verified: true, source: "https://github.blog/changelog/2025-05-19-github-copilot-coding-agent-in-public-preview/"}
+  - {label: "Claude Code GA", short: "Claude Code GA", date: "2025-05-22", verified: true, source: "https://www.anthropic.com/news/claude-4"}
+  - {label: "Opus 4.6", short: "Opus 4.6", date: "2026-02-05", verified: true, source: "https://www.anthropic.com/news/claude-opus-4-6"}
+  - {label: "Opus 5.5", short: "Opus 5.5", date: "2026-09-22", verified: true, source: "https://www.anthropic.com/claude-opus-5-5"}

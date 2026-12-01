@@ -1,0 +1,21 @@
+# Örnekleme kuralı. Kod bu değerleri buradan okur.
+start_month: "2021-01"
+end_month: "2025-09"        # dahil; 57 ay
+weekday: wednesday
+nth_weekday: 2
+hours_utc: [12, 13, 14, 15, 16, 17]
+exclude_dates:
+  - "2025-09-08"            # GitHub payload kırpma testi. Not: Pazartesi; 2. Çarşamba kuralına zaten girmez.
+url_template: "https://data.gharchive.org/{date}-{hour}.json.gz"   # saat başında sıfır yok
+expected_files: 342
+breaks:
+  event_loss_start: "2025-05-24"      # mutlak sayılar Nisan 2025'te biter
+  payload_trim_start: "2025-10-09"    # GH Archive'da kırpılmış şema
+report_windows:
+  absolute_end: "2025-04"
+  ratio_end: "2025-09"
+# Commit sayısı: push başına min(distinct_size, cap). Gerekçe: results/tables/push_size_check.csv
+push_commit_cap: 1000
+# Kaynak dosyaları ~20 MB (diğer aylar ~80 MB): 2021-10-13'ün olay sayısı medyanın ~%20'si (full_coverage.csv).
+# Mutlak sayılardan çıkarılır; oranlar etkilenmez diye varsayılır ama ayrıca doğrulanmadı.
+exclude_months_absolute: ["2021-10"]

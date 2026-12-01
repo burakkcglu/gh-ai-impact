@@ -1,0 +1,22 @@
+milestone,month,metric,pre6_mean,post6_mean,change_pct
+Copilot GA,2022-06,pushes_human,432564,498639.833,15.3
+Copilot GA,2022-06,prs_opened_human,27471.333,31754.833,15.6
+Copilot GA,2022-06,new_repos_human,42557.667,53299.667,25.2
+Copilot GA,2022-06,merge_rate_human_pct,84.323,84.358,0.0
+Copilot GA,2022-06,trailer_pct,0.0,0.0,
+Copilot GA,2022-06,pr_agent_pct,0.0,0.0,
+ChatGPT,2022-11,pushes_human,455864.5,526229.167,15.4
+ChatGPT,2022-11,prs_opened_human,28612.333,33461.5,16.9
+ChatGPT,2022-11,new_repos_human,48949.5,50655,3.5
+ChatGPT,2022-11,merge_rate_human_pct,84.865,84.723,-0.2
+ChatGPT,2022-11,trailer_pct,0.0,0.0,
+ChatGPT,2022-11,pr_agent_pct,0.0,0.0,
+GPT-4,2023-03,pushes_human,528291.167,487529.667,-7.7
+GPT-4,2023-03,prs_opened_human,33785.667,31995.333,-5.3
+GPT-4,2023-03,new_repos_human,56374.833,49717.833,-11.8
+GPT-4,2023-03,merge_rate_human_pct,84.143,85.26,1.3
+GPT-4,2023-03,trailer_pct,0.0,0.001,
+GPT-4,2023-03,pr_agent_pct,0.0,0.0,
+Claude Code research preview,2025-02,merge_rate_human_pct,82.532,81.488,-1.3
+Claude Code research preview,2025-02,trailer_pct,0.002,0.221,11530.7
+Claude Code research preview,2025-02,pr_agent_pct,0.027,3.834,14134.9

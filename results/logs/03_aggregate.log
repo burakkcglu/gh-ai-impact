@@ -1,0 +1,27 @@
+WARNING: Using incubator modules: jdk.incubator.vector
+Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
+Setting default log level to "WARN".
+To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+26/12/01 22:10:26 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+eksik dosya: []
+medyan olay/dosya: 155868 | medyanın %40'ından düşük: [('2021-10-13-12', 32375), ('2021-10-13-13', 30527), ('2021-10-13-14', 29884), ('2021-10-13-15', 29019), ('2021-10-13-16', 30259), ('2021-10-13-17', 29589)]
+örneklem dışı saatler: []
+olay satırı: 54611006 | tekrar id: 1883 | commit satırı: 57241098
+null > %1 (pr_language hariç): []
+placebo claude 3 / 13211965
+placebo copilot 0 / 13211965
+placebo cursor 0 / 13211965
+placebo codex 0 / 13211965
+placebo devin 0 / 13211965
+placebo gemini 2 / 13211965
+placebo jules 0 / 13211965
+placebo aider 0 / 13211965
+placebo author_signal 0 / 13211965
+placebo pr_branch_prefix 0 / 1229475
+placebo pr_agent_login 0 / 1229475
+WARNING: Using incubator modules: jdk.incubator.vector
+Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
+Setting default log level to "WARN".
+To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+26/12/01 22:11:33 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+scripts/03_aggregate.sh  5.71s user 0.40s system 3% cpu 2:39.43 total

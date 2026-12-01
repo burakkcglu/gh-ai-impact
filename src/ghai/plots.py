@@ -1,0 +1,110 @@
+"""Rapor figürleri (tek sütun, 3.5 inç, font >= 8 pt).
+
+Kullanım: python -m ghai.plots [--tables results/tables] [--out results/figures]
+Çıktı: fig_trends.pdf (a: insan hesaplarının aktivitesi endeksli, b: AI payları), fig_bench.pdf (bench CSV'leri varsa)
+"""
+from __future__ import annotations
+
+import argparse
+import csv
+from collections import defaultdict
+from datetime import date
+from pathlib import Path
+
+import matplotlib
+matplotlib.use("pdf")
+import matplotlib.dates as mdates
+import matplotlib.pyplot as plt
+
+from . import signals
+from .sampling import ROOT
+
+C = ("#2a78d6", "#eb6834", "#1baf7a")
+INK, MUTED, GRID = "#0b0b0b", "#52514e", "#d9d8d4"
+plt.rcParams.update({"font.size": 8, "axes.labelsize": 8, "legend.fontsize": 8, "xtick.labelsize": 8, "ytick.labelsize": 8,
+                     "axes.edgecolor": MUTED, "axes.spines.top": False, "axes.spines.right": False, "pdf.fonttype": 42})
+
+
+def d(m: str) -> date:
+    y, mo = map(int, m.split("-"))
+    return date(y, mo, 15)
+
+
+def milestones(ax, lo: date, hi: date) -> None:
+    """Doğrulanmış (veya ikincil kaynaklı) tarihler. Birbirine < 20 gün yakın olanlar "6-8" gibi tek etikette."""
+    ms = [m for m in signals.load("milestones.yaml")["milestones"] if m["verified"] and m["date"]]
+    pts = [(i + 1, date.fromisoformat(m["date"])) for i, m in enumerate(ms)]
+    pts = [(n, y) for n, y in pts if lo <= y <= hi]
+    groups: list[list[tuple[int, date]]] = []
+    for n, y in pts:
+        if groups and (y - groups[-1][-1][1]).days < 20:
+            groups[-1].append((n, y))
+        else:
+            groups.append([(n, y)])
+    for g in groups:
+        for _, y in g:
+            ax.axvline(y, color=MUTED, lw=0.7, ls="--", zorder=1)
+        lab = str(g[0][0]) if len(g) == 1 else f"{g[0][0]}-{g[-1][0]}"
+        ax.text(g[0][1], 1.02, lab, transform=ax.get_xaxis_transform(), ha="center", fontsize=8, color=MUTED)
+
+
+def rd(path: Path) -> list[dict]:
+    with open(path) as fh:
+        return list(csv.DictReader(fh))
+
+
+def month_range(a: str, z: str) -> list[str]:
+    y, m = map(int, a.split("-"))
+    out = []
+    while f"{y}-{m:02d}" <= z:
+        out.append(f"{y}-{m:02d}")
+        y, m = (y, m + 1) if m < 12 else (y + 1, 1)
+    return out
+
+
+def trends(tables: Path, out: Path) -> None:
+    cnt = {r["month"]: r for r in rd(tables / "monthly_counts.csv") if r["scope"] == "human"}
+    ai = rd(tables / "monthly_ai.csv")
+    fig, (a, b) = plt.subplots(2, 1, figsize=(3.5, 3.5))
+    months = month_range(min(cnt), max(cnt))
+    for (col, lab), c in zip((("pushes", "Pushes"), ("prs_opened", "PRs opened"), ("new_repos", "New repos")), C):
+        base = sum(float(cnt[m][col]) for m in months[:6]) / 6
+        ys = [100 * float(cnt[m][col]) / base if m in cnt else float("nan") for m in months]
+        a.plot([d(m) for m in months], ys, color=c, lw=1.5, label=lab)
+    a.set_ylabel("Index\n(Jan-Jun 2021 = 100)")
+    a.set_ylim(0, 300)
+    a.set_xlim(date(2020, 12, 20), date(2025, 10, 5))
+    a.legend(frameon=True, facecolor="white", edgecolor="none", framealpha=1, loc="upper left", ncol=3,
+             handlelength=1.2, columnspacing=0.9, borderpad=0.2)
+    milestones(a, date(2021, 1, 1), date(2025, 4, 30))
+    for col, lab, c in (("trailer_pct", "Commits: AI trailer", C[0]), ("trailer_or_author_pct", "Commits: trailer or AI author", C[1]),
+                        ("pr_agent_pct", "PRs: agent signal", C[2])):
+        b.plot([d(r["month"]) for r in ai], [float(r[col]) for r in ai], color=c, lw=1.5, marker="o", ms=2.6, label=lab)
+    b.set_ylabel("Share (%)")
+    b.set_xlim(date(2024, 7, 1), date(2025, 10, 5))
+    b.set_ylim(-0.3, 11)
+    b.legend(frameon=True, facecolor="white", edgecolor="none", framealpha=1, loc="upper left", handlelength=1.2, borderpad=0.2)
+    milestones(b, date(2024, 7, 1), date(2025, 9, 30))
+    for ax in (a, b):
+        ax.grid(axis="y", color=GRID, lw=0.5)
+        ax.axvline(date(2025, 5, 24), color="#b3261e", lw=1.1, ls=":")
+    a.xaxis.set_major_locator(mdates.YearLocator())
+    a.xaxis.set_major_formatter(mdates.DateFormatter("%Y"))
+    b.xaxis.set_major_locator(mdates.MonthLocator(bymonth=(1, 4, 7, 10)))
+    b.xaxis.set_major_formatter(mdates.DateFormatter("%b %y"))
+    fig.tight_layout(pad=0.4, h_pad=0.8)
+    fig.savefig(out / "fig_trends.pdf")
+    fig.savefig(out / "fig_trends.png", dpi=200)
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--tables", type=Path, default=ROOT / "results" / "tables")
+    ap.add_argument("--out", type=Path, default=ROOT / "results" / "figures")
+    a = ap.parse_args()
+    a.out.mkdir(parents=True, exist_ok=True)
+    trends(a.tables, a.out)
+
+
+if __name__ == "__main__":
+    main()

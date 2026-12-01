@@ -1,0 +1,17 @@
+type,pre_mean,post_mean,change_pct
+ALL,267962.5,161173.0,-39.9
+PushEvent,161388.0,94218.0,-41.6
+PullRequestEvent,18728.0,11851.5,-36.7
+CreateEvent,32845.5,21951.0,-33.2
+IssueCommentEvent,12812.5,7779.0,-39.3
+DeleteEvent,6734.0,4239.0,-37.1
+WatchEvent,9387.5,5538.5,-41.0
+PullRequestReviewEvent,8200.0,5228.5,-36.2
+IssuesEvent,5258.0,2888.0,-45.1
+PullRequestReviewCommentEvent,5679.0,3564.0,-37.2
+ForkEvent,2563.0,1487.5,-42.0
+ReleaseEvent,1488.5,874.5,-41.2
+MemberEvent,1118.5,528.0,-52.8
+CommitCommentEvent,240.5,147.0,-38.9
+GollumEvent,325.5,166.0,-49.0
+PublicEvent,1194.0,712.5,-40.3

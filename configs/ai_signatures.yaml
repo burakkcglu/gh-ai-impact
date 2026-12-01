@@ -1,0 +1,40 @@
+# AI sinyalleri (alt sınır). Regex'ler hem Spark rlike (Java) hem Python re ile çalışmalı.
+# (?i) büyük/küçük harf duyarsız, (?m) satır başı eşleşmesi.
+commit_message:
+  claude:
+    - '(?im)^\s*co-authored-by:\s*claude\b'
+    - '(?i)noreply@anthropic\.com'
+    # Gerçek metin markdown link olabilir: "Generated with [Claude Code](...)"
+    - '(?i)generated with \[?claude code'
+  copilot:
+    - '(?im)^\s*co-authored-by:.*\bcopilot\b'
+  cursor:
+    - '(?im)^\s*co-authored-by:.*\bcursor'
+  codex:
+    - '(?im)^\s*co-authored-by:.*\bcodex\b'
+  # Bot adı "Devin AI"; yalnız "devin" insan adlarına takılıyor (signal_placebo.csv: 58 yanlış pozitif).
+  devin:
+    - '(?im)^\s*co-authored-by:.*\bdevin[ -]ai\b'
+  # aider kendi trailer'ında model adını yazar ("aider (gemini/...)"); gemini-cli-robot sürüm botudur. İkisi de hariç.
+  gemini:
+    - '(?im)^\s*co-authored-by:\s*(?!aider\b)(?!.*gemini-cli-robot).*\bgemini\b'
+  # Yalnız bot adı: "Jules" insan adı olarak da geçiyor.
+  jules:
+    - '(?im)^\s*co-authored-by:.*\bgoogle-labs-jules\b'
+  aider:
+    - '(?i)^aider:'
+    - '(?im)^\s*co-authored-by:\s*aider\b'
+# Commit yazar adı tam eşleşme (küçük harf). Ayrı sütun (ai_author_tool); ai_any'ye KATILMAZ.
+commit_author_names:
+  copilot: ["copilot-swe-agent[bot]", "copilot"]
+  devin: ["devin-ai-integration[bot]"]
+  jules: ["google-labs-jules[bot]"]
+  lovable: ["gpt-engineer-app[bot]", "lovable-dev[bot]"]
+  cursor: ["cursor agent"]
+  claude: ["claude code", "claude[bot]"]
+pr_branch_prefixes:
+  codex: ["codex/"]
+  copilot: ["copilot/"]
+  cursor: ["cursor/"]
+  claude: ["claude/"]   # Faz 1'de görüldü; precision kontrolü Faz 2'de
+  devin: ["devin/"]     # Faz 1'de görüldü; precision kontrolü Faz 2'de

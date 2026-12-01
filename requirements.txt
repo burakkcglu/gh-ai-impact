@@ -1,0 +1,9 @@
+# Python 3.14, Java 17. Sürümler scripts/00_check_env.sh ile doğrulanır.
+pyspark==4.1.4
+pandas==2.3.3
+pyarrow>=21,<27
+matplotlib>=3.10
+pyyaml>=6.0
+requests>=2.32
+tqdm>=4.67
+psutil>=7.0

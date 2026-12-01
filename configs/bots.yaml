@@ -1,0 +1,20 @@
+# Hesap sınıfları. Karşılaştırma küçük harfle yapılır.
+# "görüldü": Faz 1 örneklerinde (results/tables/agent_preview.csv, pr_top_actors.csv) gözlendi.
+ai_agents:
+  copilot:
+    - "copilot"                        # görüldü: GH Archive'da Copilot coding agent "Copilot" login'iyle yazılıyor
+    - "copilot-swe-agent[bot]"         # 12 örnek dosyada görülmedi; proje notlarından
+  devin:
+    - "devin-ai-integration[bot]"      # görüldü
+    - "staging-devin-ai-integration[bot]"  # görüldü (2025-09-10)
+  jules: ["google-labs-jules[bot]"]    # görüldü
+  claude: ["claude[bot]"]              # görüldü (2025-05-21, 1 PR)
+automation:
+  - "dependabot[bot]"
+  - "dependabot-preview[bot]"
+  - "renovate[bot]"
+  - "github-actions[bot]"
+  - "pre-commit-ci[bot]"
+  - "pull[bot]"                        # görüldü: fork senkronizasyon botu, PR olaylarının büyük kaynağı
+# Yukarıdaki listelerde olmayan ama "[bot]" ile biten hesaplar: other_bot
+other_bot_suffix: "[bot]"

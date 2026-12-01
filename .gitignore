@@ -1,0 +1,27 @@
+# veri — asla commit'lenmez
+data/
+repos_control/
+*.json.gz
+*.parquet
+# ortam
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+# spark
+spark-warehouse/
+metastore_db/
+derby.log
+*.log
+# istisna: ortam ve koşu kayıtları sonuç olarak saklanır
+!results/logs/*.log
+# kimlik bilgileri
+.env
+*.pem
+*-key.json
+credentials*.json
+.claude/settings.local.json
+
+report/**/*.aux
+report/**/*.out
+report/**/p-*.png

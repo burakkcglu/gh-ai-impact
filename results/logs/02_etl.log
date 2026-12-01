@@ -1,0 +1,7 @@
+WARNING: Using incubator modules: jdk.incubator.vector
+Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
+Setting default log level to "WARN".
+To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+26/12/01 21:57:38 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+26/12/01 21:57:43 WARN SparkStringUtils: Truncated the string representation of a plan since it was too large. This behavior can be adjusted by setting 'spark.sql.debug.maxToStringFields'.
+{"label": "full-342files", "master": "local[*]", "spark": "4.1.4", "files": 342, "in_gz_mb": 36370.2, "events_s": 283.6, "commits_s": 279.7, "total_s": 563.2, "events_mb": 2503.8, "commits_mb": 6033.0, "events_rows": 54611006, "commits_rows": 57241098}
