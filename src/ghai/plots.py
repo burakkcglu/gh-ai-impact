@@ -2,6 +2,7 @@
 
 Kullanım: python -m ghai.plots [--tables results/tables] [--out results/figures]
 Çıktı: fig_trends.pdf (a: insan hesaplarının aktivitesi endeksli, b: AI payları), fig_bench.pdf (bench CSV'leri varsa)
+        fig_ablation_style.pdf (ablation_style_monthly.csv varsa)
 """
 from __future__ import annotations
 
@@ -97,6 +98,29 @@ def trends(tables: Path, out: Path) -> None:
     fig.savefig(out / "fig_trends.png", dpi=200)
 
 
+def ablation(tables: Path, out: Path, min_n: int = 500) -> None:
+    """İşaretsiz commit'lerin aylık üslubu; işaretliler yalnız n >= min_n olan aylarda."""
+    rows = rd(tables / "ablation_style_monthly.csv")
+    fig, axes = plt.subplots(1, 3, figsize=(7.16, 1.9), sharex=True)
+    for ax, (col, lab) in zip(axes, (("multiline_pct", "Multi-line (%)"), ("bullet_pct", "Bullet list (%)"),
+                                     ("conventional_pct", "feat:/fix: prefix (%)"))):
+        for grp, c, name in (("unmarked", C[0], "Unmarked"), ("marked", C[1], "AI trailer")):
+            rs = [r for r in rows if r["group"] == grp and int(r["n_commits"]) >= min_n]
+            ax.plot([d(r["month"]) for r in rs], [float(r[col]) for r in rs], color=c, lw=1.3,
+                    marker="o" if grp == "marked" else None, ms=2.4, label=name)
+        ax.set_title(lab, fontsize=8)
+        ax.set_ylim(0, 100)
+        ax.grid(axis="y", color=GRID, lw=0.5)
+        ax.axvline(date(2022, 11, 30), color=MUTED, lw=0.7, ls="--")
+        ax.axvline(date(2025, 5, 22), color=MUTED, lw=0.7, ls="--")
+        ax.xaxis.set_major_locator(mdates.YearLocator())
+        ax.xaxis.set_major_formatter(mdates.DateFormatter("%y"))
+    axes[0].legend(frameon=False, loc="upper left", handlelength=1.2)
+    fig.tight_layout(pad=0.4, w_pad=0.8)
+    fig.savefig(out / "fig_ablation_style.pdf")
+    fig.savefig(out / "fig_ablation_style.png", dpi=200)
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--tables", type=Path, default=ROOT / "results" / "tables")
@@ -104,6 +128,8 @@ def main() -> None:
     a = ap.parse_args()
     a.out.mkdir(parents=True, exist_ok=True)
     trends(a.tables, a.out)
+    if (a.tables / "ablation_style_monthly.csv").exists():
+        ablation(a.tables, a.out)
 
 
 if __name__ == "__main__":

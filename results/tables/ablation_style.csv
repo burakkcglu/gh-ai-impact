@@ -1,0 +1,14 @@
+period,group,n_commits,n_repos,n_actors,median_chars,mean_chars,median_subject_chars,multiline_pct,conventional_pct,bullet_pct,multiline_pct_repo_avg,conventional_pct_repo_avg,bullet_pct_repo_avg,top10_repo_share_pct
+before_chatgpt,unmarked,11568934,2655987,1856653,22,53.1,22,9.25,4.29,2.52,6.88,3.63,1.75,2.7
+after_claude_code_ga,unmarked,2057719,613800,536752,24,64.1,23,9.06,8.89,3.36,8.26,9.29,3.15,3.3
+after_claude_code_ga,unmarked_same_repos,16758,2385,3208,54,211.6,44,30.88,27.3,19.75,29.59,30.86,22.27,8.6
+after_claude_code_ga,author_only,2310,969,898,519,666.4,55,76.32,58.57,51.95,81.18,62.78,60.36,7.8
+after_claude_code_ga,marked,12237,5049,4657,355,543.6,56,83.44,38.02,77.09,78.24,34.68,71.97,2.2
+after_claude_code_ga,marked_claude,9858,3650,3355,406,538.4,57,95.41,41.82,88.72,94.61,40.74,87.99,2.5
+after_claude_code_ga,marked_copilot,1600,1045,969,65,546.7,48,34.06,13.38,29.56,34.26,15.05,29.73,5.2
+after_claude_code_ga,marked_cursor,247,147,143,74,554.2,62,31.98,17.0,27.13,34.83,14.72,31.22,26.7
+after_claude_code_ga,marked_codex,8,4,4,22,93.0,22,25.0,25.0,12.5,50.0,50.0,25.0,100.0
+after_claude_code_ga,marked_gemini,304,147,143,59,277.0,55,21.05,41.78,15.79,32.88,24.15,23.36,35.9
+after_claude_code_ga,marked_devin,83,42,39,1834,1923.0,59,86.75,45.78,81.93,88.89,50.79,79.37,47.0
+after_claude_code_ga,marked_jules,45,32,32,520,1801.5,57,80.0,44.44,62.22,76.56,45.09,56.92,51.1
+after_claude_code_ga,marked_aider,92,23,20,65,79.7,65,6.52,93.48,3.26,14.49,85.51,10.87,77.2

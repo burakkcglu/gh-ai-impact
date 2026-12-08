@@ -31,3 +31,8 @@ Rapordaki her sayı bu klasördeki bir dosyadan gelir.
 | Ekip üyesi etiketleri (25 satır, katmanlı) | `tables/label_short_summary.csv` | `ghai.label_summary` (etiketler `data/label_short.csv`, git dışı) |
 | Yalnız ajan hesabına dayanan PR payı | `tables/agent_login_floor.csv` | `ghai.label_summary` |
 | Ajan PR payı, 14/21/28 Mayıs 15 UTC | `tables/agent_preview.csv`, `pr_actions.csv` | `ghai.anomaly_check`, `ghai.schema_check` |
+| Ablation: işaretli/işaretsiz commit mesaj üslubu (dönem, grup, araç) | `tables/ablation_style.csv` | `ghai.ablation` (ara veri `data/parquet/ablation_features`, git dışı) |
+| Ablation: aylık mesaj üslubu | `tables/ablation_style_monthly.csv`, `figures/fig_ablation_style.pdf` | `ghai.ablation`, `ghai.plots` |
+| Ablation senaryoları (a) alt sınır, (b) eşik sonrası "AI-exposed" | `tables/ablation_scenarios.csv` | `ghai.ablation` |
+| Ajan PR'larının araç kırılımı (merge, süre, kendi kapatma) | `tables/ablation_pr_tools.csv` | `ghai.ablation` |
+| Ablation koşu süresi | `logs/ablation.log` | `ghai.ablation` |

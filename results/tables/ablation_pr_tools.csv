@@ -1,0 +1,8 @@
+tool,prs_closed,merge_rate_pct,median_pr_lines,median_open_hours,n_repos,closed_under_3min_pct,self_closed_pct
+non_ai,1724198,83.95,44,0.275,687875,38.7,70.0
+codex,8192,94.37,48,0.008,2966,77.3,99.1
+copilot,995,73.77,162,0.615,717,9.1,1.5
+cursor,592,85.64,356,0.107,382,36.8,91.2
+devin,473,50.53,180,10.392,261,10.6,44.2
+jules,120,89.17,112,0.038,87,52.5,0.0
+claude,45,88.89,207,0.26,38,33.3,100.0

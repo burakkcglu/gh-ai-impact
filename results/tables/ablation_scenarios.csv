@@ -1,0 +1,7 @@
+scenario,threshold,group,commit_share_pct,n_commits,median_chars,mean_chars,median_subject_chars,multiline_pct,conventional_pct,bullet_pct,prs_closed,merge_rate_pct,median_pr_lines,median_open_hours
+lower_bound,,ai,0.038,13740,340,568.5,56,80.79,35.57,73.43,10417,89.83,57,0.014
+lower_bound,,non_ai,99.962,35739442,22,55.3,21,8.87,5.99,2.62,1724198,83.95,44,0.275
+exposed_chatgpt,2022-11-30,ai,67.642,24184243,22,56.6,21,8.73,6.83,2.71,1149377,83.78,46,0.213
+exposed_chatgpt,2022-11-30,non_ai,32.358,11568939,22,53.1,22,9.25,4.29,2.52,585238,84.38,42,0.422
+exposed_claude_code_ga,2025-05-22,ai,5.79,2069956,24,66.9,24,9.5,9.07,3.8,99198,81.89,52,0.079
+exposed_claude_code_ga,2025-05-22,non_ai,94.21,33683226,22,54.8,21,8.86,5.82,2.58,1635417,84.11,44,0.291
