@@ -41,3 +41,6 @@ Rapordaki her sayı bu klasördeki bir dosyadan gelir.
 | Diff örneği: grup ve araç özetleri, erişilemeyen commit oranları | `tables/diff_sample_summary.csv` | `ghai.diff_sample summarize` |
 | Diff örneği: işaretli ve aynı repo/aydan işaretsiz eşleri, Wilson %95 aralığı | `tables/diff_sample_pairs.csv` | `ghai.diff_sample summarize` |
 | Diff çekim süresi ve HTTP durumları | `logs/diff_fetch.log` | `ghai.diff_sample fetch` |
+| Veri boyutu ölçeklemesi (1/6/12 ay, Spark 12/1 thread, Pandas): süre, olay/sn, tepe bellek, sonuç eşitliği | `bench/scale.csv`, `logs/bench_scale.log` | `ghai.bench scale` |
+| Ağır shuffle (commit tablosu countDistinct): AQE x shuffle partitions | `bench/shuffle_heavy.csv`, `logs/bench_shuffle_heavy.log` | `ghai.bench shuffle_heavy` |
+| Benchmark figürü | `figures/fig_bench.pdf` | `ghai.plots --only bench` |

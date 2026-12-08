@@ -121,15 +121,56 @@ def ablation(tables: Path, out: Path, min_n: int = 500) -> None:
     fig.savefig(out / "fig_ablation_style.png", dpi=200)
 
 
+def bench(bench_dir: Path, out: Path) -> None:
+    """(a) süre ve veri boyutu, (b) tepe bellek: scale.csv; (c) ağır shuffle: shuffle_heavy.csv (varsa)."""
+    sc = rd(bench_dir / "scale.csv")
+    sh = rd(bench_dir / "shuffle_heavy.csv") if (bench_dir / "shuffle_heavy.csv").exists() else []
+    fig, axes = plt.subplots(1, 3 if sh else 2, figsize=(7.16, 1.9))
+    names = {"spark12": "Spark, 12 threads", "spark1": "Spark, 1 thread", "pandas": "Pandas, 1 process"}
+    for eng, c in zip(names, C):
+        rs = sorted((r for r in sc if r["engine"] == eng), key=lambda r: int(r["months"]))
+        if not rs:
+            continue
+        x = [float(r["input_gz_gb"]) for r in rs]
+        axes[0].plot(x, [float(r["median_s"]) / 60 for r in rs], color=c, lw=1.3, marker="o", ms=2.6, label=names[eng])
+        axes[1].plot(x, [float(r["peak_rss_gb"]) for r in rs], color=c, lw=1.3, marker="o", ms=2.6, label=names[eng])
+    axes[0].set_ylabel("Median time (min)")
+    axes[1].set_ylabel("Peak memory (GB)")
+    for ax in axes[:2]:
+        ax.set_xlabel("Input (GB, gzip)")
+        ax.set_ylim(bottom=0)
+        ax.grid(axis="y", color=GRID, lw=0.5)
+    axes[0].legend(frameon=False, loc="upper left", handlelength=1.2)
+    if sh:
+        for aqe, c, lab in (("true", C[0], "AQE on"), ("false", C[1], "AQE off")):
+            rs = sorted((r for r in sh if r["aqe"] == aqe), key=lambda r: int(r["shuffle_partitions"]))
+            axes[2].plot([int(r["shuffle_partitions"]) for r in rs], [float(r["median_s"]) for r in rs],
+                         color=c, lw=1.3, marker="o", ms=2.6, label=lab)
+        axes[2].set_xscale("log")
+        axes[2].set_xlabel("spark.sql.shuffle.partitions")
+        axes[2].set_ylabel("Median time (s)")
+        axes[2].set_ylim(bottom=0)
+        axes[2].grid(axis="y", color=GRID, lw=0.5)
+        axes[2].legend(frameon=False, loc="upper left", handlelength=1.2)
+    fig.tight_layout(pad=0.4, w_pad=1.0)
+    fig.savefig(out / "fig_bench.pdf")
+    fig.savefig(out / "fig_bench.png", dpi=200)
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--tables", type=Path, default=ROOT / "results" / "tables")
     ap.add_argument("--out", type=Path, default=ROOT / "results" / "figures")
+    ap.add_argument("--only", choices=("all", "bench"), default="all")
     a = ap.parse_args()
     a.out.mkdir(parents=True, exist_ok=True)
-    trends(a.tables, a.out)
-    if (a.tables / "ablation_style_monthly.csv").exists():
-        ablation(a.tables, a.out)
+    bench_dir = a.tables.parent / "bench"
+    if a.only == "all":
+        trends(a.tables, a.out)
+        if (a.tables / "ablation_style_monthly.csv").exists():
+            ablation(a.tables, a.out)
+    if (bench_dir / "scale.csv").exists():
+        bench(bench_dir, a.out)
 
 
 if __name__ == "__main__":

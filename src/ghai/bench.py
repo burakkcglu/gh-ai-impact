@@ -1,6 +1,9 @@
-"""Local Spark deneyleri: partitions, shuffle, caching, cores. Her ayar 3 kez koşulur, medyan raporlanır.
+"""Local Spark deneyleri: partitions, shuffle, caching, cores, scale. Her ayar 3 kez koşulur, medyan raporlanır.
 
-Kullanım: python -m ghai.bench partitions|shuffle|caching|cores|pandas [--months 2024-01..2024-12 gibi sayı: 12]
+Kullanım: python -m ghai.bench partitions|shuffle|caching|cores|python|scale [--year 2024] [--month 2024-06]
+  shuffle_heavy: commit tablosunda countDistinct (büyük shuffle), AQE x shuffle partitions.
+  scale: aynı iş (ham json.gz -> 4 olay tipi -> tip/PR/commit özeti + en aktif 100 repo) 1/6/12 ayda;
+         Spark local[12], Spark local[1] ve Pandas (dosya dosya). Süre, olay/sn, tepe bellek (süreç ağacı RSS).
 Çıktı: results/bench/<deney>.csv
 """
 from __future__ import annotations
@@ -9,8 +12,10 @@ import argparse
 import csv
 import gzip
 import json
+import os
 import platform
 import statistics
+import threading
 import time
 import urllib.request
 from collections import Counter
@@ -168,14 +173,144 @@ def pandas_base(month: str) -> None:
     print(rows[0])
 
 
+class PeakRSS:
+    """Bu sürecin ve alt süreçlerinin (Spark JVM) toplam RSS'ini örnekler; en yüksek değer GB."""
+
+    def __init__(self, every: float = 0.2) -> None:
+        self.every, self.peak, self._stop = every, 0, threading.Event()
+
+    def _total(self) -> int:
+        p = psutil.Process(os.getpid())
+        tot = p.memory_info().rss
+        for c in p.children(recursive=True):
+            try:
+                tot += c.memory_info().rss
+            except psutil.Error:
+                pass
+        return tot
+
+    def __enter__(self) -> "PeakRSS":
+        self.peak = self._total()
+        self._t = threading.Thread(target=self._run, daemon=True)
+        self._t.start()
+        return self
+
+    def _run(self) -> None:
+        while not self._stop.wait(self.every):
+            self.peak = max(self.peak, self._total())
+
+    def __exit__(self, *exc: object) -> None:
+        self._stop.set()
+        self._t.join()
+        self.peak = max(self.peak, self._total())
+
+
+def months_of(year: int, n: int) -> list[str]:
+    """1 ay: Haziran; 6 ay: Ocak-Haziran; 12 ay: tüm yıl."""
+    ms = {1: [6], 6: list(range(1, 7)), 12: list(range(1, 13))}[n]
+    return [f"{year}-{m:02d}" for m in ms]
+
+
+def spark_pipeline(spark: SparkSession, files: list[str]) -> dict[str, object]:
+    df = read_raw(spark, files).select(
+        "type", F.col("repo.name").alias("repo"), F.col("payload.action").alias("action"),
+        F.col("payload.distinct_size").alias("ds"), F.col("payload.pull_request.merged").alias("merged"),
+    ).persist(StorageLevel.MEMORY_AND_DISK)
+    s = df.agg(F.count("*").alias("events"),
+               F.sum(F.when((F.col("type") == "PullRequestEvent") & (F.col("action") == "closed"), 1)).alias("pr_closed"),
+               F.sum(F.when((F.col("type") == "PullRequestEvent") & (F.col("action") == "closed") & F.col("merged"), 1)).alias("pr_merged"),
+               F.sum(F.when(F.col("type") == "PushEvent", F.least(F.col("ds"), F.lit(1000)))).alias("commits")).collect()[0]
+    top = df.groupBy("repo").count().orderBy(F.desc("count"), "repo").limit(100).collect()
+    df.unpersist(blocking=True)
+    return {"events": s["events"], "pr_closed": s["pr_closed"], "pr_merged": s["pr_merged"], "commits": s["commits"],
+            "top_repo": top[0]["repo"], "top100_sum": sum(r["count"] for r in top)}
+
+
+def pandas_pipeline(files: list[str]) -> dict[str, object]:
+    """Dosya dosya: satırları json.loads ile okur, DataFrame kurar, kısmi özetleri birleştirir."""
+    import pandas as pd
+    parts, repo_parts = [], []
+    for f in files:
+        recs = []
+        with gzip.open(f, "rb") as fh:
+            for line in fh:
+                o = json.loads(line)
+                if o["type"] in TYPES:
+                    p = o.get("payload") or {}
+                    pr = p.get("pull_request") or {}
+                    recs.append((o["type"], o["repo"]["name"], p.get("action"), p.get("distinct_size"), pr.get("merged")))
+        df = pd.DataFrame.from_records(recs, columns=["type", "repo", "action", "ds", "merged"])
+        closed = (df["type"] == "PullRequestEvent") & (df["action"] == "closed")
+        parts.append({"events": len(df), "pr_closed": int(closed.sum()),
+                      "pr_merged": int((closed & (df["merged"] == True)).sum()),  # noqa: E712
+                      "commits": int(df.loc[df["type"] == "PushEvent", "ds"].clip(upper=1000).sum())})
+        repo_parts.append(df["repo"].value_counts())
+    rc = pd.concat(repo_parts).groupby(level=0).sum()
+    top = rc.reset_index().set_axis(["repo", "count"], axis=1).sort_values(["count", "repo"], ascending=[False, True]).head(100)
+    return {k: sum(p[k] for p in parts) for k in ("events", "pr_closed", "pr_merged", "commits")} | \
+        {"top_repo": top.iloc[0]["repo"], "top100_sum": int(top["count"].sum())}
+
+
+def scale(year: int, sizes: tuple[int, ...] = (1, 6, 12), engines: tuple[str, ...] = ("spark12", "spark1", "pandas")) -> None:
+    rows = []
+    out = BENCH / "scale.csv"
+    for n in sizes:
+        files = [f for m in months_of(year, n) for f in raw_files(m)]
+        gz = sum(Path(f).stat().st_size for f in files) / 1e9
+        for eng in engines:
+            spark = session("local[12]" if eng == "spark12" else "local[1]") if eng.startswith("spark") else None
+            fn = (lambda: spark_pipeline(spark, files)) if spark else (lambda: pandas_pipeline(files))
+            if eng == "spark12":
+                fn()  # ısınma; tek çekirdekli uzun koşularda JIT payı önemsiz, atlanır
+            times, peaks, res = [], [], {}
+            for _ in range(REPS):
+                with PeakRSS() as pk:
+                    t = time.time()
+                    res = fn()
+                    times.append(time.time() - t)
+                peaks.append(pk.peak)
+            if spark:
+                spark.stop()
+            med = statistics.median(times)
+            rows.append({"engine": eng, "months": n, "files": len(files), "input_gz_gb": round(gz, 2),
+                         "median_s": round(med, 1), "min_s": round(min(times), 1), "max_s": round(max(times), 1),
+                         "events_per_s": round(res["events"] / med), "peak_rss_gb": round(statistics.median(peaks) / 1e9, 2),
+                         **res, **machine()})
+            print(rows[-1], flush=True)
+            write("scale", rows)  # her satırdan sonra: uzun koşu yarıda kalırsa kayıp olmasın
+    print(f"yazıldı: {out}")
+
+
+def shuffle_heavy(year: int) -> None:
+    """Ağır shuffle: commit tablosunda repo x hesap başına benzersiz commit (countDistinct map tarafında birleşmez).
+    AQE açık/kapalı x spark.sql.shuffle.partitions."""
+    rows = []
+    for aqe in ("true", "false"):
+        for sp in (12, 50, 200, 800, 2000):
+            spark = session("local[12]", spark__sql__adaptive__enabled=aqe, spark__sql__shuffle__partitions=str(sp))
+            co = spark.read.parquet(str(ROOT / "data/parquet/commits")).filter(F.col("year") == year)
+            fn = lambda: (co.groupBy("repo", "actor").agg(F.countDistinct("sha").alias("n"))  # noqa: E731
+                          .orderBy(F.desc("n")).limit(100).collect())
+            with PeakRSS() as pk:
+                m = measure(spark, fn)
+            rows.append({"year": year, "aqe": aqe, "shuffle_partitions": sp, **m,
+                         "peak_rss_gb": round(pk.peak / 1e9, 2), **machine()})
+            print(rows[-1], flush=True)
+            spark.stop()
+            write("shuffle_heavy", rows)
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("exp", choices=["partitions", "shuffle", "caching", "cores", "python"])
+    ap.add_argument("exp", choices=["partitions", "shuffle", "shuffle_heavy", "caching", "cores", "python", "scale"])
+    ap.add_argument("--sizes", default="1,6,12")
+    ap.add_argument("--engines", default="spark12,spark1,pandas")
     ap.add_argument("--year", type=int, default=2024)
     ap.add_argument("--month", default="2024-06")
     a = ap.parse_args()
-    {"partitions": lambda: partitions(a.year), "shuffle": lambda: shuffle(a.year), "caching": lambda: caching(a.month),
-     "cores": lambda: cores(a.month), "python": lambda: pandas_base(a.month)}[a.exp]()
+    {"partitions": lambda: partitions(a.year), "shuffle": lambda: shuffle(a.year), "shuffle_heavy": lambda: shuffle_heavy(a.year), "caching": lambda: caching(a.month),
+     "cores": lambda: cores(a.month), "python": lambda: pandas_base(a.month),
+     "scale": lambda: scale(a.year, tuple(map(int, a.sizes.split(","))), tuple(a.engines.split(",")))}[a.exp]()
 
 
 if __name__ == "__main__":
