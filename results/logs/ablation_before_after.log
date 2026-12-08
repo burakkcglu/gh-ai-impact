@@ -1,0 +1,6 @@
+WARNING: Using incubator modules: jdk.incubator.vector
+Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
+Setting default log level to "WARN".
+To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+26/12/08 20:45:09 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+SPARK_LOCAL_DIRS=$PWD/data/spark-tmp PYTHONPATH=src .venv/bin/python -m     1.77s user 0.12s system 3% cpu 1:00.73 total

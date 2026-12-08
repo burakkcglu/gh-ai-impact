@@ -9,7 +9,8 @@ yoksa işaretliler yalnız trailer yüzünden çok satırlı görünür. Merge c
 Kapsam: is_distinct commit'ler, push eden hesap insan (actor_class = 'human'), Oca 2021 – Eyl 2025.
 
 Kullanım: python -m ghai.ablation [--parquet data/parquet] [--out results/tables] [--rebuild]
-Çıktı: ablation_style.csv, ablation_style_monthly.csv, ablation_scenarios.csv, ablation_pr_tools.csv
+Çıktı: ablation_style.csv, ablation_style_monthly.csv, ablation_scenarios.csv, ablation_pr_tools.csv,
+       ablation_repo_before_after.csv (--only before_after: yalnız bu)
 Ara veri: data/parquet/ablation_features (git dışı)
 """
 from __future__ import annotations
@@ -67,7 +68,7 @@ def features(co: DataFrame) -> DataFrame:
         .withColumn("cm", clean(F.col("message")))
         .filter(F.length(cm) > 0)
         .select(
-            "year", "month", F.to_date("created_at").alias("day"), "repo", "actor",
+            "year", "month", F.to_date("created_at").alias("day"), "repo", "actor", "sha",
             F.when(F.col("ai_any"), "marked").when(F.col("ai_author_tool").isNotNull(), "author_only")
             .otherwise("unmarked").alias("grp"),
             tool.alias("tool"),
@@ -179,6 +180,33 @@ def scenarios(ft: DataFrame, pr: DataFrame, ths: dict[str, str]) -> list[dict[st
     return out
 
 
+def before_after_first_mark(ft: DataFrame) -> list[dict[str, Any]]:
+    """İşaretli commit'i olan repo (veya repo+hesap) içinde, ilk işaretli commit'ten önceki ve sonraki
+    işaretsiz commit'ler. subset=both: hem önce hem sonra işaretsiz commit'i olan birimler.
+    *_unit_avg: her birim eşit ağırlıkta."""
+    flags = ("multiline", "conventional", "bullet")
+    out = []
+    for level, keys in (("repo", ["repo"]), ("repo_actor", ["repo", "actor"])):
+        first = ft.filter("grp = 'marked'").groupBy(*keys).agg(F.min("day").alias("first_day"))
+        un = ft.filter("grp = 'unmarked'").join(first, keys).withColumn(
+            "phase", F.when(F.col("day") < F.col("first_day"), "before")
+            .when(F.col("day") == F.col("first_day"), "same_day").otherwise("after")).cache()
+        both = un.groupBy(*keys).agg(F.countDistinct(F.when(F.col("phase") != "same_day", F.col("phase"))).alias("k")) \
+            .filter("k = 2").select(*keys)
+        for subset, df in (("all", un), ("both", un.join(both, keys))):
+            per = df.groupBy(*keys, "phase").agg(*[F.avg(F.col(c).cast("int")).alias(c) for c in flags])
+            unit = {r["phase"]: r.asDict() for r in per.groupBy("phase").agg(
+                F.count("*").alias("n_units"), *[F.round(100 * F.avg(c), 2).alias(f"{c}_pct_unit_avg") for c in flags]).collect()}
+            for r in df.groupBy("phase").agg(*style_aggs()).collect():
+                d = r.asDict()
+                u = unit[d["phase"]]
+                out.append({"level": level, "subset": subset, "phase": d.pop("phase"), **d,
+                            "n_units": u["n_units"], **{f"{c}_pct_unit_avg": u[f"{c}_pct_unit_avg"] for c in flags}})
+        un.unpersist()
+    order = {"before": 0, "same_day": 1, "after": 2}
+    return sorted(out, key=lambda r: (r["level"], r["subset"], order[r["phase"]]))
+
+
 def build(spark: SparkSession, parquet: Path, rebuild: bool) -> DataFrame:
     path = parquet / "ablation_features"
     if rebuild or not path.exists():
@@ -192,12 +220,17 @@ def main() -> None:
     ap.add_argument("--parquet", type=Path, default=ROOT / "data" / "parquet")
     ap.add_argument("--out", type=Path, default=ROOT / "results" / "tables")
     ap.add_argument("--rebuild", action="store_true", help="ara özellik tablosunu yeniden üret")
+    ap.add_argument("--only", choices=("all", "before_after"), default="all")
     args = ap.parse_args()
     last = load_config()["report_windows"]["ratio_end"]
     ths = thresholds()
     spark = spark_session("local[*]", "ghai-ablation")
     ft = build(spark, args.parquet, args.rebuild)
     ft = ft.withColumn("m", month_col()).filter(F.col("m") <= last).drop("m").cache()
+    write(args.out, "ablation_repo_before_after.csv", before_after_first_mark(ft))
+    if args.only == "before_after":
+        spark.stop()
+        return
     pr = closed_prs(spark.read.parquet(str(args.parquet / "events")), last).cache()
     write(args.out, "ablation_style.csv", style_table(ft, ths["claude_code_ga"], ths["chatgpt"]))
     write(args.out, "ablation_style_monthly.csv", monthly_style(ft))

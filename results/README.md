@@ -36,3 +36,8 @@ Rapordaki her sayı bu klasördeki bir dosyadan gelir.
 | Ablation senaryoları (a) alt sınır, (b) eşik sonrası "AI-exposed" | `tables/ablation_scenarios.csv` | `ghai.ablation` |
 | Ajan PR'larının araç kırılımı (merge, süre, kendi kapatma) | `tables/ablation_pr_tools.csv` | `ghai.ablation` |
 | Ablation koşu süresi | `logs/ablation.log` | `ghai.ablation` |
+| İlk işaretli commit'ten önce/sonra aynı repo (ve hesap) içindeki işaretsiz commit'ler | `tables/ablation_repo_before_after.csv`, `logs/ablation_before_after.log` | `ghai.ablation --only before_after` |
+| Diff örneği: commit başına dosya, satır, kategori, ajan dosyası ölçüleri | `tables/diff_sample_commits.csv` | `ghai.diff_sample` (ham API yanıtları `data/diff_sample/`, git dışı) |
+| Diff örneği: grup ve araç özetleri, erişilemeyen commit oranları | `tables/diff_sample_summary.csv` | `ghai.diff_sample summarize` |
+| Diff örneği: işaretli ve aynı repo/aydan işaretsiz eşleri, Wilson %95 aralığı | `tables/diff_sample_pairs.csv` | `ghai.diff_sample summarize` |
+| Diff çekim süresi ve HTTP durumları | `logs/diff_fetch.log` | `ghai.diff_sample fetch` |

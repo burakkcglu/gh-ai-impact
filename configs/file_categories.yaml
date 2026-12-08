@@ -1,0 +1,35 @@
+# Diff örneği için dosya kategorileri. Sıra önemli: ilk eşleşen kategori kazanır.
+# Regex'ler Python re ile, dosya yolunun tamamına (küçük harf) uygulanır.
+agent_files:            # AI ajanı yönerge dosyaları; ayrıca işaretlenir, kategorisi aşağıdan gelir
+  - '(^|/)claude\.md$'
+  - '(^|/)agents\.md$'
+  - '(^|/)gemini\.md$'
+  - '(^|/)\.cursorrules$'
+  - '(^|/)\.cursor/rules/'
+  - '(^|/)\.github/copilot-instructions\.md$'
+  - '(^|/)\.claude/'
+  - '(^|/)\.windsurfrules$'
+categories:
+  lock:
+    - '(^|/)(package-lock\.json|yarn\.lock|pnpm-lock\.yaml|poetry\.lock|cargo\.lock|go\.sum|composer\.lock|gemfile\.lock|uv\.lock|bun\.lockb?|pipfile\.lock)$'
+  test:
+    - '(^|/)(tests?|__tests__|specs?|testing)/'
+    - '(^|/)test_[^/]*$'
+    - '_test\.[a-z0-9]+$'
+    - '\.(test|spec)\.[a-z0-9]+$'
+    - 'tests?\.(java|kt|cs|swift|scala)$'
+  docs:
+    - '\.(md|mdx|rst|txt|adoc)$'
+    - '(^|/)docs?/'
+  config:
+    - '\.(ya?ml|json|toml|ini|cfg|conf|env\.example|xml|gradle|properties)$'
+    - '(^|/)(dockerfile|makefile|\.gitignore|\.dockerignore|\.editorconfig)$'
+    - '(^|/)\.github/'
+  code:
+    - '\.(py|js|mjs|cjs|ts|tsx|jsx|java|kt|kts|go|rs|c|h|cc|cpp|hpp|cs|rb|php|swift|m|mm|scala|sh|bash|zsh|ps1|sql|html|css|scss|sass|less|vue|svelte|dart|lua|r|jl|ex|exs|hs|zig|pl|clj|fs|vb|sol|gd)$'
+# Eklenen satırın yorum sayılması için önekler (kaba ölçü). Uzantıya göre.
+comment_prefixes:
+  hash: {exts: [py, sh, bash, zsh, rb, r, jl, ex, exs, pl, ps1], prefixes: ['#']}
+  dash: {exts: [sql, lua, hs], prefixes: ['--']}
+  slash: {exts: [js, mjs, cjs, ts, tsx, jsx, java, kt, kts, go, rs, c, h, cc, cpp, hpp, cs, php, swift, m, mm, scala, dart, zig, sol, gd, fs, css, scss, sass, less, clj], prefixes: ['//', '/*', '*']}
+  markup: {exts: [html, vue, svelte], prefixes: ['<!--', '//', '/*', '*']}
