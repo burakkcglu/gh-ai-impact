@@ -1,0 +1,5 @@
+agent,months,pearson_r_pct,median_ratio_api_over_gha,gha_agent_total,api_agent_total
+claude,5,0.619,0.46,2,256
+copilot,7,0.992,0.94,1201,208077
+devin,9,-0.015,0.91,304,33093
+jules,6,0.96,0.63,174,27938

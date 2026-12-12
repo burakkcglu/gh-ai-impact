@@ -1,0 +1,9 @@
+# GitHub Search API'de PR açan AI ajan hesapları (author: niteleyicisi). 2026-12-12'de sorguyla denendi:
+# her biri Mart ve Kasım 2026'da sonuç döndürdü ve örnek PR'larda login beklenen gibi.
+# Codex yok: PR'ı kullanıcı hesabı açıyor (yalnız `codex/` dal öneki), aramada ölçülemiyor.
+agents:
+  copilot: app/copilot-swe-agent     # login "Copilot"
+  devin: app/devin-ai-integration
+  jules: app/google-labs-jules
+  claude: app/claude                 # claude[bot] (Claude GitHub app)
+  cursor: app/cursor                 # cursor[bot]
