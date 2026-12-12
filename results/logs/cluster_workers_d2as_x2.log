@@ -1,0 +1,9 @@
+WARNING: Consider upgrading security for your workloads using Azure Trusted Launch VMs. To know more about Trusted Launch, please visit https://aka.ms/TrustedLaunch.
+WARNING: Consider upgrading security for your workloads using Azure Trusted Launch VMs. To know more about Trusted Launch, please visit https://aka.ms/TrustedLaunch.
+w1 hazır
+w1 veri: 216 dosya, 10G, 89 s
+26/12/12 16:12:23 INFO Worker: Successfully registered with master spark://10.10.1.4:7077
+w2 hazır
+w2 veri: 216 dosya, 10G, 93 s
+26/12/12 16:14:10 INFO Worker: Successfully registered with master spark://10.10.1.4:7077
+rc=0

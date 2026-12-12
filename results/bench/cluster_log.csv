@@ -1,0 +1,6 @@
+label,start_utc,end_utc,hours,resources,usd_per_hour,est_cost_usd,note
+workers_d2as_x2,2026-12-12T16:08:20+00:00,2026-12-12T17:05:58+00:00,0.961,Standard_D2as_v4 disk_Premium_LRS_128 public_ip_standard Standard_D2as_v4 disk_Premium_LRS_128 public_ip_standard,0.2774,0.266,
+workers_d4as_x1,2026-12-12T17:05:58+00:00,2026-12-12T17:27:02+00:00,0.351,Standard_D4as_v4 disk_Premium_LRS_128 public_ip_standard,0.2427,0.085,
+workers_e2as_x2,2026-12-12T17:27:02+00:00,2026-12-12T17:49:52+00:00,0.381,Standard_E2as_v4 disk_Premium_LRS_128 public_ip_standard Standard_E2as_v4 disk_Premium_LRS_128 public_ip_standard,0.3434,0.131,
+workers_d2s_x2,2026-12-12T17:49:53+00:00,2026-12-12T18:18:50+00:00,0.482,Standard_D2s_v4 disk_Premium_LRS_128 public_ip_standard Standard_D2s_v4 disk_Premium_LRS_128 public_ip_standard,0.2994,0.144,
+master,2026-12-12T15:50:21+00:00,2026-12-12T18:22:12+00:00,2.531,Standard_D2_v4 disk_StandardSSD_LRS_64 public_ip_standard,0.1266,0.32,resource group silindi

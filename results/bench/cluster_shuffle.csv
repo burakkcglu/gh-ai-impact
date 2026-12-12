@@ -1,0 +1,11 @@
+config,vm,workers,cores_total,exec_mem,spark,year,aqe,shuffle_partitions,median_s,min_s,max_s,shuffle_read_mb,shuffle_write_mb,exec_peak_rss_gb,executors
+d2as_x2,Standard_D2as_v4,2,4,5g,4.1.4,2024,true,200,21.5,20.6,24.0,1612.8,1612.8,2.65,2
+d2as_x2,Standard_D2as_v4,2,4,5g,4.1.4,2024,false,200,23.1,22.7,23.2,1757.4,1757.4,2.65,2
+d2as_x1,Standard_D2as_v4,1,2,5g,4.1.4,2024,true,200,41.1,40.7,41.7,1612.8,1612.8,2.67,1
+d2as_x1,Standard_D2as_v4,1,2,5g,4.1.4,2024,false,200,42.2,42.2,42.4,1757.4,1757.4,2.7,1
+d4as_x1,Standard_D4as_v4,1,4,11g,4.1.4,2024,true,200,20.7,19.5,23.0,1612.8,1612.8,4.91,1
+d4as_x1,Standard_D4as_v4,1,4,11g,4.1.4,2024,false,200,20.3,20.2,23.8,1757.4,1757.4,4.95,1
+e2as_x2,Standard_E2as_v4,2,4,11g,4.1.4,2024,true,200,20.1,19.6,20.4,1612.8,1612.8,3.11,2
+e2as_x2,Standard_E2as_v4,2,4,11g,4.1.4,2024,false,200,21.1,20.9,21.9,1757.4,1757.4,3.46,2
+d2s_x2,Standard_D2s_v4,2,4,5g,4.1.4,2024,true,200,27.0,25.9,27.2,1612.8,1612.8,2.9,2
+d2s_x2,Standard_D2s_v4,2,4,5g,4.1.4,2024,false,200,27.6,27.5,29.8,1757.4,1757.4,2.9,2

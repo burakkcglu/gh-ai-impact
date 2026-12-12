@@ -1,0 +1,5 @@
+w2 hazır
+w2 veri: 216 dosya, 10G, 83 s
+26/12/12 17:56:30 INFO Worker: Successfully registered with master spark://10.10.1.4:7077
+{"label": "workers_d2s_x2", "start_utc": "2026-12-12T17:49:53+00:00", "end_utc": "2026-12-12T18:18:50+00:00", "hours": 0.482, "resources": "Standard_D2s_v4 disk_Premium_LRS_128 public_ip_standard Standard_D2s_v4 disk_Premium_LRS_128 public_ip_standard", "usd_per_hour": 0.2994, "est_cost_usd": 0.144, "note": ""}
+rc=0

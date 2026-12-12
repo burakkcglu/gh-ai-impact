@@ -1,0 +1,20 @@
+{"label": "workers_d2as_x2", "start_utc": "2026-12-12T16:08:20+00:00", "end_utc": "2026-12-12T17:05:58+00:00", "hours": 0.961, "resources": "Standard_D2as_v4 disk_Premium_LRS_128 public_ip_standard Standard_D2as_v4 disk_Premium_LRS_128 public_ip_standard", "usd_per_hour": 0.2774, "est_cost_usd": 0.266, "note": ""}
+WARNING: Consider upgrading security for your workloads using Azure Trusted Launch VMs. To know more about Trusted Launch, please visit https://aka.ms/TrustedLaunch.
+w1 hazır
+w1 veri: 216 dosya, 10G, 86 s
+26/12/12 17:09:21 INFO Worker: Successfully registered with master spark://10.10.1.4:7077
+{"label": "workers_d4as_x1", "start_utc": "2026-12-12T17:05:58+00:00", "end_utc": "2026-12-12T17:27:02+00:00", "hours": 0.351, "resources": "Standard_D4as_v4 disk_Premium_LRS_128 public_ip_standard", "usd_per_hour": 0.2427, "est_cost_usd": 0.085, "note": ""}
+WARNING: Consider upgrading security for your workloads using Azure Trusted Launch VMs. To know more about Trusted Launch, please visit https://aka.ms/TrustedLaunch.
+WARNING: Consider upgrading security for your workloads using Azure Trusted Launch VMs. To know more about Trusted Launch, please visit https://aka.ms/TrustedLaunch.
+w1 hazır
+w1 veri: 216 dosya, 10G, 80 s
+26/12/12 17:30:33 INFO Worker: Successfully registered with master spark://10.10.1.4:7077
+w2 hazır
+w2 veri: 216 dosya, 10G, 77 s
+26/12/12 17:32:04 INFO Worker: Successfully registered with master spark://10.10.1.4:7077
+{"label": "workers_e2as_x2", "start_utc": "2026-12-12T17:27:02+00:00", "end_utc": "2026-12-12T17:49:52+00:00", "hours": 0.381, "resources": "Standard_E2as_v4 disk_Premium_LRS_128 public_ip_standard Standard_E2as_v4 disk_Premium_LRS_128 public_ip_standard", "usd_per_hour": 0.3434, "est_cost_usd": 0.131, "note": ""}
+WARNING: Consider upgrading security for your workloads using Azure Trusted Launch VMs. To know more about Trusted Launch, please visit https://aka.ms/TrustedLaunch.
+WARNING: Consider upgrading security for your workloads using Azure Trusted Launch VMs. To know more about Trusted Launch, please visit https://aka.ms/TrustedLaunch.
+w1 hazır
+w1 veri: 216 dosya, 10G, 85 s
+rc=1
