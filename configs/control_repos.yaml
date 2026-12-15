@@ -9,7 +9,7 @@ repos:
   - name: netbsd-src
     url: https://github.com/NetBSD/src.git        # CVS'nin resmi git aynası
     group: banned
-    ban_date: null                                # kural sayfada var, tarihi doğrulanamadı
+    ban_date: "2024-05-15"                        # htdocs CVS rev 1.11 (riastradh): "Add clarification about LLMs."
   - name: qemu
     url: https://gitlab.com/qemu-project/qemu.git
     group: relaxed
