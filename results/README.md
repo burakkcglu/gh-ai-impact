@@ -51,3 +51,7 @@ Rapordaki her sayı bu klasördeki bir dosyadan gelir.
 | Kontrol repoları: aylık commit, üslup, AI izi; işaretli commit listesi | `tables/control_monthly.csv`, `control_ai_commits.csv`, `notes/control_policies.md` | `ghai.control_repos` |
 | AI trailer'ında adı geçen Claude modeli ve sürümü (aylık), ilk görülme ve çıkış tarihi | `tables/control_model_mentions.csv`, `control_model_firstseen.csv`, `notes/model_milestones.md` | `ghai.model_versions` (çıkış tarihleri `configs/model_releases.yaml`) |
 | Opus sürüm payları figürü | `figures/fig_model_versions.pdf` | `ghai.plots --only models` |
+| PR review/yorum olayları: bot hesapları listesi | `tables/review_actors.csv` | `ghai.review_bots actors` (ara veri `data/parquet/reviews`, git dışı) |
+| AI review alan PR payı (aylık), araç kırılımı | `tables/review_share_monthly.csv`, `review_tool_share.csv`, `review_bots_monthly.csv`, `notes/review_bots.md` | `ghai.review_bots summarize` (liste `configs/review_bots.yaml`) |
+| Review olayları çıkarma süresi | `logs/review_extract.log` | `ghai.review_bots extract` |
+| AI review figürü | `figures/fig_review_bots.pdf` | `ghai.plots --only reviews` |

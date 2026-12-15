@@ -1,0 +1,45 @@
+# AI kod inceleme botları (LLM tabanlı PR review). Liste results/tables/review_actors.csv'den seçildi (2026-12-16):
+# review/yorum olaylarında görülen [bot] hesapları, adından ve olay tiplerinden AI review aracı olduğu açık olanlar.
+# Dışarıda bırakılanlar:
+#  - kodlama ajanları (devin-ai-integration, google-labs-jules, openhands-ai, sweep-ai): kendi PR'larında yorum yazıyorlar
+#  - kural tabanlı analiz (sonarcloud, hound, codacy, codeclimate, github-advanced-security, prisma-cloud ...)
+#  - graphite-app: AI review'un yanında stack/merge-queue mesajları da yazıyor, ayrılamıyor
+#  - adında preprod/staging/test geçen ve tek ayda görülen uygulamalar (reviewbird*, miyuqapp*, ...)
+# "Copilot": 2025-04'ten itibaren Copilot code review bu login'le yazılıyor (öncesi copilot-pull-request-reviewer[bot]).
+# Aynı login coding agent için de kullanılıyor; bu yüzden AI review yalnız review ve review-comment olaylarında sayılır.
+ai_review:
+  copilot: ["Copilot", "copilot-pull-request-reviewer[bot]"]
+  coderabbit: ["coderabbitai[bot]"]
+  gemini: ["gemini-code-assist[bot]"]
+  sourcery: ["sourcery-ai[bot]"]
+  cursor: ["cursor[bot]", "cursor-com[bot]"]
+  greptile: ["greptile-apps[bot]"]
+  amazon_q: ["amazon-q-developer[bot]"]
+  codex: ["chatgpt-codex-connector[bot]"]
+  claude: ["claude[bot]"]
+  other_ai:
+    - "cr-gpt[bot]"
+    - "ellipsis-dev[bot]"
+    - "korbit-ai[bot]"
+    - "codereviewbot-ai[bot]"
+    - "qodo-merge-pro[bot]"
+    - "qodo-merge-pro-for-open-source[bot]"
+    - "qodo-merge-for-open-source[bot]"
+    - "codiumai-pr-agent-pro[bot]"
+    - "codiumai-pr-agent-free[bot]"
+    - "codiumai-pr-agent[bot]"
+    - "what-the-diff[bot]"
+    - "kodus-ai[bot]"
+    - "entelligence-ai-pr-reviews[bot]"
+    - "mrge-io[bot]"
+    - "cubic-dev-ai[bot]"
+    - "bito-code-review[bot]"
+    - "windsurf-bot[bot]"
+    - "watermelon-copilot-for-code-review[bot]"
+    - "quack-ai[bot]"
+    - "codeant-ai[bot]"
+    - "baz-reviewer[bot]"
+    - "recurseml[bot]"
+    - "devloai[bot]"
+    - "hyperlint-ai[bot]"
+    - "code-companion-ai[bot]"
