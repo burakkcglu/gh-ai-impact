@@ -2,7 +2,7 @@
 
 Kullanım: python -m ghai.plots [--tables results/tables] [--out results/figures]
 Çıktı: fig_trends.pdf (a: insan hesaplarının aktivitesi endeksli, b: AI payları), fig_bench.pdf (bench CSV'leri varsa)
-        fig_ablation_style.pdf (ablation_style_monthly.csv varsa)
+        fig_ablation_style.pdf (ablation_style_monthly.csv varsa), fig_model_versions.pdf (control_model_mentions.csv varsa)
 """
 from __future__ import annotations
 
@@ -157,11 +157,62 @@ def bench(bench_dir: Path, out: Path) -> None:
     fig.savefig(out / "fig_bench.png", dpi=200)
 
 
+def model_versions(tables: Path, out: Path, min_n: int = 50) -> None:
+    """Kontrol repolarında AI trailer'ında adı geçen Opus sürümleri (control_model_mentions.csv).
+
+    (a) Claude modelini sürümüyle adlandıran commit sayısı, (b) bu commit'ler içinde her Opus sürümünün payı.
+    n < min_n olan aylar içi boş işaretli. Kesikli çizgiler: Opus 4.6 (2026-02-05) ve Opus 5.5 (2026-09-22).
+    Renkler: referans kategorik paletin ilk altı yuvası, sabit sırada.
+    """
+    rows = rd(tables / "control_model_mentions.csv")
+    agg: dict[tuple[str, str], int] = defaultdict(int)
+    for r in rows:
+        agg[(r["month"], r["model"])] += int(r["commits"])
+    months = month_range("2025-12", max(m for m, _ in agg))
+    n = [agg[(m, "_claude_versioned")] for m in months]
+    x = [d(m) for m in months]
+    opus = ("opus 4.5", "opus 4.6", "opus 4.7", "opus 4.8", "opus 5", "opus 5.5")
+    pal = ("#257de0", "#f47230", "#00b894", "#f2a600", "#ee7fac", "#008a17")
+    fig, (a, b) = plt.subplots(2, 1, figsize=(3.5, 3.6), sharex=True, gridspec_kw={"height_ratios": [1, 2.2]})
+    partial = months[-1] == date.today().isoformat()[:7]  # içinde bulunulan ay eksik
+    a.bar(x, n, width=20, color=[MUTED] * (len(x) - partial) + ["white"] * partial, edgecolor=MUTED,
+          hatch=[""] * (len(x) - partial) + ["////"] * partial, linewidth=0.5)
+    if partial:
+        a.annotate("partial", (x[-1], n[-1]), xytext=(0, 2), textcoords="offset points", ha="center", fontsize=7,
+                   color=MUTED)
+    a.set_ylabel("Commits")
+    a.grid(axis="y", color=GRID, lw=0.5)
+    for (lab, day) in (("Opus 4.6", date(2026, 2, 5)), ("Opus 5.5", date(2026, 9, 22))):
+        for ax in (a, b):
+            ax.axvline(day, color=MUTED, lw=0.7, ls="--", zorder=1)
+        a.text(day, 1.04, lab, transform=a.get_xaxis_transform(), ha="center", fontsize=8, color=MUTED)
+    for mod, c in zip(opus, pal):
+        y = [100 * agg[(m, mod)] / k if k else None for m, k in zip(months, n)]
+        pts = [(xi, yi, k) for xi, yi, k in zip(x, y, n) if yi is not None]
+        b.plot([p[0] for p in pts], [p[1] for p in pts], color=c, lw=1.4, label=mod.replace("opus", "Opus"), zorder=3)
+        for xi, yi, k in pts:
+            b.plot(xi, yi, "o", ms=3.2, color=c, mfc=c if k >= min_n else "white", mew=1.0, zorder=4)
+        top = max(pts, key=lambda p: p[1])
+        if top[1] >= 30:
+            dx = -10 if mod == "opus 4.7" else 0
+            b.annotate(mod.replace("opus ", ""), (top[0], top[1]), xytext=(dx, 4), textcoords="offset points",
+                       ha="right" if dx else "center", fontsize=8, color=INK)
+    b.set_ylim(0, 100)
+    b.set_ylabel("Share of versioned Claude mentions (%)")
+    b.grid(axis="y", color=GRID, lw=0.5)
+    b.legend(frameon=False, ncol=3, loc="upper center", bbox_to_anchor=(0.5, -0.16), handlelength=1.2, columnspacing=1.0)
+    b.xaxis.set_major_locator(mdates.MonthLocator(bymonth=(1, 4, 7, 10)))
+    b.xaxis.set_major_formatter(mdates.DateFormatter("%b %y"))
+    fig.tight_layout(pad=0.4, h_pad=0.6)
+    fig.savefig(out / "fig_model_versions.pdf")
+    fig.savefig(out / "fig_model_versions.png", dpi=200)
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--tables", type=Path, default=ROOT / "results" / "tables")
     ap.add_argument("--out", type=Path, default=ROOT / "results" / "figures")
-    ap.add_argument("--only", choices=("all", "bench"), default="all")
+    ap.add_argument("--only", choices=("all", "bench", "models"), default="all")
     a = ap.parse_args()
     a.out.mkdir(parents=True, exist_ok=True)
     bench_dir = a.tables.parent / "bench"
@@ -169,7 +220,9 @@ def main() -> None:
         trends(a.tables, a.out)
         if (a.tables / "ablation_style_monthly.csv").exists():
             ablation(a.tables, a.out)
-    if (bench_dir / "scale.csv").exists():
+    if a.only in ("all", "models") and (a.tables / "control_model_mentions.csv").exists():
+        model_versions(a.tables, a.out)
+    if a.only != "models" and (bench_dir / "scale.csv").exists():
         bench(bench_dir, a.out)
 
 

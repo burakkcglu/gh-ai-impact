@@ -13,4 +13,4 @@ milestones:
   - {label: "Copilot coding agent", short: "Copilot coding agent", date: "2025-05-19", verified: true, source: "https://github.blog/changelog/2025-05-19-github-copilot-coding-agent-in-public-preview/"}
   - {label: "Claude Code GA", short: "Claude Code GA", date: "2025-05-22", verified: true, source: "https://www.anthropic.com/news/claude-4"}
   - {label: "Opus 4.6", short: "Opus 4.6", date: "2026-02-05", verified: true, source: "https://www.anthropic.com/news/claude-opus-4-6"}
-  - {label: "Opus 5.5", short: "Opus 5.5", date: "2026-09-22", verified: true, source: "https://www.anthropic.com/claude-opus-5-5"}
+  - {label: "Opus 5.5", short: "Opus 5.5", date: "2026-09-22", verified: true, source: "https://platform.claude.com/docs/en/release-notes/overview"}  # duyuru sayfasında tarih yok

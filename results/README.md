@@ -44,3 +44,10 @@ Rapordaki her sayı bu klasördeki bir dosyadan gelir.
 | Veri boyutu ölçeklemesi (1/6/12 ay, Spark 12/1 thread, Pandas): süre, olay/sn, tepe bellek, sonuç eşitliği | `bench/scale.csv`, `logs/bench_scale.log` | `ghai.bench scale` |
 | Ağır shuffle (commit tablosu countDistinct): AQE x shuffle partitions | `bench/shuffle_heavy.csv`, `logs/bench_shuffle_heavy.log` | `ghai.bench shuffle_heavy` |
 | Benchmark figürü | `figures/fig_bench.pdf` | `ghai.plots --only bench` |
+| Azure Spark standalone: worker sayısı, makine tipi (12 ay/2024), ağır shuffle | `bench/cluster_scale.csv`, `bench/cluster_shuffle.csv`, `logs/cluster_*.log`, `logs/azure_*.log` | `scripts/cluster/azure.sh`, `ghai.cluster_bench` |
+| Cluster süresi ve tahmini maliyeti | `bench/cluster_log.csv` | `ghai.cluster_log` |
+| GitHub Search API: sorgu kararlılığı, aylık ajan PR sayıları ve payları | `tables/search_api_probe.csv`, `search_agent_prs.csv`, `search_agent_share.csv`, `search_commit_windows.csv`, `notes/search_api_findings.md` | `ghai.search_probe`, `ghai.search_prs` |
+| Search API ile GH Archive ajan PR payı karşılaştırması (Oca–Eyl 2025) | `tables/search_vs_gharchive.csv`, `search_vs_gharchive_summary.csv` | `ghai.search_validate` |
+| Kontrol repoları: aylık commit, üslup, AI izi; işaretli commit listesi | `tables/control_monthly.csv`, `control_ai_commits.csv`, `notes/control_policies.md` | `ghai.control_repos` |
+| AI trailer'ında adı geçen Claude modeli ve sürümü (aylık), ilk görülme ve çıkış tarihi | `tables/control_model_mentions.csv`, `control_model_firstseen.csv`, `notes/model_milestones.md` | `ghai.model_versions` (çıkış tarihleri `configs/model_releases.yaml`) |
+| Opus sürüm payları figürü | `figures/fig_model_versions.pdf` | `ghai.plots --only models` |

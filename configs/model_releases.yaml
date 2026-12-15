@@ -1,0 +1,26 @@
+# Claude model çıkış tarihleri: Claude Platform release notes, "We've launched ..." satırının tarih başlığı.
+# Kaynak: https://platform.claude.com/docs/en/release-notes/overview (2026-12-16'da okundu).
+# Anahtar biçimi ghai.model_versions ile aynı: "<aile> <sürüm>" küçük harf.
+source: https://platform.claude.com/docs/en/release-notes/overview
+releases:
+  sonnet 3.7: "2025-02-24"
+  opus 4: "2025-05-22"
+  sonnet 4: "2025-05-22"
+  opus 4.1: "2025-08-05"
+  sonnet 4.5: "2025-09-29"
+  haiku 4.5: "2025-10-15"
+  opus 4.5: "2025-11-24"
+  opus 4.6: "2026-02-05"
+  sonnet 4.6: "2026-02-17"
+  opus 4.7: "2026-04-16"
+  opus 4.8: "2026-05-28"
+  fable 5: "2026-06-09"
+  mythos 5: "2026-06-09"
+  sonnet 5: "2026-06-30"
+  opus 5: "2026-07-24"
+  fable 5.1: "2026-09-01"
+  opus 5.5: "2026-09-22"
+  sonnet 5.5: "2026-09-28"
+  haiku 5.5: "2026-10-07"
+  fable 5.2: "2026-11-09"
+  mythos 5.2: "2026-11-09"
