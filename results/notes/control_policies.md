@@ -15,3 +15,20 @@
 - NetBSD: 1 commit with "Assisted-by: Claude:claude-opus-4-7" (2026-06, "Import bind 9.20.24"); the trailer comes from
   the imported upstream (BIND) changelog, not from a NetBSD developer.
 - Wine: no AI trailer of any kind, 2021-2026.
+
+## Comparison repos (checked 2026-12-15; dates = committer date of the commit that added the policy, via GitHub API)
+| Project | Policy | Date | Source | Status |
+|---|---|---|---|---|
+| Linux kernel | Allowed with disclosure; "AI agents MUST NOT add Signed-off-by tags." First version asked for "Assisted-by: AGENT_NAME:MODEL_VERSION [TOOL1] [TOOL2]"; 2026-08-03 commit 816d9992d9 "coding-assistants: simplify attribution" changed it to "Assisted-by: LLM". | 2026-01-06 (78d979db6c, coding-assistants.rst); 2026-01-20 (a66437c279, generated-content.rst) | https://docs.kernel.org/process/coding-assistants.html ; https://docs.kernel.org/process/generated-content.html | verified |
+| LLVM | "LLVM is liberal about AI-assisted code contributions"; human in the loop; disclosure, e.g. "Assisted-by:" trailer; AI forbidden for "good first issues". | 2026-01-16 (18695b27d5, llvm/docs/AIToolPolicy.md, #154441) | https://llvm.org/docs/AIToolPolicy.html | verified |
+| nixpkgs | Allowed with a responsible human in the loop; "Assisted-by:" trailer with tool and model; prose must not be LLM output (wording read via summary, not verbatim). | 2026-05-11 (e0962eb971, "CONTRIBUTING.md: establish initial automation/AI/LLM policy") | https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md | date verified; quotes from summary |
+| FreeBSD | No contributor AI policy found; committers guide describes a post-commit LLM review service ("Reported by: llm-postcr"). | - | https://docs.freebsd.org/en/articles/contributing/ ; committers-guide | no policy found |
+
+## Comparison results (ghai.control_repos; results/tables/control_monthly.csv)
+Share of non-merge commits with any AI mark (standard trailers or Assisted-by / AI-used-for / Generated-by), 2026 H2
+(Jul 1 - Dec 15): LLVM 23.9%, Linux 13.1%, nixpkgs 7.2%, FreeBSD 3.9%, QEMU 0.4%, Gentoo 0%, NetBSD 0%, Wine 0%.
+Before 2025 H2 every repo is at or near 0.
+Check of Assisted-by values since 2024 (keyword match for AI tools/models): Linux 6732/6844, LLVM 5556/5599,
+nixpkgs 4966/5032, FreeBSD 138/138, QEMU 30/30. Most of the rest are AI tools under custom names; nixpkgs has
+51 "nix-init" (not AI). Overcount from non-AI Assisted-by is below 2%.
+One Linux commit with author date in 2077 is dropped (future dates are treated as broken).

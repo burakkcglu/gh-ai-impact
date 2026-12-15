@@ -32,6 +32,7 @@ STRIP = [re.compile(r"(?im)^[ \t]*(co-authored-by|signed-off-by|reviewed-by|chan
 CONVENTIONAL = re.compile(r"(?i)^(feat|fix|chore|docs|refactor|test|tests|style|perf|build|ci|revert)(\([^)]*\))?!?: ")
 BULLET = re.compile(r"(?m)^[ \t]*[-*•][ \t]+\S")
 MULTILINE = re.compile(r"\n\s*\S")
+TODAY = __import__("datetime").date.today().isoformat()
 
 
 def commits(repo: Path, since: str) -> Iterator[tuple[str, str, str, str, str]]:
@@ -72,7 +73,7 @@ def main() -> None:
                                                     "conv": 0, "bullet": 0, "ai_marked": 0, "ai_author": 0}
                                            | {f"disc_{k}": 0 for k in disc})
         for sha, date, an, ae, msg in commits(repo, a.since):
-            if date[:10] < a.since:  # --since commit tarihine bakar; gruplama yazar tarihine göre
+            if date[:10] < a.since or date[:10] > TODAY:  # --since commit tarihine bakar; gelecek tarihli = bozuk
                 continue
             m = acc[date[:7]]
             cm = clean(msg)

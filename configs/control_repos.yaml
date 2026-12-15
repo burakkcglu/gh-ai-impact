@@ -19,6 +19,23 @@ repos:
     url: https://gitlab.winehq.org/wine/wine.git
     group: unknown
     ban_date: null
+  # Karşılaştırma: AI'ya beyanla izin veren ya da politikası olmayan projeler
+  - name: linux
+    url: https://github.com/torvalds/linux.git
+    group: disclosure
+    policy_date: "2026-01-06"                     # 78d979db6c coding-assistants.rst ("Assisted-by:" etiketi)
+  - name: llvm-project
+    url: https://github.com/llvm/llvm-project.git
+    group: disclosure
+    policy_date: "2026-01-16"                     # 18695b27d5 AIToolPolicy.md (#154441)
+  - name: nixpkgs
+    url: https://github.com/NixOS/nixpkgs.git
+    group: disclosure
+    policy_date: "2026-05-11"                     # e0962eb971 CONTRIBUTING.md automation/AI/LLM policy
+  - name: freebsd-src
+    url: https://github.com/freebsd/freebsd-src.git
+    group: unknown                                # katkıcı politikası bulunamadı
+    ban_date: null
 # Projelerin kendi beyan trailer'ları (commit_message imzalarına ek; ayrı sayılır).
 disclosure_trailers:
   ai_used_for: '(?im)^\s*ai-used-for\s*:'         # QEMU 2026 politikası
