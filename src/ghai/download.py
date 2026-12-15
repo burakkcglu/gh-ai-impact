@@ -1,6 +1,7 @@
 """Örneklem dosyalarını indirir: paralel, yeniden denemeli, kaldığı yerden devam eder.
 
-Kullanım: python -m ghai.download [--day YYYY-MM-DD] [--workers 6]
+Kullanım: python -m ghai.download [--day YYYY-MM-DD] [--workers 6] [--extension]
+--extension: configs/sampling.yaml extension bloğu (Ekim 2025 – Aralık 2026), data/raw_ext/ altına.
 """
 from __future__ import annotations
 
@@ -19,11 +20,14 @@ from tqdm import tqdm
 from .sampling import ROOT, Sample, load_config, sample_list
 
 RAW = ROOT / "data" / "raw"
+RAW_EXT = ROOT / "data" / "raw_ext"
+EXT_FIRST = "2025-10-01"  # bu tarihten sonraki dosyalar uzatma örneklemi
 LOG = ROOT / "results" / "logs" / "download_log.csv"
 
 
 def target(s: Sample) -> Path:
-    return RAW / f"{s.day:%Y}" / f"{s.day:%m}" / f"{s.key}.json.gz"
+    root = RAW_EXT if s.day.isoformat() >= EXT_FIRST else RAW
+    return root / f"{s.day:%Y}" / f"{s.day:%m}" / f"{s.key}.json.gz"
 
 
 def gzip_ok(path: Path) -> bool:
@@ -70,8 +74,15 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--day", help="yalnızca bu günün dosyaları")
     ap.add_argument("--workers", type=int, default=6)
+    ap.add_argument("--extension", action="store_true")
     args = ap.parse_args()
-    samples = sample_list(load_config())
+    cfg = load_config()
+    if args.extension:
+        ext = cfg["extension"]
+        cfg = cfg | {"start_month": ext["start_month"], "end_month": ext["end_month"]}
+    samples = sample_list(cfg)
+    if args.extension and len(samples) != cfg["extension"]["expected_files"]:
+        raise SystemExit(f"uzatma: beklenen {cfg['extension']['expected_files']}, üretilen {len(samples)}")
     if args.day:
         samples = [s for s in samples if s.day.isoformat() == args.day]
         if not samples:

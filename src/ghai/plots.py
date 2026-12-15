@@ -3,7 +3,7 @@
 Kullanım: python -m ghai.plots [--tables results/tables] [--out results/figures]
 Çıktı: fig_trends.pdf (a: insan hesaplarının aktivitesi endeksli, b: AI payları), fig_bench.pdf (bench CSV'leri varsa)
         fig_ablation_style.pdf (ablation_style_monthly.csv varsa), fig_model_versions.pdf (control_model_mentions.csv varsa),
-        fig_review_bots.pdf (review_tool_share.csv varsa)
+        fig_review_bots.pdf (search_review_bots.csv varsa)
 """
 from __future__ import annotations
 
@@ -209,45 +209,53 @@ def model_versions(tables: Path, out: Path, min_n: int = 50) -> None:
     fig.savefig(out / "fig_model_versions.png", dpi=200)
 
 
-def review_bots(tables: Path, out: Path) -> None:
-    """(a) review alan PR'lar içinde AI review alanların payı, (b) araç başına pay (review_share_monthly.csv,
-    review_tool_share.csv). Kesikli: ChatGPT, Gemini Code Assist for GitHub (2025-02-25) ve Copilot code review
-    (2025-02-26) önizlemeleri; noktalı: 24 Mayıs 2025 veri kaybı (oranlar etkilenmez, sayılar etkilenir)."""
-    share = rd(tables / "review_share_monthly.csv")
-    tool = rd(tables / "review_tool_share.csv")
-    fig, (a, b) = plt.subplots(2, 1, figsize=(3.5, 3.8), gridspec_kw={"height_ratios": [1, 1.25]})
-    a.plot([d(r["month"]) for r in share], [float(r["ai_pr_pct"]) for r in share], color=C[0], lw=1.4)
-    a.set_ylabel("PRs with AI review (%)")
-    a.set_xlim(date(2021, 1, 1), date(2025, 10, 15))
+def review_bots(tables: Path, out: Path, gha_end: str = "2026-02") -> None:
+    """AI review: (a) review alan PR'lar içinde AI review alanların payı, GH Archive ve Search API;
+    (b) Search API araç kırılımı; (c) Search API, tüm açılan PR'lar içinde AI review alan ve review alan PR'lar.
+    GH Archive uzatması gha_end'den sonra PR/review olaylarının çoğunu kaçırıyor (ext_coverage.csv), çizilmez.
+    Kesikli: ChatGPT ve Copilot/Gemini review önizlemeleri (2025-02-25/26)."""
+    gha = [r for r in rd(tables / "review_share_monthly.csv") if r["month"] <= gha_end]
+    srch = rd(tables / "search_review_bots.csv")
+    anyr = [r for r in srch if r["group"] == "ai_any"]
+    fig, (a, b, c) = plt.subplots(3, 1, figsize=(3.5, 5.4), gridspec_kw={"height_ratios": [1.1, 1.1, 0.8]})
+    a.plot([d(r["month"]) for r in gha], [float(r["ai_pr_pct"]) for r in gha], color=C[0], lw=1.4,
+           label="GH Archive (6-hour window)")
+    a.plot([d(r["month"]) for r in anyr], [float(r["pct_of_reviewed"]) for r in anyr], color=C[1], lw=1.4,
+           label="Search API (all reviews)")
+    a.set_ylabel("Reviewed PRs with\nAI review (%)")
+    a.set_xlim(date(2021, 1, 1), date(2026, 12, 15))
     a.xaxis.set_major_locator(mdates.YearLocator())
     a.xaxis.set_major_formatter(mdates.DateFormatter("%Y"))
+    a.legend(frameon=False, loc="upper left", handlelength=1.2)
     lo = date(2024, 1, 1)
-    keep = ("copilot", "coderabbit", "gemini", "codex")
-    pal = ("#257de0", "#f47230", "#00b894", "#f2a600", "#ee7fac")
-    months = sorted({r["month"] for r in tool if d(r["month"]) >= lo})
-    series = {k: defaultdict(float) for k in keep + ("other",)}
-    for r in tool:
-        k = r["tool"] if r["tool"] in keep else "other"
-        series[k][r["month"]] += float(r["pr_pct"])
-    names = {"copilot": "Copilot", "coderabbit": "CodeRabbit", "gemini": "Gemini", "codex": "Codex", "other": "Other AI"}
-    for (k, c) in zip(series, pal):
-        ys = [series[k].get(m, 0.0) for m in months]
-        b.plot([d(m) for m in months], ys, color=c, lw=1.4, label=names[k])
-    b.set_ylabel("PRs reviewed by tool (%)")
-    b.set_xlim(lo, date(2025, 10, 15))
-    b.xaxis.set_major_locator(mdates.MonthLocator(bymonth=(1, 4, 7, 10)))
-    b.xaxis.set_major_formatter(mdates.DateFormatter("%b %y"))
-    b.legend(frameon=False, ncol=3, loc="upper left", handlelength=1.2, columnspacing=1.0)
+    keep = ("copilot", "coderabbit", "codex", "gemini")
+    pal = ("#257de0", "#f47230", "#00b894", "#f2a600")
+    names = {"copilot": "Copilot", "coderabbit": "CodeRabbit", "codex": "Codex", "gemini": "Gemini"}
+    for k, col in zip(keep, pal):
+        rs = [r for r in srch if r["group"] == k]
+        b.plot([d(r["month"]) for r in rs], [float(r["pct_of_reviewed"]) for r in rs], color=col, lw=1.4, label=names[k])
+    b.set_ylabel("Reviewed PRs, by\ntool (%)")
+    b.legend(frameon=False, ncol=2, loc="upper left", handlelength=1.2, columnspacing=1.0)
+    c.plot([d(r["month"]) for r in anyr], [100 * int(r["reviewed_prs"]) / int(r["all_prs"]) for r in anyr],
+           color=MUTED, lw=1.4, label="Any review")
+    c.plot([d(r["month"]) for r in anyr], [100 * int(r["prs"]) / int(r["all_prs"]) for r in anyr],
+           color=C[1], lw=1.4, label="AI review")
+    c.set_ylabel("All new PRs (%)")
+    c.set_ylim(0, 26)
+    c.legend(frameon=False, ncol=2, loc="upper right", handlelength=1.2)
+    for ax in (b, c):
+        ax.set_xlim(lo, date(2026, 12, 15))
+        ax.xaxis.set_major_locator(mdates.MonthLocator(bymonth=(1, 7)))
+        ax.xaxis.set_major_formatter(mdates.DateFormatter("%b %y"))
     for ax in (a, b):
         ax.set_ylim(bottom=0)
+    for ax in (a, b, c):
         ax.grid(axis="y", color=GRID, lw=0.5)
         ax.axvline(date(2025, 2, 26), color=MUTED, lw=0.7, ls="--", zorder=1)
-        ax.axvline(date(2025, 5, 24), color=MUTED, lw=0.7, ls=":", zorder=1)
     a.axvline(date(2022, 11, 30), color=MUTED, lw=0.7, ls="--", zorder=1)
     a.text(date(2022, 11, 30), 1.02, "ChatGPT", transform=a.get_xaxis_transform(), ha="center", fontsize=8, color=MUTED)
-    a.text(date(2025, 2, 26), 1.02, "AI review", transform=a.get_xaxis_transform(), ha="center",
-           fontsize=8, color=MUTED)
-    fig.tight_layout(pad=0.4, h_pad=0.8)
+    a.text(date(2025, 2, 26), 1.02, "AI review", transform=a.get_xaxis_transform(), ha="center", fontsize=8, color=MUTED)
+    fig.tight_layout(pad=0.4, h_pad=0.7)
     fig.savefig(out / "fig_review_bots.pdf")
     fig.savefig(out / "fig_review_bots.png", dpi=200)
 
@@ -266,7 +274,7 @@ def main() -> None:
             ablation(a.tables, a.out)
     if a.only in ("all", "models") and (a.tables / "control_model_mentions.csv").exists():
         model_versions(a.tables, a.out)
-    if a.only in ("all", "reviews") and (a.tables / "review_tool_share.csv").exists():
+    if a.only in ("all", "reviews") and (a.tables / "search_review_bots.csv").exists():
         review_bots(a.tables, a.out)
     if a.only in ("all", "bench") and (bench_dir / "scale.csv").exists():
         bench(bench_dir, a.out)

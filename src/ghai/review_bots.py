@@ -1,4 +1,7 @@
-"""PR inceleme ve yorum olayları: kim inceliyor? AI review botlarının payı (Ocak 2021 – Eylül 2025 örneklemi).
+"""PR inceleme ve yorum olayları: kim inceliyor? AI review botlarının payı.
+
+Örneklem: data/raw (Ocak 2021 – Eylül 2025) ve varsa data/raw_ext (uzatma, Ekim 2025 – Aralık 2026).
+Olay tipi ve hesap adı Ekim 2025 payload kırpmasından etkilenmez.
 
 ETL yalnız Push/PR/Create/Issues olaylarını tutuyor; bu modül aynı ham dosyalardan PR inceleme olaylarını ayrı çıkarır.
 
@@ -50,7 +53,7 @@ SCHEMA = st(
 
 
 def extract(master: str) -> None:
-    paths = sorted(glob.glob(str(ROOT / "data/raw/*/*/*.json.gz")))
+    paths = sorted(glob.glob(str(ROOT / "data/raw/*/*/*.json.gz")) + glob.glob(str(ROOT / "data/raw_ext/*/*/*.json.gz")))
     spark = spark_session(master, "ghai-reviews")
     t0 = time.time()
     p = F.col("payload")

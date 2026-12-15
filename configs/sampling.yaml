@@ -8,6 +8,12 @@ exclude_dates:
   - "2025-09-08"            # GitHub payload kırpma testi. Not: Pazartesi; 2. Çarşamba kuralına zaten girmez.
 url_template: "https://data.gharchive.org/{date}-{hour}.json.gz"   # saat başında sıfır yok
 expected_files: 342
+# Uzatma örneklemi (aynı kural): yalnız olay tipi ve hesap adı gereken analizler için (ghai.review_bots).
+# Dosyalar data/raw_ext/ altına iner; ETL ve ana örneklem bunları görmez. Payload Ekim 2025'ten itibaren kırpılmış.
+extension:
+  start_month: "2025-10"
+  end_month: "2026-12"
+  expected_files: 90
 breaks:
   event_loss_start: "2025-05-24"      # mutlak sayılar Nisan 2025'te biter
   payload_trim_start: "2025-10-09"    # GH Archive'da kırpılmış şema

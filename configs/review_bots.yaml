@@ -43,3 +43,16 @@ ai_review:
     - "devloai[bot]"
     - "hyperlint-ai[bot]"
     - "code-companion-ai[bot]"
+# GitHub Search API'de review botları (reviewed-by:app/<slug>). 2026-12-16'da Eylül 2025 için denendi, hepsi sonuç verdi.
+# Aynı sorguda birden çok reviewed-by OR gibi çalışıyor (coderabbit 61,278 + gemini 39,809 -> 98,640).
+# "Copilot" login'i reviewed-by ile aranamıyor (422); reviewer uygulaması copilot-pull-request-reviewer.
+search_apps:
+  copilot: copilot-pull-request-reviewer
+  coderabbit: coderabbitai
+  gemini: gemini-code-assist
+  codex: chatgpt-codex-connector
+  cursor: cursor
+  greptile: greptile-apps
+  sourcery: sourcery-ai
+  amazon_q: amazon-q-developer
+  claude: claude
