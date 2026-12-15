@@ -1,0 +1,26 @@
+# Kontrol repoları: AI politikası olan / olmayan projeler. Kaynaklar: results/notes/control_policies.md
+# Klonlar repos_control/ altında (git dışı): git clone --bare --filter=tree:0 --shallow-since=2020-06-01 <url>
+# group: banned (resmi yasak), relaxed (yasak sonra gevşetildi), unknown (politika bulunamadı)
+repos:
+  - name: gentoo
+    url: https://github.com/gentoo/gentoo.git     # gitweb.gentoo.org/repo/gentoo.git aynası
+    group: banned
+    ban_date: "2024-04-14"                        # council oylaması, doğrulandı
+  - name: netbsd-src
+    url: https://github.com/NetBSD/src.git        # CVS'nin resmi git aynası
+    group: banned
+    ban_date: null                                # kural sayfada var, tarihi doğrulanamadı
+  - name: qemu
+    url: https://gitlab.com/qemu-project/qemu.git
+    group: relaxed
+    ban_date: "2025-06-24"                        # commit 3d40db0e
+    relaxed_date: "2026-12-04"                    # commit d16faf69
+  - name: wine
+    url: https://gitlab.winehq.org/wine/wine.git
+    group: unknown
+    ban_date: null
+# Projelerin kendi beyan trailer'ları (commit_message imzalarına ek; ayrı sayılır).
+disclosure_trailers:
+  ai_used_for: '(?im)^\s*ai-used-for\s*:'         # QEMU 2026 politikası
+  assisted_by: '(?im)^\s*assisted-by\s*:'
+  generated_by: '(?im)^\s*generated-by\s*:'

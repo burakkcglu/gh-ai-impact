@@ -1,0 +1,50 @@
+repo,sha,author_date,tools,author_tool,disclosure,subject
+netbsd-src,f3b327fa6f8b4ff6f758a8b9e8190aa20109e222,2026-06-19T19:51:55Z,,,assisted_by,Import bind 9.20.24 (previous was 9.20.23)
+qemu,a4de3d6e91850c2e7ccfe4e0bda86959f5b4fbe0,2026-11-20T18:12:34+01:00,,,ai_used_for,hw/scsi/ncr53c710: Bump the migration version
+qemu,ffa3183a1c8af8dad0d1c4260762bfdd9aa5e8e9,2026-11-20T18:12:33+01:00,,,ai_used_for,hw/scsi/ncr53c710: Document the SIGP latch deviation
+qemu,b3eb023d9bc4247a229b1bb8c8a3d1c53b44208d,2026-11-20T18:12:32+01:00,,,ai_used_for,hw/scsi/lasi_ncr710: Map the full LASI SCSI module page
+qemu,799d3c5876aebd44e896dc540b951f1147eb9dc6,2026-11-20T18:12:31+01:00,,,ai_used_for,hw/scsi/ncr53c710: Guard SCRIPTS reentrancy and cancel requests on soft reset
+qemu,50e43532c2f6effd8e77e6a01cc737736fcb4f30,2026-11-20T18:12:30+01:00,,,ai_used_for,hw/scsi/ncr53c710: Append SAVE DATA POINTERS after MESSAGE REJECT for HP-UX
+qemu,06f5331cc1743bbdb4abab53ac49bc07a13bd166,2026-11-20T18:12:29+01:00,,,ai_used_for,hw/scsi/ncr53c710: Drain asynchronous transfers in the register write
+qemu,e93511f13b31cef95491e3a150b153570d572b3a,2026-11-20T18:12:28+01:00,,,ai_used_for,hw/scsi/ncr53c710: Deliver completions from bottom halves
+qemu,f6e107f3219f946043676dc6af3e2f4d7fa72006,2026-11-20T18:12:27+01:00,,,ai_used_for,hw/scsi/ncr53c710: Rewrite the 53C710 SCRIPTS engine
+qemu,046384d89a4636865c4e352808098eef8a44f59e,2026-11-20T18:12:26+01:00,,,ai_used_for,hw/scsi: Move shared LSI/NCR definitions to lsi_scsi.h
+qemu,093fed6f9c1b7f66b51a95ee310be9968c756305,2026-11-20T18:12:25+01:00,,,ai_used_for,hw/scsi/ncr53c710: Keep DCNTL.EA and DMODE.FC1 across an ISTAT.RST reset
+qemu,000adf2cde15072ad5c9d2e109a70d72ad16bdcb,2026-11-20T18:12:24+01:00,,,ai_used_for,hw/scsi/lasi_ncr710: Limit max_target and max_lun to 7
+qemu,3350c9a7a7a8244b4d57ee788ade0b85f4131152,2026-11-20T18:12:23+01:00,,,ai_used_for,"hw/scsi/scsi-disk: Add quirk_mode_page_no_flexible_disk, use it on the 715"
+qemu,2f88286f4a489f48b3d77f4abc5dda7e32f854df,2026-11-20T18:12:22+01:00,,,ai_used_for,hw/scsi/ncr53c710: Do not load SBCL from DBC after a SCRIPTS phase move
+qemu,d327d5b194511e83a1c5e2574d004564933c950d,2026-11-20T18:12:21+01:00,,,ai_used_for,hw/scsi/ncr53c710: Cancel the in-flight request on soft reset
+qemu,16e9879ed2ff5c7e0e6824abd80fc7e36a1ea7bb,2026-10-28T11:53:42+01:00,,,ai_used_for,tests/tcg/aarch64: Add vector immediate regression tests
+qemu,f2ad736f63a62f00bd99398fca0ef2c8d4cd411a,2026-10-29T15:13:24+01:00,,,ai_used_for,tests/tcg/mips: Add MSA load/store tests
+qemu,579261b3609447b9ece8b1f6f6b6980560668acc,2026-05-05T00:42:57-06:00,,,assisted_by,"bsd-user: Add scheduler, cpuset, kmod, and misc syscall dispatch"
+qemu,45434469d1ef8b490e4db2aecea2e8565f7f85fa,2026-05-05T00:40:45-06:00,,,assisted_by,bsd-user: Add scheduler and cpuset functions to os-misc.h
+qemu,ebe00ad8fbaa0e4e43200f1513a8b4c886323180,2026-05-05T00:38:32-06:00,,,assisted_by,bsd-user: Add extended attribute and ACL system call dispatch
+qemu,78c0953502d876e758274a0ebbdfa192b87e5b53,2026-05-05T00:37:28-06:00,,,assisted_by,bsd-user: Add os-extattr.c with ACL conversion functions
+qemu,08aa32d881ae81630d39a74223f63b78d54cae19,2026-05-05T00:35:43-06:00,,,assisted_by,bsd-user: Add ACL system call shims to os-extattr.h
+qemu,0619470257869dada67c216826acb6bc357e6dc8,2026-05-05T00:35:27-06:00,,,assisted_by,bsd-user: Add link and list extattr functions to os-extattr.h
+qemu,9932e87be3dec8ffa0047841b60cfccb44ce3500,2026-05-05T00:35:08-06:00,,,assisted_by,bsd-user: Add os-extattr.h with file and fd extattr functions
+qemu,439de40a1c0504b1e7466067f754dedc6e924a15,2026-05-05T00:33:41-06:00,,,assisted_by,bsd-user: Add thread system call dispatch
+qemu,c035f0f1b3e1bef5711e59e88dbc98b0fe3591c3,2026-05-05T00:31:33-06:00,,,assisted_by,bsd-user: Add do_freebsd__umtx_op to os-thread.h
+qemu,c7a9d2fd95ef1dec9afb518328f42a5c10446246,2026-05-05T00:31:09-06:00,,,assisted_by,bsd-user: Add os-thread.h with thr and context functions
+qemu,c598b446c1fff23cdc5d5fccd9b77571f274ef9e,2026-05-05T00:30:30-06:00,,,assisted_by,bsd-user: Add cpu_copy and make init_task_state non-static
+qemu,e3c8f6fad39fb7ea5edbabbbf362976dab45eb3d,2026-05-05T00:18:16-06:00,,,assisted_by,bsd-user: Add time system call dispatch
+qemu,8f622c03432f7168c956bcc3cb4fca3395a9cf86,2026-05-05T00:16:29-06:00,,,assisted_by,bsd-user: Add os-time.c and time-related type definitions
+qemu,613018679dfbca349b77281a3635adb321e6e28f,2026-05-05T00:13:06-06:00,,,assisted_by,"bsd-user: Add sigtimedwait, itimer, and futimens to os-time.h"
+qemu,e63dc39dd9fd043598a6e6d4ebe03961da8e15d9,2026-05-05T00:12:28-06:00,,,assisted_by,bsd-user: Add kqueue and kevent functions to os-time.h
+qemu,e0d96adb77f2e46ac7b5e4472e052c2e5d1761f9,2026-05-05T00:11:28-06:00,,,assisted_by,"bsd-user: Add select, pselect, and ppoll to os-time.h"
+qemu,58ebc013e609c856bd406ab3bebe8017aa629fa1,2026-05-05T00:10:51-06:00,,,assisted_by,"bsd-user: Add utimes, futimes, and ktimer functions to os-time.h"
+qemu,15461df2a82c7ce40642f4ed09f915d522eb4802,2026-05-05T00:09:59-06:00,,,assisted_by,bsd-user: Add os-time.h with clock and time-of-day functions
+qemu,d0d525895ce181d2478a67717fd043055f3bfc79,2026-05-05T00:04:56-06:00,,,assisted_by,bsd-user: Add socket system call dispatch
+qemu,b5f5b89fd5f4129d574b81fbaa4161ee41b311dd,2026-05-04T23:55:59-06:00,,,assisted_by,"bsd-user: Add os-socket.[ch] sendmsg, recvmsg and cmsg"
+qemu,f9636bbce8de3d29e921d809ce2ade6a29c89a30,2026-05-05T00:01:45-06:00,,,assisted_by,bsd-user: Add FreeBSD socket system calls
+qemu,7fa2e0319b461bddde5c0ffa45028529e8764aa0,2026-05-04T23:51:48-06:00,,,assisted_by,bsd-user: Add socket shims socketpair through shutdown
+qemu,34c959d2a21dcd97249571433a78cd1fbce3639f,2026-05-04T23:50:58-06:00,,,assisted_by,bsd-user: Add bsd-socket.h with bind through getsockname
+qemu,1f4afa2fac115062d76eff65e1d950417ff95779,2026-05-05T00:01:45-06:00,,,assisted_by,bsd-user: Add FreeBSD socket helpers and sockaddr conversion
+qemu,612f7fff07defc9b556c74a8e7368f7f028ff892,2026-05-04T23:43:37-06:00,,,assisted_by,"bsd-user: Add poll, poll2, lseek, pipe, and swap system call shims"
+qemu,9404399dcbfe566bf4b45fbc047a4a0fd5303ea7,2026-05-04T23:45:56-06:00,,,assisted_by,"bsd-user: Add os-file.h with chflagsat, close_range, and more"
+qemu,bee70cc4485d330ebc9c6b58d3188249870fa3d2,2026-05-04T23:40:08-06:00,,,assisted_by,bsd-user: Add signal system call dispatch
+qemu,67568c862e2d8243f4fd45734953117f496b3b66,2026-05-04T23:39:14-06:00,,,assisted_by,bsd-user: Add signal shims sigwait through kill and os-signal.h
+qemu,1ed3a969e539a836abd027a9b994983da48615e0,2026-05-04T23:38:20-06:00,,,assisted_by,bsd-user: Add bsd-signal.h with sigaction through sigreturn
+qemu,aae3d5018713aaa8cdf08c47183822b9e9da3666,2026-05-04T23:30:42-06:00,,,assisted_by,bsd-user: Rename cpu_env to env throughout bsd-user
+qemu,03e7b6262e9c099a53f75feca28def91883b0208,2026-09-02T17:59:55+01:00,,,ai_used_for,hw/char/stm32l4x5_usart: Accept character input upon RDR read
+qemu,7f2464103035497076e31947650b4a8b79607221,2026-09-03T15:27:20+01:00,,,ai_used_for,linux-user: madvise() on unmapped ranges should return ENOMEM
