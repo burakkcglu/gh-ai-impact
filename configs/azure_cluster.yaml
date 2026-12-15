@@ -1,5 +1,6 @@
 # Azure Spark standalone cluster deneyi. Kota ve fiyatlar 2026-12-12'de ölçüldü.
 # Kota (Azure for Students): bölge başına toplam 6 vCPU, aile başına 4 vCPU, 3 Standard public IP.
+# d2as_x4/x8 ayrı bir pay-as-you-go aboneliğinde (AZ_SUB): bölge 10 vCPU, aile 10 vCPU (2026-12-15).
 # İzinli bölgelerden yalnız belgiumcentral ve italynorth küçük VM açabiliyor (az vm list-skus).
 # Fiyat kaynağı: https://prices.azure.com/api/retail/prices (Linux, pay-as-you-go, USD).
 region: belgiumcentral
@@ -27,4 +28,6 @@ configs:
   - {name: d2as_x1, size: Standard_D2as_v4, workers: 1, cores: 2, ram_gb: 8, worker_mem: 6g, exec_mem: 5g}
   - {name: d4as_x1, size: Standard_D4as_v4, workers: 1, cores: 4, ram_gb: 16, worker_mem: 13g, exec_mem: 11g}
   - {name: e2as_x2, size: Standard_E2as_v4, workers: 2, cores: 2, ram_gb: 16, worker_mem: 13g, exec_mem: 11g}
+  - {name: d2as_x4, size: Standard_D2as_v4, workers: 4, cores: 2, ram_gb: 8, worker_mem: 6g, exec_mem: 5g}
+  - {name: d2as_x8, size: Standard_D2as_v4, workers: 8, cores: 2, ram_gb: 8, worker_mem: 6g, exec_mem: 5g}
   - {name: d2s_x2, size: Standard_D2s_v4, workers: 2, cores: 2, ram_gb: 8, worker_mem: 6g, exec_mem: 5g}

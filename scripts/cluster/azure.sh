@@ -11,6 +11,9 @@
 set -euo pipefail
 cd "$(dirname "$0")/../.."
 AZ=${AZ:-$HOME/.local/bin/az}
+# AZ_SUB: abonelik adı veya id (boşsa CLI'nin varsayılan aboneliği)
+ACCT=(); [ -z "${AZ_SUB:-}" ] || ACCT=(--subscription "$AZ_SUB")
+az_() { "$AZ" "$@" "${ACCT[@]}"; }
 PY=.venv/bin/python
 export PYTHONPATH=src
 mkdir -p data/cluster results/logs
@@ -25,11 +28,11 @@ SSHO=(-i "$KEY" -o StrictHostKeyChecking=accept-new -o UserKnownHostsFile=data/c
 cfg() {  # cfg <config> <alan>
   $PY -c "import yaml,sys; c={x['name']:x for x in yaml.safe_load(open('configs/azure_cluster.yaml'))['configs']}; print(c[sys.argv[1]][sys.argv[2]])" "$1" "$2"
 }
-ip_of() { $AZ vm show -d -g $RG -n "$1" --query publicIps -o tsv; }
+ip_of() { az_ vm show -d -g $RG -n "$1" --query publicIps -o tsv; }
 rsh() { local h=$1; shift; ssh "${SSHO[@]}" ghai@"$(ip_of "$h")" "$@"; }
 
 mkvm() {  # mkvm <ad> <boyut> <özel IP> <disk sku> <disk GB>
-  $AZ vm create -g $RG -n "$1" -l $LOC --image Ubuntu2404 --size "$2" --vnet-name ghai-vnet --subnet s1 \
+  az_ vm create -g $RG -n "$1" -l $LOC --image Ubuntu2404 --size "$2" --vnet-name ghai-vnet --subnet s1 \
     --private-ip-address "$3" --nsg "" --public-ip-sku Standard --admin-username ghai --ssh-key-values "$KEY.pub" \
     --storage-sku "$4" --os-disk-size-gb "$5" --custom-data scripts/cluster/cloud-init.sh \
     --nic-delete-option Delete --os-disk-delete-option Delete -o none
@@ -46,11 +49,11 @@ wait_ready() {  # cloud-init bitene kadar bekle (en fazla ~15 dk)
 base() {
   [ -f "$KEY" ] || ssh-keygen -t ed25519 -N "" -f "$KEY" -C ghai-azure -q
   local me; me=$(curl -s https://api.ipify.org)
-  $AZ group create -n $RG -l $LOC -o none
-  $AZ network nsg create -g $RG -n ghai-nsg -o none
-  $AZ network nsg rule create -g $RG --nsg-name ghai-nsg -n ssh-me --priority 100 --protocol Tcp \
+  az_ group create -n $RG -l $LOC -o none
+  az_ network nsg create -g $RG -n ghai-nsg -o none
+  az_ network nsg rule create -g $RG --nsg-name ghai-nsg -n ssh-me --priority 100 --protocol Tcp \
     --source-address-prefixes "$me/32" --destination-port-ranges 22 --access Allow -o none
-  $AZ network vnet create -g $RG -n ghai-vnet --address-prefix 10.10.0.0/16 --subnet-name s1 \
+  az_ network vnet create -g $RG -n ghai-vnet --address-prefix 10.10.0.0/16 --subnet-name s1 \
     --subnet-prefix 10.10.1.0/24 --network-security-group ghai-nsg -o none
   $PY -m ghai.cluster_log start master Standard_D2_v4 disk_StandardSSD_LRS_64 public_ip_standard
   mkvm master Standard_D2_v4 $MIP StandardSSD_LRS 64
@@ -59,6 +62,8 @@ base() {
 
 prep() {
   tar c src configs | rsh master "tar x -C $REMOTE"
+  # önceki koşuların CSV'leri: cluster_bench bunlara ekler, fetch yereldekini silmez
+  tar c results/bench/cluster_scale.csv results/bench/cluster_shuffle.csv | rsh master "tar x -C $REMOTE"
   # 2024 örneklemi: dosya adı ve boyutu yereldeki kopyadan; master gharchive.org'dan indirir, boyut kontrolü yapar
   find data/raw/2024 -name '*.json.gz' -printf '%P %s\n' | sort > data/cluster/raw2024.txt
   rsh master "cat > $REMOTE/data/raw2024.txt" < data/cluster/raw2024.txt
@@ -128,7 +133,10 @@ run() {
 fetch() {
   local ip; ip=$(ip_of master)
   for f in cluster_scale cluster_shuffle; do
-    scp "${SSHO[@]}" -q ghai@"$ip":$REMOTE/results/bench/$f.csv results/bench/ 2>/dev/null || true
+    scp "${SSHO[@]}" -q ghai@"$ip":$REMOTE/results/bench/$f.csv data/cluster/$f.remote.csv 2>/dev/null || continue
+    if [ "$(wc -l < data/cluster/$f.remote.csv)" -ge "$(wc -l < results/bench/$f.csv)" ]; then
+      cp data/cluster/$f.remote.csv results/bench/$f.csv
+    else echo "fetch: master'daki $f.csv yereldekinden kısa, yazılmadı" >&2; fi
   done
 }
 
@@ -136,17 +144,17 @@ stop_worker() { rsh "w$1" "pkill -f [d]eploy.worker.Worker || true"; }
 
 del_workers() {
   local c=$1 n; n=$(cfg "$c" workers)
-  for i in $(seq "$n"); do $AZ vm delete -g $RG -n "w$i" --yes -o none & done
+  for i in $(seq "$n"); do az_ vm delete -g $RG -n "w$i" --yes -o none & done
   wait
-  for i in $(seq "$n"); do $AZ network public-ip delete -g $RG -n "w${i}PublicIP" -o none || true; done
+  for i in $(seq "$n"); do az_ network public-ip delete -g $RG -n "w${i}PublicIP" -o none || true; done
   $PY -m ghai.cluster_log end "workers_$c"
 }
 
 down() {
   fetch || true
-  $AZ group delete -n $RG --yes
+  az_ group delete -n $RG --yes
   $PY -m ghai.cluster_log end master --note "resource group silindi"
-  echo "group exists: $($AZ group exists -n $RG)"
+  echo "group exists: $(az_ group exists -n $RG)"
 }
 
 "$@"

@@ -1,0 +1,21 @@
+WARNING: Consider upgrading security for your workloads using Azure Trusted Launch VMs. To know more about Trusted Launch, please visit https://aka.ms/TrustedLaunch.
+WARNING: Consider upgrading security for your workloads using Azure Trusted Launch VMs. To know more about Trusted Launch, please visit https://aka.ms/TrustedLaunch.
+WARNING: Consider upgrading security for your workloads using Azure Trusted Launch VMs. To know more about Trusted Launch, please visit https://aka.ms/TrustedLaunch.
+WARNING: Consider upgrading security for your workloads using Azure Trusted Launch VMs. To know more about Trusted Launch, please visit https://aka.ms/TrustedLaunch.
+w1 hazır
+w1 veri: 216 dosya, 10G, 80 s
+26/12/15 20:07:18 INFO Worker: Successfully registered with master spark://10.10.1.4:7077
+w2 hazır
+w2 veri: 216 dosya, 10G, 79 s
+26/12/15 20:08:47 INFO Worker: Successfully registered with master spark://10.10.1.4:7077
+w3 hazır
+w3 veri: 216 dosya, 10G, 77 s
+26/12/15 20:10:16 INFO Worker: Successfully registered with master spark://10.10.1.4:7077
+w4 hazır
+w4 veri: 216 dosya, 10G, 80 s
+26/12/15 20:11:46 INFO Worker: Successfully registered with master spark://10.10.1.4:7077
+{"config": "d2as_x4", "vm": "Standard_D2as_v4", "workers": 4, "cores_total": 8, "exec_mem": "5g", "spark": "4.1.4", "months": 1, "files": 6, "input_gz_gb": 0.74, "median_s": 8.8, "min_s": 8.3, "max_s": 10.5, "shuffle_read_mb": 15.8, "shuffle_write_mb": 15.8, "events_per_s": 135766, "exec_peak_rss_gb": 1.06, "executors": 4, "events": 1194743, "pr_closed": 49048, "pr_merged": 39164, "commits": 1557790, "top_repo": "hyzxa/Soar-Injector-Leak", "top100_sum": 90669}
+{"config": "d2as_x4", "vm": "Standard_D2as_v4", "workers": 4, "cores_total": 8, "exec_mem": "5g", "spark": "4.1.4", "months": 6, "files": 36, "input_gz_gb": 4.46, "median_s": 35.9, "min_s": 35.9, "max_s": 36.6, "shuffle_read_mb": 89.9, "shuffle_write_mb": 89.9, "events_per_s": 216792, "exec_peak_rss_gb": 1.82, "executors": 4, "events": 7782816, "pr_closed": 293229, "pr_merged": 231836, "commits": 10586472, "top_repo": "hafsa1319/akademi_report", "top100_sum": 916516}
+{"config": "d2as_x4", "vm": "Standard_D2as_v4", "workers": 4, "cores_total": 8, "exec_mem": "5g", "spark": "4.1.4", "months": 12, "files": 72, "input_gz_gb": 9.07, "median_s": 64.0, "min_s": 63.8, "max_s": 64.9, "shuffle_read_mb": 185.0, "shuffle_write_mb": 185.0, "events_per_s": 234491, "exec_peak_rss_gb": 2.28, "executors": 4, "events": 15007399, "pr_closed": 592198, "pr_merged": 466514, "commits": 20926539, "top_repo": "frdpzk2/ppub", "top100_sum": 1106112}
+{"config": "d2as_x4", "vm": "Standard_D2as_v4", "workers": 4, "cores_total": 8, "exec_mem": "5g", "spark": "4.1.4", "year": 2024, "aqe": "true", "shuffle_partitions": 200, "median_s": 11.6, "min_s": 11.5, "max_s": 12.4, "shuffle_read_mb": 1612.8, "shuffle_write_mb": 1612.8, "exec_peak_rss_gb": 2.56, "executors": 4}
+{"config": "d2as_x4", "vm": "Standard_D2as_v4", "workers": 4, "cores_total": 8, "exec_mem": "5g", "spark": "4.1.4", "year": 2024, "aqe": "false", "shuffle_partitions": 200, "median_s": 12.5, "min_s": 12.1, "max_s": 12.8, "shuffle_read_mb": 1757.4, "shuffle_write_mb": 1757.4, "exec_peak_rss_gb": 2.56, "executors": 4}

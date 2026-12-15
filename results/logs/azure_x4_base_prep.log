@@ -1,0 +1,12 @@
+WARNING: Consider upgrading security for your workloads using Azure Trusted Launch VMs. To know more about Trusted Launch, please visit https://aka.ms/TrustedLaunch.
+master hazır
+indirme: 69 s, 72 dosya, boyutlar yereldekiyle aynı
+WARNING: Using incubator modules: jdk.incubator.vector
+Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
+Setting default log level to "WARN".
+To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+26/12/15 19:49:41 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+26/12/15 19:49:53 WARN SparkStringUtils: Truncated the string representation of a plan since it was too large. This behavior can be adjusted by setting 'spark.sql.debug.maxToStringFields'.
+{'files': 72, 'in_gz_mb': 9074.1, 'events_s': 403.8, 'commits_s': 402.3, 'total_s': 806.1, 'events_mb': 657.4, 'commits_mb': 1611.2, 'events_rows': 15007399, 'commits_rows': 15735674}
+ETL (local[2]): 827 s
+26/12/15 20:03:23 INFO Master: Starting Spark master at spark://10.10.1.4:7077
