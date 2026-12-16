@@ -210,8 +210,10 @@ def model_versions(tables: Path, out: Path, min_n: int = 50) -> None:
 
 
 def review_bots(tables: Path, out: Path, gha_end: str = "2026-02") -> None:
-    """AI review: (a) review alan PR'lar içinde AI review alanların payı, GH Archive ve Search API;
-    (b) Search API araç kırılımı; (c) Search API, tüm açılan PR'lar içinde AI review alan ve review alan PR'lar.
+    """AI review: (a) GH Archive, 6 saatlik pencerede review alan PR'lar içinde AI review alanların payı;
+    (b) Search API araç kırılımı, tüm açılan PR'lar içinde; (c) Search API, tüm açılan PR'lar içinde AI review alan ve
+    karar review'u (onay/değişiklik isteği, `-review:none`) alan PR'lar. Search API'de `-review:none` yorum review'larını
+    saymadığı için AI review alanlar onun alt kümesi değil; bu yüzden "review alanlar içinde" pay çizilmez.
     GH Archive uzatması gha_end'den sonra PR/review olaylarının çoğunu kaçırıyor (ext_coverage.csv), çizilmez.
     Kesikli: ChatGPT ve Copilot/Gemini review önizlemeleri (2025-02-25/26)."""
     gha = [r for r in rd(tables / "review_share_monthly.csv") if r["month"] <= gha_end]
@@ -220,24 +222,21 @@ def review_bots(tables: Path, out: Path, gha_end: str = "2026-02") -> None:
     fig, (a, b, c) = plt.subplots(3, 1, figsize=(3.5, 5.4), gridspec_kw={"height_ratios": [1.1, 1.1, 0.8]})
     a.plot([d(r["month"]) for r in gha], [float(r["ai_pr_pct"]) for r in gha], color=C[0], lw=1.4,
            label="GH Archive (6-hour window)")
-    a.plot([d(r["month"]) for r in anyr], [float(r["pct_of_reviewed"]) for r in anyr], color=C[1], lw=1.4,
-           label="Search API (all reviews)")
-    a.set_ylabel("Reviewed PRs with\nAI review (%)")
+    a.set_ylabel("Reviewed PRs with\nAI review (%), GH Archive")
     a.set_xlim(date(2021, 1, 1), date(2026, 12, 15))
     a.xaxis.set_major_locator(mdates.YearLocator())
     a.xaxis.set_major_formatter(mdates.DateFormatter("%Y"))
-    a.legend(frameon=False, loc="upper left", handlelength=1.2)
     lo = date(2024, 1, 1)
     keep = ("copilot", "coderabbit", "codex", "gemini")
     pal = ("#257de0", "#f47230", "#00b894", "#f2a600")
     names = {"copilot": "Copilot", "coderabbit": "CodeRabbit", "codex": "Codex", "gemini": "Gemini"}
     for k, col in zip(keep, pal):
         rs = [r for r in srch if r["group"] == k]
-        b.plot([d(r["month"]) for r in rs], [float(r["pct_of_reviewed"]) for r in rs], color=col, lw=1.4, label=names[k])
-    b.set_ylabel("Reviewed PRs, by\ntool (%)")
+        b.plot([d(r["month"]) for r in rs], [100 * int(r["prs"]) / int(r["all_prs"]) for r in rs], color=col, lw=1.4, label=names[k])
+    b.set_ylabel("All new PRs with AI\nreview, by tool (%)")
     b.legend(frameon=False, ncol=2, loc="upper left", handlelength=1.2, columnspacing=1.0)
     c.plot([d(r["month"]) for r in anyr], [100 * int(r["reviewed_prs"]) / int(r["all_prs"]) for r in anyr],
-           color=MUTED, lw=1.4, label="Any review")
+           color=MUTED, lw=1.4, label="Approve/changes review")
     c.plot([d(r["month"]) for r in anyr], [100 * int(r["prs"]) / int(r["all_prs"]) for r in anyr],
            color=C[1], lw=1.4, label="AI review")
     c.set_ylabel("All new PRs (%)")
@@ -332,6 +331,46 @@ def copilot_drop(tables: Path, out: Path) -> None:
     fig.savefig(out / "fig_copilot_drop.png", dpi=200)
 
 
+def cluster(bench_dir: Path, out: Path) -> None:
+    """Azure cluster (cluster_scale.csv, 2024'ün 12 ayı, 9.07 GB gz, medyan süre).
+    (a) D2as_v4 worker sayısına göre hızlanma (1 worker'a göre), kesikli: ideal doğrusal; (b) toplam 4 çekirdekte
+    makine tipleri. 2 worker için ayrı koşu (d2as_x2) kullanılır; 3 ve 4 d2as_x4, 6 ve 8 d2as_x8 açılışından."""
+    rows = [r for r in rd(bench_dir / "cluster_scale.csv") if r["months"] == "12"]
+    t = {}
+    for r in rows:
+        if r["vm"] == "Standard_D2as_v4" and (int(r["workers"]) not in t or r["config"] == f"d2as_x{r['workers']}"):
+            t[int(r["workers"])] = float(r["median_s"])
+    w = sorted(t)
+    fig, (a, b) = plt.subplots(1, 2, figsize=(7.16, 2.1), gridspec_kw={"width_ratios": [1, 1.15]})
+    a.plot(w, w, color=MUTED, lw=0.9, ls="--", label="Ideal (linear)")
+    a.plot(w, [t[1] / t[k] for k in w], color=C[0], lw=1.4, marker="o", ms=3, label="Measured")
+    for k in w:
+        a.annotate(f"{t[k]:.0f} s", (k, t[1] / t[k]), xytext=(4, -9), textcoords="offset points", fontsize=6.5, color=INK)
+    a.set_xlabel("Workers (Standard_D2as_v4, 2 cores each)")
+    a.set_ylabel("Speed-up vs 1 worker")
+    a.set_xticks(w)
+    a.set_ylim(0, 8.6)
+    a.set_title("Worker scaling, 12 months of 2024 (9.07 GB)", fontsize=8)
+    a.grid(axis="y", color=GRID, lw=0.5)
+    a.legend(frameon=False, loc="upper left", handlelength=1.4)
+    cfg = (("d2as_x2", "2 × D2as_v4\n(AMD, 8 GB)"), ("d4as_x1", "1 × D4as_v4\n(AMD, 16 GB)"),
+           ("e2as_x2", "2 × E2as_v4\n(AMD, 16 GB)"), ("d2s_x2", "2 × D2s_v4\n(Intel, 8 GB)"))
+    val = {r["config"]: float(r["median_s"]) for r in rows if r["config"] in dict(cfg)}
+    labs = [l for k, l in cfg if k in val]
+    ys = [val[k] for k, _ in cfg if k in val]
+    b.bar(range(len(ys)), ys, color=C[0], width=0.6)
+    for i, y in enumerate(ys):
+        b.text(i, y + 3, f"{y:.0f} s", ha="center", fontsize=7, color=INK)
+    b.set_xticks(range(len(ys)), labs, fontsize=6.5)
+    b.set_ylabel("Median time (s)")
+    b.set_title("Machine types, 4 cores in total", fontsize=8)
+    b.set_ylim(0, max(ys) * 1.18)
+    b.grid(axis="y", color=GRID, lw=0.5)
+    fig.tight_layout(pad=0.4, w_pad=1.2)
+    fig.savefig(out / "fig_cluster.pdf")
+    fig.savefig(out / "fig_cluster.png", dpi=200)
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--tables", type=Path, default=ROOT / "results" / "tables")
@@ -352,6 +391,8 @@ def main() -> None:
         copilot_drop(a.tables, a.out)
     if a.only in ("all", "agentfiles") and (a.tables / "agent_files_adoption.csv").exists():
         agent_files(a.tables, a.out)
+    if a.only in ("all", "bench") and (bench_dir / "cluster_scale.csv").exists():
+        cluster(bench_dir, a.out)
     if a.only in ("all", "bench") and (bench_dir / "scale.csv").exists():
         bench(bench_dir, a.out)
 

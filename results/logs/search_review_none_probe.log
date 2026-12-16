@@ -1,0 +1,19 @@
+# Search API review:none probe, 2026-12-16 (count, incomplete_results, query)
+53985	false	is:pr reviewed-by:app/chatgpt-codex-connector created:2025-09-01..2025-09-30
+52904	false	is:pr reviewed-by:app/chatgpt-codex-connector review:none created:2025-09-01..2025-09-30
+101162	false	is:pr reviewed-by:app/copilot-pull-request-reviewer review:none created:2025-09-01..2025-09-30
+143393	false	is:pr reviewed-by:app/copilot-pull-request-reviewer created:2025-09-01..2025-09-30
+37158	false	is:pr reviewed-by:app/coderabbitai review:none created:2025-09-01..2025-09-30
+61279	false	is:pr reviewed-by:app/coderabbitai created:2025-09-01..2025-09-30
+874849	false	is:pr review:approved created:2025-09-01..2025-09-30
+24784	false	is:pr review:changes_requested created:2025-09-01..2025-09-30
+1013340	false	is:pr -review:none created:2025-09-01..2025-09-30
+242326	false	is:pr reviewed-by:app/chatgpt-codex-connector created:2026-05-01..2026-05-31
+226668	false	is:pr reviewed-by:app/chatgpt-codex-connector review:none created:2026-05-01..2026-05-31
+419640	false	is:pr reviewed-by:app/copilot-pull-request-reviewer review:none created:2026-05-01..2026-05-31
+525812	false	is:pr reviewed-by:app/copilot-pull-request-reviewer created:2026-05-01..2026-05-31
+139613	false	is:pr reviewed-by:app/coderabbitai review:none created:2026-05-01..2026-05-31
+206905	false	is:pr reviewed-by:app/coderabbitai created:2026-05-01..2026-05-31
+1274905	false	is:pr review:approved created:2026-05-01..2026-05-31
+46777	false	is:pr review:changes_requested created:2026-05-01..2026-05-31
+1483651	false	is:pr -review:none created:2026-05-01..2026-05-31

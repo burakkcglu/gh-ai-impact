@@ -42,23 +42,24 @@
 - **GH Archive 2026'da PR ve review olaylarının çoğunu kaçırıyor** (`tables/ext_coverage.csv`). Aylık 6 dosyada PullRequestReviewEvent: Ekim 2025 26,603; Şubat 2026 12,446; Mart 2026 6,052; Temmuz 2026 394. Toplam olay Ağustos 2026'ya kadar ~0.9 milyon/ay, Kasım–Aralık 2026'da ~20 bin ve PushEvent yok. Bu yüzden GH Archive serisi **Şubat 2026'da kesiliyor**; sonraki aylar tabloda var ama yorumlanmıyor.
 
 ### GitHub Search API (`ghai.search_reviews`, `tables/search_review_bots.csv`)
-- Ölçü: o ay açılan ve bugüne kadar en az bir review almış PR'lar (`-review:none`) içinde, listedeki botlardan biri tarafından review edilenler (`reviewed-by:app/<slug>`; aynı sorgudaki birden çok `reviewed-by` OR gibi çalışıyor: CodeRabbit 61,278 + Gemini 39,809 → 98,640, Eylül 2025). Bot uygulamaları `configs/review_bots.yaml` search_apps. Tüm sorgularda incomplete_results = false.
-- GH Archive ile tutarlılık (Ocak 2024 – Şubat 2026, 26 ay): Pearson r = 0.998, Spearman 0.993. GH Archive değeri Search API'nin medyan 0.53 katı; 6 saatlik pencere bir PR'ın review'larının yalnız bir kısmını görüyor.
+- Sorgular: o ay açılan tüm PR'lar; en az bir "karar" review'u alanlar (`-review:none`); listedeki botlardan biri tarafından review edilenler (`reviewed-by:app/<slug>`; aynı sorgudaki birden çok `reviewed-by` OR gibi çalışıyor: CodeRabbit 61,278 + Gemini 39,809 → 98,640, Eylül 2025). Bot uygulamaları `configs/review_bots.yaml` search_apps. Tüm sorgularda incomplete_results = false.
+- **Düzeltme (16 Aralık 2026):** `-review:none` yalnız onay veya değişiklik isteği içeren review'ları sayıyor; yalnız yorum bırakan review "none" sayılıyor. Eylül 2025: `review:approved` 874,850 + `review:changes_requested` 24,784; `-review:none` 1,013,340. AI botlarının review'larının 96.4%'ü "commented" (GH Archive, Haziran–Eylül 2025; diğer hesaplarda 45.8%) ve 6 saatlik pencerede AI review alan PR'ların 87%'sinde (8,463 / 9,734) karar review'u yok. Bu yüzden AI review alan PR'lar `-review:none` kümesinin alt kümesi değil. Doğrudan kontrol (`logs/search_review_none_probe.log`, Eylül 2025): AI review alan PR'ların `review:none` olanları Codex 52,904 / 53,985, Copilot 101,162 / 143,393, CodeRabbit 37,158 / 61,279. Önceki sürümdeki "review alanlar içinde" payı (tablodaki `pct_of_reviewed`) bir pay değil, iki sayının bölümü; kullanılmamalı. Aşağıda AI review **tüm yeni PR'lar içinde** veriliyor.
+- GH Archive ile tutarlılık (Ocak 2024 – Şubat 2026, 26 ay): Pearson r = 0.998, Spearman 0.993. Seviyeler karşılaştırılamaz: GH Archive'da payda o pencerede herhangi bir review alan PR'lar, Search API'de karar review'u alanlar; ayrıca 6 saatlik pencere bir PR'ın review'larının yalnız bir kısmını görüyor.
 
-| Ay | Review alan PR | AI review alan | Review alanlar içinde | Tüm yeni PR'lar içinde | Review alan / tüm PR |
-|---|---|---|---|---|---|
-| 2024-01 | 789,726 | 7,409 | 0.94% | 0.17% | 18.2% |
-| 2025-02 | 900,442 | 52,388 | 5.82% | 1.06% | 18.3% |
-| 2025-04 | 947,015 | 157,720 | 16.65% | 2.88% | 17.3% |
-| 2025-09 | 1,013,505 | 315,799 | 31.16% | 4.20% | 13.5% |
-| 2026-02 | 1,157,716 | 735,131 | 63.50% | 7.46% | 11.8% |
-| 2026-05 | 1,483,601 | 1,167,767 | **78.71%** | **8.56%** | 10.9% |
-| 2026-11 | 3,023,842 | 2,056,509 | 68.01% | 5.50% | 8.1% |
+| Ay | Tüm yeni PR'lar | AI review alan | Tüm yeni PR'lar içinde | Karar review'u alan / tüm PR |
+|---|---|---|---|---|
+| 2024-01 | 4,336,014 | 7,409 | 0.17% | 18.2% |
+| 2025-02 | 4,933,733 | 52,388 | 1.06% | 18.3% |
+| 2025-04 | 5,472,165 | 157,720 | 2.88% | 17.3% |
+| 2025-09 | 7,512,234 | 315,799 | 4.20% | 13.5% |
+| 2026-02 | 9,850,496 | 735,131 | 7.46% | 11.8% |
+| 2026-05 | 13,647,896 | 1,167,767 | **8.56%** | 10.9% |
+| 2026-11 | 37,381,567 | 2,056,509 | 5.50% | 8.1% |
 
-- Review alan PR'ların çoğunda artık bir AI review var (Mayıs 2026'da %79). Ama tüm yeni PR'ların yalnız %5–9'u AI review alıyor: PR sayısı 2026'da çok arttı (Kasım 2026'da 37.4 milyon) ve PR'ların çoğu hiç review almıyor. Review alan PR'ların payı %18'den (2024) %8'e (Kasım 2026) düştü.
-- Araç başına (review alan PR'lar içinde, Kasım 2026): Copilot 24.9%, CodeRabbit 19.7%, Codex 14.5%, Claude 3.9%, Cursor 2.4%, Gemini 0.8%. Copilot reviewer Mart 2025'te 3.4%, Nisan 2025'te 9.8%.
-- Gemini'nin payı Temmuz 2026'da 6.8%, Ağustos 2026'da 0.98%. Bu düşüşün nedeni (uygulama değişikliği mi, kullanım mı) doğrulanmadı.
+- Tüm yeni PR'ların 2024 başında 0.17%'si, Mayıs 2026'da 8.56%'sı bir AI review botundan review aldı; Kasım 2026'da 5.50%. PR sayısı 2026'da çok arttı ve PR'ların çoğu hiç review almıyor. Onay veya değişiklik isteği alan PR'ların payı 18%'den (2024) 8%'e (Kasım 2026) düştü.
+- Araç başına AI review alan PR, Kasım 2026: Copilot 752,271; CodeRabbit 595,033; Codex 439,189; Greptile 123,040; Claude 117,528; Cursor 73,432; Sourcery 64,162; Gemini 24,489; Amazon Q 10,837 (`search_review_bots.csv`, `prs`).
+- Gemini review alan PR'lar tüm yeni PR'lar içinde: Haziran 2026 1.16%, Temmuz 0.72%, Ağustos 0.094%. Bu düşüşün nedeni (uygulama değişikliği mi, kullanım mı) doğrulanmadı.
 
 ### Ek sınırlar
-- "Review alan" PR'lara botların review'ları da dahil: yalnız bot review'u alan PR da payda sayılıyor. Search API'de "insan review'u almış" diye bir filtre yok.
+- Search API'de "insan review'u almış" diye bir filtre yok; karar review'u çoğunlukla insanlardan geliyor ama botları da içerebilir.
 - Son aylar sağdan sansürlü: Kasım 2026'da açılan PR'ların review'larının bir kısmı henüz gelmedi.

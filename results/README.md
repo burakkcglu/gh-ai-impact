@@ -56,7 +56,7 @@ Rapordaki her sayı bu klasördeki bir dosyadan gelir.
 | Review olayları çıkarma süresi | `logs/review_extract.log` | `ghai.review_bots extract` |
 | AI review figürü | `figures/fig_review_bots.pdf` | `ghai.plots --only reviews` |
 | Uzatma örneklemi (Ekim 2025 – Aralık 2026) dosya başına olay sayıları | `tables/ext_coverage.csv` | `src/ghai/ext_coverage.py` |
-| Search API: AI review alan PR'lar (aylık, araç kırılımı), review alan ve tüm PR sayıları | `tables/search_review_bots.csv`, `logs/search_reviews.log` | `ghai.search_reviews` |
+| Search API: AI review alan PR'lar (aylık, araç kırılımı), review alan ve tüm PR sayıları | `tables/search_review_bots.csv`, `logs/search_reviews.log`, `logs/search_review_none_probe.log` | `ghai.search_reviews` |
 | Ajan talimat dosyaları: repo başına varlık ve ilk ekleme tarihi | `tables/agent_files_repos.csv`, `notes/agent_files.md` | `ghai.agent_files sample/meta/resolve/trees/dates/summarize` (ham yanıtlar `data/agent_files`, git dışı; loglar `logs/agent_files_*.log`) |
 | Ajan talimat dosyaları: aylık kümülatif benimseme | `tables/agent_files_adoption.csv`, `figures/fig_agent_files.pdf` | `ghai.agent_files summarize`, `ghai.plots --only agentfiles` |
 | Copilot düşüşü: ajan dal öneklerinden açılan PR'lar (aylık), Copilot hesabı ve kullanıcı hesabı | `tables/search_branch_prs.csv`, `logs/search_branches.log`, `notes/copilot_drop.md` | `ghai.search_branches` |
@@ -70,3 +70,7 @@ Rapordaki her sayı bu klasördeki bir dosyadan gelir.
 | Dil kırılımı, commit granularity | `tables/pr_language_monthly.csv`, `pr_language_ai.csv`, `granularity_monthly.csv`, `notes/ecosystem.md` | `ghai.ecosystem language/granularity` |
 | Sözcük parmak izi: kelime listesi, aylık pay (uzunluk grubu), aynı repolar | `tables/wordprint_lexicon.csv`, `wordprint_monthly.csv`, `wordprint_panel.csv`, `logs/wordprint_series.log`, `notes/wordprint.md` | `ghai.wordprint lexicon/series/panel` |
 | AIDev-pop: ajan PR'larının merge oranı, süreleri, inceleme türü | `tables/aidev_outcomes.csv`, `aidev_review_mix.csv`, `logs/aidev_summary.log`, `logs/aidev_download.log`, `notes/aidev.md` | `ghai.aidev` (veri `data/aidev`, git dışı) |
+| Repo düzeyinde bootstrap %95 aralıkları (AI imzalı commit, ajan PR, merge oranları, AI review) | `tables/bootstrap_ci.csv`, `notes/robustness.md` | `ghai.robustness extract/ci` (ara veri `data/parquet/repo_month`, git dışı) |
+| Placebo milestone'lar (±6 ay farkının her ay için dağılımı) | `tables/placebo_milestones.csv`, `notes/robustness.md` | `ghai.robustness placebo` |
+| Azure cluster figürü (worker ölçeklemesi, makine tipleri) | `figures/fig_cluster.pdf` | `ghai.plots --only bench` (veri `bench/cluster_scale.csv`) |
+| Search API: yazan grubu (dal öneki) × inceleme, 2025–2026 | `tables/search_review_matrix.csv`, `logs/search_review_matrix.log`, `notes/review_matrix.md` | `ghai.search_review_matrix` |
