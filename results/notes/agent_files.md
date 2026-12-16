@@ -48,3 +48,43 @@ Aralık 2025 10.3% / 20.7%, Haziran 2026 18.8% / 43.8%, Aralık 2026 23.2% / 54.
   kullanmayanlar için de eklenmiş olabilir (örn. katkıcılara yönelik).
 - Milestone tarihleri: Claude Code önizlemesi 2025-02-24 (anthropic.com/news/claude-3-7-sonnet). AGENTS.md
   açık formatı "Ağustos 2025" (openai.com/index/agentic-ai-foundation, 2025-12-09; gün belirtilmemiş).
+
+## Araçların birlikte kullanımı
+Kaynak: `tables/agent_files_cooccurrence.csv`, `agent_files_combos.csv`, `agent_files_order.csv`,
+`tables/trailer_couse.csv`, `logs/tool_couse_files.log`, `logs/tool_couse_trailers.log`. Kod: `ghai.tool_couse files/trailers`.
+Bir dosya türü, repoda bugün varsa ya da bir zaman eklendiyse "var" sayıldı. Araç düzeyinde `.cursorrules` ve
+`.cursor/rules/` tek araç (Cursor); AGENTS.md ayrı bir "araç" sayıldı (Codex ve diğerleri okuyor).
+
+**Talimat dosyaları (en az bir dosyası olan repolar):**
+| | Aktif (n = 597) | Popüler (n = 549) |
+|---|---|---|
+| 1 araç | 49.2% | 35.3% |
+| 2 araç | 35.8% | 43.2% |
+| 3+ araç | 14.9% | 21.5% |
+| En sık: AGENTS.md + CLAUDE.md (yalnız bu ikisi) | 25.0% | 35.5% |
+| Yalnız AGENTS.md | 21.9% | 23.5% |
+| Yalnız CLAUDE.md | 17.1% | 7.3% |
+
+- CLAUDE.md'si olan repoların 64.4%'ünde (aktif) / 85.2%'sinde (popüler) AGENTS.md de var.
+  AGENTS.md'si olanların 57.2% / 66.2%'sinde CLAUDE.md var.
+- Küçük araçların dosyaları neredeyse hep başka bir dosyayla birlikte: `.cursorrules`'lu repoların 81% / 92%'sinde
+  CLAUDE.md, GEMINI.md'li repoların 69% / 94%'ünde AGENTS.md var (küçük n: 16–35 repo).
+- CLAUDE.md ve AGENTS.md ikisi de olan repolarda (233 / 311) sıra: CLAUDE.md önce 35.2% / 36.3%, AGENTS.md önce
+  26.2% / 29.9%, aynı gün 38.6% / 33.8%. Önce eklenen ile sonraki arasında medyan 97 gün (CLAUDE.md önce) ve
+  65–69 gün (AGENTS.md önce).
+- CLAUDE.md önce eklenip bugün CLAUDE.md'nin olmadığı repolar: 17.1% / 26.6% (AGENTS.md'ye geçiş adayları).
+  Ters yönde (AGENTS.md önce eklenip silinmiş) 4.9% / 0%.
+- CLAUDE.md'yi 2025 Q3'te ekleyen repoların bugün 52.7% / 81.0%'inde AGENTS.md de var; 2026 Q1'de ekleyenlerde
+  73.7% / 84.7%. Yeni eklenen CLAUDE.md'ler giderek daha sık AGENTS.md ile birlikte.
+
+**GH Archive, Haziran – Eylül 2025 (commit trailer'ı, ajan yazar adı, PR dal öneki ya da ajan hesabı):**
+- AI izi olan 14,923 repodan 220'sinde (1.5%) iki, 10'unda üç ya da daha fazla araç görülüyor.
+- En sık ikili: Claude + Copilot (49 repo), Codex + Copilot (26), Copilot + Gemini (25), Claude + Codex (16).
+- Bu ölçü yalnız 4 aydaki 24 saatlik pencerede görülen olaylara dayanıyor; gerçek birliktelik daha yüksek.
+  Talimat dosyalarıyla (yukarıda) karşılaştırılmamalı.
+- İlk koşuda `aider + gemini` 15 repo çıktı: Gemini regex'i aider'ın `Co-authored-by: aider (gemini/…)` satırlarını
+  dışlamıyordu (regex hatası, `configs/ai_signatures.yaml`'da düzeltildi, bkz. `notes/recall.md`). Burada Gemini
+  güncel regex'le yeniden süzüldü.
+
+Sınır: bir dosyanın varlığı aracın kullanıldığını gösterir, ne sıklıkta kullanıldığını göstermez. Birden çok dosya
+aynı içeriğe sembolik bağ ya da kopya olabilir (ör. CLAUDE.md → AGENTS.md); bu ayrılmadı.
