@@ -1,0 +1,24 @@
+                 prs  merged30_pct  median_hours_to_merge  human_review_pct  ai_review_pct  median_hours_to_first_human
+agent                                                                                                                  
+Claude_Code   107161         72.59                   0.90             22.60          24.24                         5.35
+Copilot        81629         57.87                   2.69             42.43          20.55                         1.11
+Cursor         10175         56.84                   1.09             15.80          16.50                         7.80
+Devin          10279         59.23                   1.60             40.78          10.81                         0.93
+Google_Jules    3375         59.02                   0.82             19.82           9.04                         0.96
+OpenAI_Codex   49547         78.87                   0.04              6.05          14.68                         7.26
+review        ai_only  human_and_ai  human_only   none
+agent                                                 
+Claude_Code     17.85          6.40       16.21  59.55
+Copilot          6.68         13.87       28.56  50.89
+Cursor          12.89          3.61       12.20  71.30
+Devin            4.73          6.08       34.70  54.49
+Google_Jules     5.48          3.56       16.27  74.70
+OpenAI_Codex    12.49          2.19        3.85  81.47
+review        ai_only  human_and_ai  human_only   none
+agent                                                 
+Claude_Code     68.98         84.93       85.40  68.86
+Copilot         79.53         88.62       79.71  34.38
+Cursor          75.15         90.19       86.70  46.73
+Devin           49.38         89.76       86.74  39.15
+Google_Jules    85.41         93.33       83.06  50.22
+OpenAI_Codex    68.27         87.58       81.14  80.16

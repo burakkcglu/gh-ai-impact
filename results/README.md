@@ -68,3 +68,5 @@ Rapordaki her sayı bu klasördeki bir dosyadan gelir.
 | Kontrol repoları: AI izli commit'lerin saati ve günü | `tables/control_timing.csv`, `notes/control_timing.md` | `ghai.control_timing` |
 | PR açanların repoyla ilişkisi (author_association) | `tables/newcomers_monthly.csv`, `logs/newcomers_extract.log`, `notes/newcomers.md` | `ghai.newcomers extract/summarize` |
 | Dil kırılımı, commit granularity | `tables/pr_language_monthly.csv`, `pr_language_ai.csv`, `granularity_monthly.csv`, `notes/ecosystem.md` | `ghai.ecosystem language/granularity` |
+| Sözcük parmak izi: kelime listesi, aylık pay (uzunluk grubu), aynı repolar | `tables/wordprint_lexicon.csv`, `wordprint_monthly.csv`, `wordprint_panel.csv`, `logs/wordprint_series.log`, `notes/wordprint.md` | `ghai.wordprint lexicon/series/panel` |
+| AIDev-pop: ajan PR'larının merge oranı, süreleri, inceleme türü | `tables/aidev_outcomes.csv`, `aidev_review_mix.csv`, `logs/aidev_summary.log`, `logs/aidev_download.log`, `notes/aidev.md` | `ghai.aidev` (veri `data/aidev`, git dışı) |
