@@ -70,6 +70,7 @@ Rapordaki her sayı bu klasördeki bir dosyadan gelir.
 | Dil kırılımı, commit granularity | `tables/pr_language_monthly.csv`, `pr_language_ai.csv`, `granularity_monthly.csv`, `notes/ecosystem.md` | `ghai.ecosystem language/granularity` |
 | Sözcük parmak izi: kelime listesi, aylık pay (uzunluk grubu), aynı repolar | `tables/wordprint_lexicon.csv`, `wordprint_monthly.csv`, `wordprint_panel.csv`, `logs/wordprint_series.log`, `notes/wordprint.md` | `ghai.wordprint lexicon/series/panel` |
 | AIDev-pop: ajan PR'larının merge oranı, süreleri, inceleme türü | `tables/aidev_outcomes.csv`, `aidev_review_mix.csv`, `logs/aidev_summary.log`, `logs/aidev_download.log`, `notes/aidev.md` | `ghai.aidev` (veri `data/aidev`, git dışı) |
+| AIDev-pop: ajan PR'larına insan dokunuşu (commit yazarı, başka insan yorumu/review'u, Copilot yeniden çalıştırma) ve merge | `tables/aidev_human_touch.csv`, `aidev_human_touch_merge.csv`, `logs/aidev_touch.log`, `notes/aidev.md` | `ghai.aidev_touch` (veri `data/aidev`, git dışı) |
 | Repo düzeyinde bootstrap %95 aralıkları (AI imzalı commit, ajan PR, merge oranları, AI review) | `tables/bootstrap_ci.csv`, `notes/robustness.md` | `ghai.robustness extract/ci` (ara veri `data/parquet/repo_month`, git dışı) |
 | Placebo milestone'lar (±6 ay farkının her ay için dağılımı) | `tables/placebo_milestones.csv`, `notes/robustness.md` | `ghai.robustness placebo` |
 | Azure cluster figürü (worker ölçeklemesi, makine tipleri) | `figures/fig_cluster.pdf` | `ghai.plots --only bench` (veri `bench/cluster_scale.csv`) |

@@ -1,0 +1,7 @@
+agent,prs,prs_with_commits,median_commits,commit_share_agent_pct,commit_share_human_pct,commit_share_human_merge_pct,commit_share_bot_pct,pr_human_any_commit_pct,pr_human_commit_pct,bot_account_prs,pr_human_force_push_pct_of_bot_prs,pr_other_human_comment_pct,pr_other_human_review_pct,pr_other_human_any_pct,copilot_rerun_pct,claude_trailer_commit_pct
+Claude_Code,107161,106338,2.0,,,,2.64,,,2692,5.65,15.17,22.45,31.91,,56.56
+Copilot,81629,81583,3.0,74.33,18.82,5.61,1.24,27.64,20.74,81629,4.93,12.06,17.31,24.31,43.51,0.33
+Cursor,10175,10161,2.0,64.38,28.12,5.71,1.79,27.69,24.16,459,3.7,10.36,15.73,22.94,,1.18
+Devin,10279,10270,2.0,75.57,18.44,4.97,1.02,22.31,17.66,10279,2.96,18.62,40.77,50.19,,0.75
+Google_Jules,3375,3374,1.0,55.78,33.43,7.92,2.87,24.72,16.66,3375,3.29,17.96,17.78,30.07,,0.01
+OpenAI_Codex,49547,49509,1.0,,,,0.99,,,120,10.83,4.57,6.02,9.08,,2.57
