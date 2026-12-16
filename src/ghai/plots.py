@@ -3,7 +3,7 @@
 Kullanım: python -m ghai.plots [--tables results/tables] [--out results/figures]
 Çıktı: fig_trends.pdf (a: insan hesaplarının aktivitesi endeksli, b: AI payları), fig_bench.pdf (bench CSV'leri varsa)
         fig_ablation_style.pdf (ablation_style_monthly.csv varsa), fig_model_versions.pdf (control_model_mentions.csv varsa),
-        fig_review_bots.pdf (search_review_bots.csv varsa)
+        fig_review_bots.pdf (search_review_bots.csv varsa), fig_agent_files.pdf (agent_files_adoption.csv varsa)
 """
 from __future__ import annotations
 
@@ -260,11 +260,42 @@ def review_bots(tables: Path, out: Path, gha_end: str = "2026-02") -> None:
     fig.savefig(out / "fig_review_bots.png", dpi=200)
 
 
+def agent_files(tables: Path, out: Path) -> None:
+    """Ajan talimat dosyası benimsemesi (agent_files_adoption.csv): ay sonuna kadar dosyayı en az bir kez eklemiş
+    repoların payı, iki çerçeve ayrı panelde (ölçekleri farklı). Kesikli: Claude Code önizlemesi (2025-02-24),
+    AGENTS.md (Ağustos 2025; gün belirtilmemiş, ay başına çizildi)."""
+    rows = rd(tables / "agent_files_adoption.csv")
+    show = (("any", "Any file", INK), ("agents_md", "AGENTS.md", "#257de0"), ("claude_md", "CLAUDE.md", "#f47230"),
+            ("copilot_instructions", "copilot-instructions.md", "#00b894"), ("cursor_rules_dir", ".cursor/rules/", "#f2a600"))
+    fig, axes = plt.subplots(1, 2, figsize=(7.16, 2.3))
+    for ax, (frame, title) in zip(axes, (("active", "Active repos (PR opened, Sep 2025)"),
+                                         ("popular", "Top 1,000 starred repos"))):
+        n = next(r["repos"] for r in rows if r["frame"] == frame)
+        for k, lab, col in show:
+            rs = [r for r in rows if r["frame"] == frame and r["type"] == k and r["month"] >= "2024-07"]
+            ax.plot([d(r["month"]) for r in rs], [float(r["pct"]) for r in rs], color=col, lw=1.6 if k == "any" else 1.3,
+                    label=lab)
+        ax.set_title(f"{title}, n = {int(n):,}", fontsize=8)
+        ax.set_ylim(bottom=0)
+        ax.grid(axis="y", color=GRID, lw=0.5)
+        ax.xaxis.set_major_locator(mdates.MonthLocator(bymonth=(1, 7)))
+        ax.xaxis.set_major_formatter(mdates.DateFormatter("%b %y"))
+        top = ax.get_ylim()[1]
+        for day, lab in ((date(2025, 2, 24), "Claude Code"), (date(2025, 8, 1), "AGENTS.md")):
+            ax.axvline(day, color=MUTED, lw=0.7, ls="--", zorder=1)
+            ax.text(day, top * 0.98, lab + " ", rotation=90, ha="right", va="top", fontsize=6.5, color=MUTED)
+    axes[0].set_ylabel("Repos with file (%)")
+    axes[0].legend(frameon=False, loc="center left", bbox_to_anchor=(0.0, 0.42), handlelength=1.2, fontsize=7)
+    fig.tight_layout(pad=0.4, w_pad=1.0)
+    fig.savefig(out / "fig_agent_files.pdf")
+    fig.savefig(out / "fig_agent_files.png", dpi=200)
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--tables", type=Path, default=ROOT / "results" / "tables")
     ap.add_argument("--out", type=Path, default=ROOT / "results" / "figures")
-    ap.add_argument("--only", choices=("all", "bench", "models", "reviews"), default="all")
+    ap.add_argument("--only", choices=("all", "bench", "models", "reviews", "agentfiles"), default="all")
     a = ap.parse_args()
     a.out.mkdir(parents=True, exist_ok=True)
     bench_dir = a.tables.parent / "bench"
@@ -276,6 +307,8 @@ def main() -> None:
         model_versions(a.tables, a.out)
     if a.only in ("all", "reviews") and (a.tables / "search_review_bots.csv").exists():
         review_bots(a.tables, a.out)
+    if a.only in ("all", "agentfiles") and (a.tables / "agent_files_adoption.csv").exists():
+        agent_files(a.tables, a.out)
     if a.only in ("all", "bench") and (bench_dir / "scale.csv").exists():
         bench(bench_dir, a.out)
 

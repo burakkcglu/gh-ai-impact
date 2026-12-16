@@ -57,3 +57,5 @@ Rapordaki her sayı bu klasördeki bir dosyadan gelir.
 | AI review figürü | `figures/fig_review_bots.pdf` | `ghai.plots --only reviews` |
 | Uzatma örneklemi (Ekim 2025 – Aralık 2026) dosya başına olay sayıları | `tables/ext_coverage.csv` | `src/ghai/ext_coverage.py` |
 | Search API: AI review alan PR'lar (aylık, araç kırılımı), review alan ve tüm PR sayıları | `tables/search_review_bots.csv`, `logs/search_reviews.log` | `ghai.search_reviews` |
+| Ajan talimat dosyaları: repo başına varlık ve ilk ekleme tarihi | `tables/agent_files_repos.csv`, `notes/agent_files.md` | `ghai.agent_files sample/meta/resolve/trees/dates/summarize` (ham yanıtlar `data/agent_files`, git dışı; loglar `logs/agent_files_*.log`) |
+| Ajan talimat dosyaları: aylık kümülatif benimseme | `tables/agent_files_adoption.csv`, `figures/fig_agent_files.pdf` | `ghai.agent_files summarize`, `ghai.plots --only agentfiles` |

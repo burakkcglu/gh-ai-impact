@@ -1,0 +1,37 @@
+# AI ajan talimat dosyaları (ghai.agent_files). Eşleştirme dosya yolunun sonuna göre; repo içinde herhangi bir
+# klasörde olabilir (recursive tree). AGENTS.md / CLAUDE.md / GEMINI.md büyük harf duyarlı: araçlar bu adları arıyor,
+# küçük harfli claude.md, agents.md, gemini.md çoğunlukla dokümantasyon sayfası (örn. docs/integrations/claude.md).
+# Duyarsız denemede bu kural 843 -> 836 (AGENTS.md), 588 -> 580 (CLAUDE.md), 71 -> 56 (GEMINI.md) repo bıraktı.
+types:
+  agents_md: '(^|/)AGENTS\.md$'
+  claude_md: '(^|/)CLAUDE\.md$'
+  gemini_md: '(^|/)GEMINI\.md$'
+  cursorrules: '(?i)(^|/)\.cursorrules$'
+  cursor_rules_dir: '(?i)(^|/)\.cursor/rules/'
+  copilot_instructions: '(?i)(^|/)copilot-instructions\.md$'
+# Silinmiş dosyalar için kök dizinde geçmişe bakılan yollar (GraphQL history totalCount).
+root_paths:
+  agents_md: AGENTS.md
+  claude_md: CLAUDE.md
+  gemini_md: GEMINI.md
+  cursorrules: .cursorrules
+  cursor_rules_dir: .cursor/rules
+  copilot_instructions: .github/copilot-instructions.md
+# İlk eklenme tarihi için tür başına en fazla bu kadar yol (en sığ olanlar) sorgulanır.
+max_paths_per_type: 3
+# Örneklem çerçeveleri
+frames:
+  active:
+    # GH Archive örnekleminde 2025-09'da insan hesabının PR açtığı repolar (16,062), sabit tohumla rastgele seçim
+    year: 2025
+    month: 9
+    n: 3000
+    seed: 411
+  popular:
+    # Search API: en çok yıldızlı 1,000 repo, son push 2026-09-01 veya sonrası
+    query: "stars:>=1000 pushed:>=2026-09-01"
+    n: 1000
+# Milestone'lar (figür)
+milestones:
+  - {label: "Claude Code preview (CLAUDE.md)", date: "2025-02-24", source: "https://www.anthropic.com/news/claude-3-7-sonnet"}
+  - {label: "AGENTS.md", date: "2025-08", source: "https://openai.com/index/agentic-ai-foundation/ (2025-12-09: 'released in August 2025'; gün belirtilmemiş)"}

@@ -1,0 +1,54 @@
+trees 100/3967 (remaining 4891)
+trees 200/3967 (remaining 4786)
+trees 300/3967 (remaining 4683)
+trees 400/3967 (remaining 4578)
+trees 500/3967 (remaining 4473)
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/burakkcgl/Desktop/gh-ai-impact/src/ghai/agent_files.py", line 243, in <module>
+    ap = argparse.ArgumentParser()
+             ^^^^^^
+  File "/home/burakkcgl/Desktop/gh-ai-impact/src/ghai/agent_files.py", line 239, in main
+    print(last[last.month == str(months[-1])].pivot(index="type", columns="frame", values="pct").to_string())
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/burakkcgl/Desktop/gh-ai-impact/src/ghai/agent_files.py", line 137, in trees
+    def trees() -> None:
+                    ^^^^
+  File "/home/burakkcgl/Desktop/gh-ai-impact/src/ghai/agent_files.py", line 70, in call
+    raise RuntimeError(f"failed: {url}")
+RuntimeError: failed: https://api.github.com/repos/JuliaRegistries/General/git/trees/HEAD
+trees 100/3415 (remaining 4301)
+trees 200/3415 (remaining 4196)
+trees 300/3415 (remaining 3814)
+trees 400/3415 (remaining 3559)
+trees 500/3415 (remaining 3456)
+trees 600/3415 (remaining 3350)
+trees 700/3415 (remaining 3247)
+trees 800/3415 (remaining 3144)
+trees 900/3415 (remaining 3043)
+trees 1000/3415 (remaining 2941)
+trees 1100/3415 (remaining 2838)
+trees 1200/3415 (remaining 2729)
+trees 1300/3415 (remaining 2619)
+trees 1400/3415 (remaining 2513)
+trees 1500/3415 (remaining 2406)
+trees 1600/3415 (remaining 2301)
+trees 1700/3415 (remaining 2197)
+trees 1800/3415 (remaining 2097)
+trees 1900/3415 (remaining 4943)
+trees 2000/3415 (remaining 4838)
+trees 2100/3415 (remaining 4731)
+trees 2200/3415 (remaining 4627)
+trees 2300/3415 (remaining 4524)
+trees 2400/3415 (remaining 4420)
+trees 2500/3415 (remaining 4316)
+trees 2600/3415 (remaining 4214)
+trees 2700/3415 (remaining 4109)
+trees 2800/3415 (remaining 4007)
+trees 2900/3415 (remaining 3904)
+trees 3000/3415 (remaining 3801)
+trees 3100/3415 (remaining 3698)
+trees 3200/3415 (remaining 3594)
+trees 3300/3415 (remaining 3491)
+trees 3400/3415 (remaining 3389)
