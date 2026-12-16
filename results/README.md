@@ -59,3 +59,12 @@ Rapordaki her sayı bu klasördeki bir dosyadan gelir.
 | Search API: AI review alan PR'lar (aylık, araç kırılımı), review alan ve tüm PR sayıları | `tables/search_review_bots.csv`, `logs/search_reviews.log` | `ghai.search_reviews` |
 | Ajan talimat dosyaları: repo başına varlık ve ilk ekleme tarihi | `tables/agent_files_repos.csv`, `notes/agent_files.md` | `ghai.agent_files sample/meta/resolve/trees/dates/summarize` (ham yanıtlar `data/agent_files`, git dışı; loglar `logs/agent_files_*.log`) |
 | Ajan talimat dosyaları: aylık kümülatif benimseme | `tables/agent_files_adoption.csv`, `figures/fig_agent_files.pdf` | `ghai.agent_files summarize`, `ghai.plots --only agentfiles` |
+| Copilot düşüşü: ajan dal öneklerinden açılan PR'lar (aylık), Copilot hesabı ve kullanıcı hesabı | `tables/search_branch_prs.csv`, `logs/search_branches.log`, `notes/copilot_drop.md` | `ghai.search_branches` |
+| Copilot düşüşü: GH Archive uzatmasında push ve PR dal önekleri | `tables/ext_branch_counts.csv` | `ghai.ext_branches data/raw_ext ...` |
+| Copilot düşüşü: `head:copilot/` hesap kırılımı, commit araması denemesi | `logs/copilot_head_author.log`, `logs/copilot_commit_search.log` | `scripts/probes/copilot_*.py` |
+| Copilot düşüşü figürü | `figures/fig_copilot_drop.pdf` | `ghai.plots --only copilot` |
+| Yazan × inceleyen (review alan PR'lar, 2021 – Ekim 2025) | `tables/review_matrix.csv`, `review_matrix_agents.csv`, `notes/review_matrix.md` | `ghai.review_matrix` |
+| Kontrol repoları: AI izli commit'lerin geri alınma oranı | `tables/control_reverts.csv`, `notes/control_reverts.md` | `ghai.control_reverts` |
+| Kontrol repoları: AI izli commit'lerin saati ve günü | `tables/control_timing.csv`, `notes/control_timing.md` | `ghai.control_timing` |
+| PR açanların repoyla ilişkisi (author_association) | `tables/newcomers_monthly.csv`, `logs/newcomers_extract.log`, `notes/newcomers.md` | `ghai.newcomers extract/summarize` |
+| Dil kırılımı, commit granularity | `tables/pr_language_monthly.csv`, `pr_language_ai.csv`, `granularity_monthly.csv`, `notes/ecosystem.md` | `ghai.ecosystem language/granularity` |

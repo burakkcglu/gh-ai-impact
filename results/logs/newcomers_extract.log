@@ -1,0 +1,2 @@
+Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
+extract: 342 files, 5571278 rows, 159 s (local[12])

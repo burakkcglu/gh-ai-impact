@@ -291,11 +291,52 @@ def agent_files(tables: Path, out: Path) -> None:
     fig.savefig(out / "fig_agent_files.png", dpi=200)
 
 
+def copilot_drop(tables: Path, out: Path) -> None:
+    """Copilot ajan PR'larındaki düşüş (search_branch_prs.csv, search_agent_share.csv).
+    (a) `copilot/` dalından açılan PR'lar, Copilot hesabından ve kullanıcı hesabından;
+    (b) ajan dal öneklerinin tüm açılan PR'lar içindeki payı. Kesikli: Nisan 2026 plan değişiklikleri
+    (blog 2026-04-27'de "geçen hafta" deniyor; ay başına çizildi), 2026-06-01 kullanım bazlı faturalama."""
+    rows = rd(tables / "search_branch_prs.csv")
+    allp = {r["month"]: int(r["opened"]) for r in rd(tables / "search_agent_share.csv") if r["group"] == "all"}
+    lo = "2025-05"
+    fig, (a, b) = plt.subplots(1, 2, figsize=(7.16, 2.3))
+    cp = [r for r in rows if r["agent"] == "copilot" and r["month"] >= lo]
+    x = [d(r["month"]) for r in cp]
+    a.plot(x, [int(r["prs"]) / 1000 for r in cp], color=INK, lw=1.6, label="All copilot/ PRs")
+    a.plot(x, [int(float(r["by_agent_account"])) / 1000 for r in cp], color=C[0], lw=1.3, label="Opened by Copilot account")
+    a.plot(x, [(int(r["prs"]) - int(float(r["by_agent_account"]))) / 1000 for r in cp], color=C[1], lw=1.3,
+           label="Opened by user account")
+    a.set_ylabel("PRs per month (thousands)")
+    a.set_title("Copilot agent PRs (copilot/ branch)", fontsize=8)
+    a.legend(frameon=False, loc="upper left", handlelength=1.2, fontsize=7)
+    names = (("claude", "claude/"), ("codex", "codex/"), ("cursor", "cursor/"), ("copilot", "copilot/"), ("devin", "devin/"))
+    for (k, lab), col in zip(names, ("#257de0", "#f47230", "#00b894", "#f2a600", "#ee7fac")):
+        rs = [r for r in rows if r["agent"] == k and r["month"] >= lo]
+        b.plot([d(r["month"]) for r in rs], [100 * int(r["prs"]) / allp[r["month"]] for r in rs], color=col, lw=1.3,
+               label=lab)
+    b.set_ylabel("Share of all new PRs (%)")
+    b.set_title("PRs from agent branch prefixes", fontsize=8)
+    b.legend(frameon=False, loc="upper left", handlelength=1.2, fontsize=7)
+    for ax in (a, b):
+        ax.set_ylim(bottom=0)
+        ax.grid(axis="y", color=GRID, lw=0.5)
+        ax.xaxis.set_major_locator(mdates.MonthLocator(bymonth=(1, 4, 7, 10)))
+        ax.xaxis.set_major_formatter(mdates.DateFormatter("%b %y"))
+        for day in (date(2026, 4, 1), date(2026, 6, 1)):
+            ax.axvline(day, color=MUTED, lw=0.7, ls="--", zorder=1)
+    top = a.get_ylim()[1]
+    a.text(date(2026, 3, 28), top * 0.06, "Plan changes ", rotation=90, ha="right", va="bottom", fontsize=6.5, color=MUTED)
+    a.text(date(2026, 6, 5), top * 0.5, " Usage billing", rotation=90, ha="left", va="bottom", fontsize=6.5, color=MUTED)
+    fig.tight_layout(pad=0.4, w_pad=1.0)
+    fig.savefig(out / "fig_copilot_drop.pdf")
+    fig.savefig(out / "fig_copilot_drop.png", dpi=200)
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--tables", type=Path, default=ROOT / "results" / "tables")
     ap.add_argument("--out", type=Path, default=ROOT / "results" / "figures")
-    ap.add_argument("--only", choices=("all", "bench", "models", "reviews", "agentfiles"), default="all")
+    ap.add_argument("--only", choices=("all", "bench", "models", "reviews", "agentfiles", "copilot"), default="all")
     a = ap.parse_args()
     a.out.mkdir(parents=True, exist_ok=True)
     bench_dir = a.tables.parent / "bench"
@@ -307,6 +348,8 @@ def main() -> None:
         model_versions(a.tables, a.out)
     if a.only in ("all", "reviews") and (a.tables / "search_review_bots.csv").exists():
         review_bots(a.tables, a.out)
+    if a.only in ("all", "copilot") and (a.tables / "search_branch_prs.csv").exists():
+        copilot_drop(a.tables, a.out)
     if a.only in ("all", "agentfiles") and (a.tables / "agent_files_adoption.csv").exists():
         agent_files(a.tables, a.out)
     if a.only in ("all", "bench") and (bench_dir / "scale.csv").exists():

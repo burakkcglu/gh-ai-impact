@@ -1,0 +1,9 @@
+repo,ai_marked,commits,authors,weekend_pct,night_22_06_pct,office_09_17_pct
+linux,False,26037,672,10.73,11.02,68.13
+linux,True,6133,672,18.05,20.09,54.44
+llvm-project,False,35258,629,10.8,10.54,64.2
+llvm-project,True,7231,629,9.11,13.35,63.42
+nixpkgs,False,103612,502,26.98,29.17,42.33
+nixpkgs,True,4187,502,24.24,18.92,52.5
+freebsd-src,False,573,18,21.47,27.05,47.99
+freebsd-src,True,163,18,20.25,10.43,58.9
