@@ -1,7 +1,7 @@
 """Rapor figürleri (tek sütun, 3.5 inç, font >= 8 pt).
 
 Kullanım: python -m ghai.plots [--tables results/tables] [--out results/figures]
-Çıktı: fig_trends.pdf (a: insan hesaplarının aktivitesi endeksli, b: AI payları), fig_bench.pdf (bench CSV'leri varsa)
+Çıktı: fig_trends.pdf (a: insan hesaplarının aktivitesi endeksli, b: AI payları), fig_bench.pdf (bench CSV'leri varsa; caching.csv varsa 4. pano)
         fig_ablation_style.pdf (ablation_style_monthly.csv varsa), fig_model_versions.pdf (control_model_mentions.csv varsa),
         fig_review_bots.pdf (search_review_bots.csv varsa), fig_agent_files.pdf (agent_files_adoption.csv varsa)
 """
@@ -123,10 +123,12 @@ def ablation(tables: Path, out: Path, min_n: int = 500) -> None:
 
 
 def bench(bench_dir: Path, out: Path) -> None:
-    """(a) süre ve veri boyutu, (b) tepe bellek: scale.csv; (c) ağır shuffle: shuffle_heavy.csv (varsa)."""
+    """(a) süre ve veri boyutu, (b) tepe bellek: scale.csv; (c) ağır shuffle: shuffle_heavy.csv (varsa);
+    (d) caching: caching.csv (varsa; aynı veride art arda sorgular, medyan ve min–max)."""
     sc = rd(bench_dir / "scale.csv")
     sh = rd(bench_dir / "shuffle_heavy.csv") if (bench_dir / "shuffle_heavy.csv").exists() else []
-    fig, axes = plt.subplots(1, 3 if sh else 2, figsize=(7.16, 1.9))
+    ca = rd(bench_dir / "caching.csv") if (bench_dir / "caching.csv").exists() else []
+    fig, axes = plt.subplots(1, 2 + bool(sh) + bool(ca), figsize=(7.16, 1.9))
     names = {"spark12": "Spark, 12 threads", "spark1": "Spark, 1 thread", "pandas": "Pandas, 1 process"}
     for eng, c in zip(names, C):
         rs = sorted((r for r in sc if r["engine"] == eng), key=lambda r: int(r["months"]))
@@ -153,6 +155,20 @@ def bench(bench_dir: Path, out: Path) -> None:
         axes[2].set_ylim(bottom=0)
         axes[2].grid(axis="y", color=GRID, lw=0.5)
         axes[2].legend(frameon=False, loc="upper left", handlelength=1.2)
+    if ca:
+        ax = axes[-1]
+        labs = {"none": "None", "cache": "Mem+\ndisk", "disk_only": "Disk\nonly"}
+        rs = [r for r in ca if r["mode"] in labs]
+        med = [float(r["median_s"]) for r in rs]
+        err = [[m - float(r["min_s"]) for m, r in zip(med, rs)], [float(r["max_s"]) - m for m, r in zip(med, rs)]]
+        ax.bar(range(len(rs)), med, color=C[0], width=0.6, yerr=err, ecolor=MUTED, capsize=2, error_kw={"lw": 0.7})
+        for i, r in enumerate(rs):
+            ax.text(i, float(r["max_s"]) + 0.4, f"{med[i]:.1f}", ha="center", va="bottom", fontsize=8, color=INK)
+        ax.set_xticks(range(len(rs)), [labs[r["mode"]] for r in rs])
+        ax.set_ylabel(f"Time, {rs[0]['queries']} queries (s)")
+        ax.set_xlabel("Storage level")
+        ax.set_ylim(0, max(float(r["max_s"]) for r in rs) * 1.25)
+        ax.grid(axis="y", color=GRID, lw=0.5)
     fig.tight_layout(pad=0.4, w_pad=1.0)
     fig.savefig(out / "fig_bench.pdf")
     fig.savefig(out / "fig_bench.png", dpi=200)
