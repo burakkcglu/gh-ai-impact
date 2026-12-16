@@ -1,0 +1,24 @@
+# head:main / head:master kırılma kontrolü, GitHub Search API (issues), 2026-12-17 UTC
+# sorgu  total_count  incomplete_results
+is:pr created:2026-09-01..2026-09-30 head:master 553815 False
+is:pr created:2026-10-01..2026-10-31 head:master 47737 False
+is:pr created:2026-10-01..2026-10-15 head:master 23264 False
+is:pr created:2026-10-16..2026-10-31 head:master 24473 False
+is:pr created:2026-10-01..2026-10-31 base:master 2782332 False
+is:pr created:2026-09-01..2026-09-30 base:master 2532890 False
+is:pr created:2026-10-01..2026-10-31 head:main 210603 False
+is:pr created:2026-09-01..2026-09-30 head:main 893187 False
+# günlük head:master
+2026-09-28 20013
+2026-09-29 22397
+2026-09-30 14301
+2026-10-01 1595
+2026-10-02 1536
+# günlük: tüm PR'lar, head:claude/
+2026-09-23 808637 49044
+2026-09-24 842035 62360
+2026-09-29 951138 68651
+2026-09-30 908494 68714
+2026-10-01 964454 67421
+2026-10-06 939124 74117
+2026-10-07 939759 74369
