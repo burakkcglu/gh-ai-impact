@@ -16,8 +16,11 @@ commit_message:
   devin:
     - '(?im)^\s*co-authored-by:.*\bdevin[ -]ai\b'
   # aider kendi trailer'ında model adını yazar ("aider (gemini/...)"); gemini-cli-robot sürüm botudur. İkisi de hariç.
+  # 2026-12-16 düzeltme: eski biçim `:\s*(?!aider\b)` geri sarmada boşluktan önce denetlendiği için aider satırlarını
+  # dışlamıyordu. ETL çıktısındaki ai_gemini (monthly_ai.csv trailer_gemini) 2025'te 100 aider commit'i içeriyor
+  # (distinct 341'in 100'ü; hepsi ai_aider olarak da işaretli, ai_any değişmez). Bkz. notes/recall.md.
   gemini:
-    - '(?im)^\s*co-authored-by:\s*(?!aider\b)(?!.*gemini-cli-robot).*\bgemini\b'
+    - '(?im)^\s*co-authored-by:(?!\s*aider\b)(?!.*gemini-cli-robot).*\bgemini\b'
   # Yalnız bot adı: "Jules" insan adı olarak da geçiyor.
   jules:
     - '(?im)^\s*co-authored-by:.*\bgoogle-labs-jules\b'

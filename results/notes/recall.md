@@ -47,3 +47,13 @@ Kaynak: `tables/recall_aidev.csv`, `recall_gharchive.csv`, `recall_author_names.
   Bu yüzden commit tabanlı paylar alt sınır; ajan kullanımının büyüklüğü için PR dal öneki daha iyi ölçü.
 - Recall yalnız ajan işlerinde ölçüldü. Sohbet asistanı veya editör içi tamamlamayla yazılan kodda imza yok;
   bu kısmın recall'u ölçülemez (pratikte sıfır).
+
+## Bilinen hata: Gemini regex'i aider satırlarını sayıyordu (2026-12-16'da bulundu)
+- Eski kalıp `^\s*co-authored-by:\s*(?!aider\b)…\bgemini\b`. `\s*` geri sarınca dışlama boşluktan önceki konumda
+  denetleniyor ve `Co-authored-by: aider (gemini/gemini-2.5-pro)` satırı Gemini olarak eşleşiyordu.
+- Etki (ETL çıktısı `data/parquet/commits`): `ai_gemini` = 494 commit, bunun 100'ü aider satırı (hepsi 2025).
+  Bu 100 commit `ai_aider` olarak da işaretli; `ai_any`, `trailer`, `trailer_pct` değişmez. Yalnız araç başına
+  `monthly_ai.csv` `trailer_gemini` sütunu fazla: toplam 341 distinct commit, doğrusu 241 (100'ü aider).
+  Raporda Gemini commit sayısı kullanılmadı.
+- Düzeltme: `configs/ai_signatures.yaml`, `co-authored-by:(?!\s*aider\b)…`. ETL yeniden koşulmadı;
+  `ghai.tool_couse trailers` Gemini'yi güncel kalıpla yeniden süzüyor.
