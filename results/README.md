@@ -74,3 +74,5 @@ Rapordaki her sayı bu klasördeki bir dosyadan gelir.
 | Placebo milestone'lar (±6 ay farkının her ay için dağılımı) | `tables/placebo_milestones.csv`, `notes/robustness.md` | `ghai.robustness placebo` |
 | Azure cluster figürü (worker ölçeklemesi, makine tipleri) | `figures/fig_cluster.pdf` | `ghai.plots --only bench` (veri `bench/cluster_scale.csv`) |
 | Search API: yazan grubu (dal öneki) × inceleme, 2025–2026 | `tables/search_review_matrix.csv`, `logs/search_review_matrix.log`, `notes/review_matrix.md` | `ghai.search_review_matrix` |
+| Olay kaybı: id kapsaması, tip başına Search API oranı, tip payları | `tables/event_capture_hourly.csv`, `event_loss_monthly.csv`, `search_monthly_totals.csv`, `logs/event_loss_ids.log`, `logs/event_loss_search.log`, `notes/event_loss.md` | `ghai.event_loss ids/search/summary` |
+| AI imza regex recall (AIDev ajan commit'leri, GH Archive ajan dalları) | `tables/recall_aidev.csv`, `recall_gharchive.csv`, `recall_author_names.csv`, `notes/recall.md` | `ghai.recall` |

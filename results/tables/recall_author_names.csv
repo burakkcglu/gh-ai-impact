@@ -1,0 +1,19 @@
+agent,author_name,commits
+Claude_Code,claude[bot],8906
+Claude_Code,claude,5412
+Claude_Code,github-actions[bot],4257
+Copilot,copilot-swe-agent[bot],335631
+Copilot,copilot,2395
+Copilot,(other),2135
+Cursor,cursor agent,35748
+Cursor,(other),602
+Cursor,(other),444
+Devin,devin ai,33730
+Devin,(other),413
+Devin,(other),377
+Google_Jules,google-labs-jules[bot],5757
+Google_Jules,(other),401
+Google_Jules,(other),258
+OpenAI_Codex,(other),13556
+OpenAI_Codex,(other),4404
+OpenAI_Codex,(other),2180

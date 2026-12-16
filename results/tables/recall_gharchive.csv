@@ -1,0 +1,6 @@
+tool,commits,trailer_pct,same_tool_pct,author_pct,either_pct
+claude,155,21.94,20.65,40.65,56.13
+codex,10684,0.28,0.0,0.14,0.42
+copilot,4014,1.22,1.0,86.85,88.07
+cursor,1516,1.65,0.53,86.21,87.53
+devin,246,0.41,0.0,0.0,0.41
