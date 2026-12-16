@@ -1,0 +1,62 @@
+  0%|          | 0/72 [00:00<?, ?it/s]  1%|▏         | 1/72 [00:20<23:48, 20.12s/it]  3%|▎         | 2/72 [00:24<12:32, 10.75s/it]  4%|▍         | 3/72 [00:32<10:59,  9.56s/it]  6%|▌         | 4/72 [00:32<06:37,  5.85s/it]  7%|▋         | 5/72 [00:39<06:48,  6.10s/it]  8%|▊         | 6/72 [00:46<06:59,  6.36s/it] 10%|▉         | 7/72 [00:51<06:38,  6.13s/it] 11%|█         | 8/72 [01:03<08:24,  7.88s/it] 12%|█▎        | 9/72 [01:09<07:35,  7.23s/it] 14%|█▍        | 10/72 [01:10<05:33,  5.37s/it] 15%|█▌        | 11/72 [01:24<08:07,  8.00s/it] 15%|█▌        | 11/72 [01:25<07:53,  7.76s/it]
+Traceback (most recent call last):
+  File "/home/burakkcgl/Desktop/gh-ai-impact/.venv/lib/python3.14/site-packages/urllib3/response.py", line 929, in _error_catcher
+    yield
+  File "/home/burakkcgl/Desktop/gh-ai-impact/.venv/lib/python3.14/site-packages/urllib3/response.py", line 1046, in _raw_read
+    data = self._fp_read(amt, read1=read1) if not fp_closed else b""
+           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/home/burakkcgl/Desktop/gh-ai-impact/.venv/lib/python3.14/site-packages/urllib3/response.py", line 1029, in _fp_read
+    return self._fp.read(amt) if amt is not None else self._fp.read()
+           ~~~~~~~~~~~~~^^^^^
+  File "/usr/lib/python3.14/http/client.py", line 484, in read
+    s = self.fp.read(amt)
+  File "/usr/lib/python3.14/socket.py", line 725, in readinto
+    return self._sock.recv_into(b)
+           ~~~~~~~~~~~~~~~~~~~~^^^
+  File "/usr/lib/python3.14/ssl.py", line 1304, in recv_into
+    return self.read(nbytes, buffer)
+           ~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/ssl.py", line 1138, in read
+    return self._sslobj.read(len, buffer)
+           ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+TimeoutError: The read operation timed out
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/burakkcgl/Desktop/gh-ai-impact/src/ghai/download.py", line 122, in <module>
+    main()
+    ~~~~^^
+  File "/home/burakkcgl/Desktop/gh-ai-impact/src/ghai/download.py", line 104, in main
+    rows.append(fut.result())
+                ~~~~~~~~~~^^
+  File "/usr/lib/python3.14/concurrent/futures/_base.py", line 443, in result
+    return self.__get_result()
+           ~~~~~~~~~~~~~~~~~^^
+  File "/usr/lib/python3.14/concurrent/futures/_base.py", line 395, in __get_result
+    raise self._exception
+  File "/usr/lib/python3.14/concurrent/futures/thread.py", line 86, in run
+    result = ctx.run(self.task)
+  File "/usr/lib/python3.14/concurrent/futures/thread.py", line 73, in run
+    return fn(*args, **kwargs)
+  File "/home/burakkcgl/Desktop/gh-ai-impact/src/ghai/download.py", line 63, in fetch
+    for chunk in r.raw.stream(1 << 20, decode_content=False):
+                 ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/burakkcgl/Desktop/gh-ai-impact/.venv/lib/python3.14/site-packages/urllib3/response.py", line 1291, in stream
+    data = self.read(amt=amt, decode_content=decode_content)
+  File "/home/burakkcgl/Desktop/gh-ai-impact/.venv/lib/python3.14/site-packages/urllib3/response.py", line 1134, in read
+    data = self._raw_read(amt)
+  File "/home/burakkcgl/Desktop/gh-ai-impact/.venv/lib/python3.14/site-packages/urllib3/response.py", line 1045, in _raw_read
+    with self._error_catcher():
+         ~~~~~~~~~~~~~~~~~~~^^
+  File "/usr/lib/python3.14/contextlib.py", line 162, in __exit__
+    self.gen.throw(value)
+    ~~~~~~~~~~~~~~^^^^^^^
+  File "/home/burakkcgl/Desktop/gh-ai-impact/.venv/lib/python3.14/site-packages/urllib3/response.py", line 934, in _error_catcher
+    raise ReadTimeoutError(self._pool, None, "Read timed out.") from e  # type: ignore[arg-type]
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+urllib3.exceptions.ReadTimeoutError: HTTPSConnectionPool(host='data.gharchive.org', port=443): Read timed out.
+exit 1
+indirilen 0.06 GB, 7 s, 8.4 MB/s; başarısız: []

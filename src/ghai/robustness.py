@@ -37,13 +37,13 @@ METRICS = {  # metric: (pay sütunu, payda sütunu, son ay anahtarı)
 }
 
 
-def extract() -> None:
+def extract(p=ROOT / "data" / "parquet", rm=RM) -> None:
+    """p: ETL çıktısı (events, commits, reviews); rm: repo × ay tablolarının yazılacağı klasör."""
     from pyspark.sql import functions as F
 
     from .aggregate import month_col
     from .etl import spark_session
     spark = spark_session("local[12]", "ghai-robustness")
-    p = ROOT / "data" / "parquet"
     ev = spark.read.parquet(str(p / "events")).withColumn("m", month_col())
     co = spark.read.parquet(str(p / "commits")).withColumn("m", month_col())
     for name, c in signals.commit_flags(F.col("message")).items():
@@ -57,7 +57,7 @@ def extract() -> None:
         i("pr_author_class = 'human'").alias("closed_human"), i("pr_author_class = 'human' and pr_merged").alias("merged_human"),
         i(agent).alias("closed_agent"), i(f"{agent} and pr_merged").alias("merged_agent"))
     df = c.join(o, ["m", "repo"], "full").join(k, ["m", "repo"], "full").fillna(0)
-    df.write.mode("overwrite").partitionBy("m").parquet(str(RM / "gharchive"))
+    df.write.mode("overwrite").partitionBy("m").parquet(str(rm / "gharchive"))
     # review: repo_id düzeyinde (reviews tablosunda repo adı yok)
     cfg = __import__("yaml").safe_load((ROOT / "configs" / "review_bots.yaml").read_text())
     ai = [n.lower() for ns in cfg["ai_review"].values() for n in ns]
@@ -67,9 +67,17 @@ def extract() -> None:
           .withColumn("is_ai", F.lower("actor").isin(ai)))
     r = rv.groupBy("month", "repo_id").agg(F.countDistinct("pr").alias("reviewed_prs"),
                                            F.countDistinct(F.when(F.col("is_ai"), F.col("pr"))).alias("ai_reviewed_prs"))
-    r.withColumnRenamed("month", "m").write.mode("overwrite").partitionBy("m").parquet(str(RM / "reviews"))
+    r.withColumnRenamed("month", "m").write.mode("overwrite").partitionBy("m").parquet(str(rm / "reviews"))
     spark.stop()
     print("extract ok")
+
+
+def boot(x: np.ndarray, y: np.ndarray, rng: np.random.Generator) -> tuple[float, float, float]:
+    """Oran Σx/Σy (yüzde) ve repo düzeyinde Poisson bootstrap %95 aralığı."""
+    w = rng.poisson(1.0, size=(B, len(x)))
+    bs = 100 * (w @ x) / np.maximum(w @ y, 1)
+    lo, hi = np.percentile(bs, [2.5, 97.5])
+    return 100 * x.sum() / y.sum(), float(lo), float(hi)
 
 
 def ci() -> None:
@@ -86,10 +94,7 @@ def ci() -> None:
             if m > end:
                 continue
             x, y = g[num].to_numpy(float), g[den].to_numpy(float)
-            est = 100 * x.sum() / y.sum()
-            w = rng.poisson(1.0, size=(B, len(x)))
-            bs = 100 * (w @ x) / np.maximum(w @ y, 1)
-            lo, hi = np.percentile(bs, [2.5, 97.5])
+            est, lo, hi = boot(x, y, rng)
             rows.append({"metric": metric, "month": m, "estimate": round(est, 4), "ci95_low": round(lo, 4),
                          "ci95_high": round(hi, 4), "repos": len(x), "numerator": int(x.sum()), "denominator": int(y.sum())})
     out = pd.DataFrame(rows).sort_values(["metric", "month"])

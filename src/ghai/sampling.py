@@ -32,13 +32,17 @@ def load_config(path: Path = ROOT / "configs" / "sampling.yaml") -> dict:
 
 
 def sample_list(cfg: dict) -> list[Sample]:
-    """Her ayın n'inci haftagününün seçili saatleri; hariç günler atlanır."""
+    """Her ayın n'inci haftagününün seçili saatleri; hariç günler atlanır. cfg["months"] varsa yalnız o aylar."""
     wd, nth = WEEKDAYS.index(cfg["weekday"]), cfg["nth_weekday"]
-    y0, m0 = map(int, cfg["start_month"].split("-"))
-    y1, m1 = map(int, cfg["end_month"].split("-"))
+    if cfg.get("months"):  # açık ay listesi (alt_sample)
+        idx = [int(m[:4]) * 12 + int(m[5:7]) - 1 for m in cfg["months"]]
+    else:
+        y0, m0 = map(int, cfg["start_month"].split("-"))
+        y1, m1 = map(int, cfg["end_month"].split("-"))
+        idx = list(range(y0 * 12 + m0 - 1, y1 * 12 + m1))
     excluded = set(cfg["exclude_dates"])
     out: list[Sample] = []
-    for i in range(y0 * 12 + m0 - 1, y1 * 12 + m1):
+    for i in idx:
         year, month = divmod(i, 12)
         days = [d for d in calendar.Calendar().itermonthdates(year, month + 1)
                 if d.month == month + 1 and d.weekday() == wd]

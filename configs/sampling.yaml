@@ -14,6 +14,16 @@ extension:
   start_month: "2025-10"
   end_month: "2026-12"
   expected_files: 90
+# İkinci örnekleme kuralı (duyarlılık): seçili 12 ayda her ayın 4. Pazartesisi, 0–5 UTC. data/raw_alt/ altına iner.
+# Gün ve saat birlikte değişiyor (Asya gündüzü, Amerika Pazar akşamı); yalnız oranlar karşılaştırılır.
+# Aralık ayları tatil haftasına (26.12.2022, 23.12.2024) denk geldiği için yerine Ekim seçildi.
+alt_sample:
+  weekday: monday
+  nth_weekday: 4
+  hours_utc: [0, 1, 2, 3, 4, 5]
+  months: ["2021-06", "2022-01", "2022-06", "2022-10", "2023-06", "2024-01", "2024-06", "2024-10",
+           "2025-03", "2025-06", "2025-08", "2025-09"]
+  expected_files: 72
 breaks:
   event_loss_start: "2025-05-24"      # mutlak sayılar Nisan 2025'te biter
   payload_trim_start: "2025-10-09"    # GH Archive'da kırpılmış şema

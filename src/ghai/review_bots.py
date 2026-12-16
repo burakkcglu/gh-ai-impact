@@ -52,8 +52,9 @@ SCHEMA = st(
 )
 
 
-def extract(master: str) -> None:
-    paths = sorted(glob.glob(str(ROOT / "data/raw/*/*/*.json.gz")) + glob.glob(str(ROOT / "data/raw_ext/*/*/*.json.gz")))
+def extract(master: str, globs: tuple[str, ...] = ("data/raw/*/*/*.json.gz", "data/raw_ext/*/*/*.json.gz"),
+            out=OUT) -> None:
+    paths = sorted(p for g in globs for p in glob.glob(str(ROOT / g)))
     spark = spark_session(master, "ghai-reviews")
     t0 = time.time()
     p = F.col("payload")
@@ -66,8 +67,8 @@ def extract(master: str) -> None:
                   F.coalesce(p["pull_request"]["user"]["login"], p["issue"]["user"]["login"]).alias("pr_author"),
                   p["action"].alias("action"), p["review"]["state"].alias("review_state"))
           .withColumn("month", F.date_format("ts", "yyyy-MM")))
-    df.repartition("month").write.mode("overwrite").partitionBy("month").parquet(str(OUT))
-    n = spark.read.parquet(str(OUT)).count()
+    df.repartition("month").write.mode("overwrite").partitionBy("month").parquet(str(out))
+    n = spark.read.parquet(str(out)).count()
     print(f"extract: {len(paths)} files, {n} rows, {time.time() - t0:.0f} s ({master})", flush=True)
     spark.stop()
 

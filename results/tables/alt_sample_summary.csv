@@ -1,0 +1,10 @@
+metric,months,spearman,median_diff,main_first,main_last,alt_first,alt_last,ci_nonoverlap_months
+ai_review_pct,12,0.895,0.473,0.0171,16.4815,0.0796,22.7109,8.0
+bot_push_pct,12,0.951,5.402,6.714,28.005,11.602,32.491,
+median_open_hours_human,12,0.93,-0.18,0.5,0.095,0.071,0.034,
+median_pr_lines_human,12,0.723,2.5,43.0,52.0,45.0,58.0,
+merge_rate_agent_pct,5,-0.1,0.58,50.0,89.3301,100.0,89.9099,0.0
+merge_rate_human_pct,12,0.797,-4.567,84.8332,82.3608,81.9898,76.3755,10.0
+pr_agent_pct,12,0.984,-0.001,0.0,6.6746,0.0,6.1,2.0
+trailer_or_author_pct,12,0.974,0.0,0.0,1.247,0.0,1.1419,
+trailer_pct,12,0.974,0.0,0.0,0.587,0.0,0.6384,1.0

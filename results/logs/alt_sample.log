@@ -1,0 +1,113 @@
+== etl
+{"label": "alt_sample", "master": "local[12]", "spark": "4.1.4", "files": 72, "in_gz_mb": 5849.7, "events_s": 59.3, "commits_s": 51.1, "total_s": 110.5, "events_mb": 369.1, "commits_mb": 879.3, "events_rows": 9058912, "commits_rows": 8905409}
+== reviews
+extract: 72 files, 627600 rows, 28 s (local[12])
+== repomonth
+extract ok
+== compare
+/home/burakkcgl/Desktop/gh-ai-impact/src/ghai/alt_sample.py:111: FutureWarning: Setting an item of incompatible dtype is deprecated and will raise an error in a future version of pandas. Value 'nan' has dtype incompatible with bool, please explicitly cast to a compatible dtype first.
+  w.loc[w.main_ci95_low.isna(), "ci_overlap"] = pd.NA
+                 metric   month  main_value  alt_value     diff ci_overlap
+          ai_review_pct 2021-06      0.0171     0.0796   0.0625       True
+          ai_review_pct 2022-01      0.0393     0.1881   0.1488      False
+          ai_review_pct 2022-06      0.0564     0.2584   0.2020      False
+          ai_review_pct 2022-10      0.0581     0.0000  -0.0581      False
+          ai_review_pct 2023-06      0.0618     0.0737   0.0119       True
+          ai_review_pct 2024-01      0.5721     1.1066   0.5345      False
+          ai_review_pct 2024-06      1.1946     1.6062   0.4116       True
+          ai_review_pct 2024-10      2.1822     3.9172   1.7350      False
+          ai_review_pct 2025-03      4.9771     6.7140   1.7369      False
+          ai_review_pct 2025-06     11.9998    13.4233   1.4235       True
+          ai_review_pct 2025-08     15.5167    18.5289   3.0122      False
+          ai_review_pct 2025-09     16.4815    22.7109   6.2294      False
+           bot_push_pct 2021-06      6.7140    11.6020   4.8880        NaN
+           bot_push_pct 2022-01     11.7150    17.3660   5.6510        NaN
+           bot_push_pct 2022-06     13.7830    17.3570   3.5740        NaN
+           bot_push_pct 2022-10     13.9510    15.6580   1.7070        NaN
+           bot_push_pct 2023-06     22.4850    27.6390   5.1540        NaN
+           bot_push_pct 2024-01     18.5960    19.8730   1.2770        NaN
+           bot_push_pct 2024-06     29.9550    38.4400   8.4850        NaN
+           bot_push_pct 2024-10     27.5060    34.6430   7.1370        NaN
+           bot_push_pct 2025-03     24.6830    31.8110   7.1280        NaN
+           bot_push_pct 2025-06     23.7070    30.0800   6.3730        NaN
+           bot_push_pct 2025-08     27.1200    34.2170   7.0970        NaN
+           bot_push_pct 2025-09     28.0050    32.4910   4.4860        NaN
+median_open_hours_human 2021-06      0.5000     0.0710  -0.4290        NaN
+median_open_hours_human 2022-01      0.5760     0.0750  -0.5010        NaN
+median_open_hours_human 2022-06      0.3570     0.0660  -0.2910        NaN
+median_open_hours_human 2022-10      0.2890     0.0460  -0.2430        NaN
+median_open_hours_human 2023-06      0.2210     0.0500  -0.1710        NaN
+median_open_hours_human 2024-01      0.2600     0.0510  -0.2090        NaN
+median_open_hours_human 2024-06      0.1820     0.0420  -0.1400        NaN
+median_open_hours_human 2024-10      0.2240     0.0340  -0.1900        NaN
+median_open_hours_human 2025-03      0.1490     0.0340  -0.1150        NaN
+median_open_hours_human 2025-06      0.0570     0.0290  -0.0280        NaN
+median_open_hours_human 2025-08      0.0790     0.0300  -0.0490        NaN
+median_open_hours_human 2025-09      0.0950     0.0340  -0.0610        NaN
+  median_pr_lines_human 2021-06     43.0000    45.0000   2.0000        NaN
+  median_pr_lines_human 2022-01     38.0000    40.0000   2.0000        NaN
+  median_pr_lines_human 2022-06     47.0000    51.0000   4.0000        NaN
+  median_pr_lines_human 2022-10     35.0000    40.0000   5.0000        NaN
+  median_pr_lines_human 2023-06     50.0000    49.0000  -1.0000        NaN
+  median_pr_lines_human 2024-01     44.0000    49.0000   5.0000        NaN
+  median_pr_lines_human 2024-06     43.0000    43.0000   0.0000        NaN
+  median_pr_lines_human 2024-10     44.0000    47.0000   3.0000        NaN
+  median_pr_lines_human 2025-03     44.0000    48.0000   4.0000        NaN
+  median_pr_lines_human 2025-06     49.0000    43.0000  -6.0000        NaN
+  median_pr_lines_human 2025-08     56.0000    48.0000  -8.0000        NaN
+  median_pr_lines_human 2025-09     52.0000    58.0000   6.0000        NaN
+   merge_rate_agent_pct 2024-06     50.0000   100.0000  50.0000       True
+   merge_rate_agent_pct 2024-10     80.0000        NaN      NaN       True
+   merge_rate_agent_pct 2025-03     60.0000    76.4706  16.4706       True
+   merge_rate_agent_pct 2025-06     93.3195    92.1923  -1.1272       True
+   merge_rate_agent_pct 2025-08     91.6304    89.5465  -2.0839       True
+   merge_rate_agent_pct 2025-09     89.3301    89.9099   0.5798       True
+   merge_rate_human_pct 2021-06     84.8332    81.9898  -2.8434       True
+   merge_rate_human_pct 2022-01     84.9457    81.7718  -3.1739      False
+   merge_rate_human_pct 2022-06     86.6026    82.0340  -4.5686      False
+   merge_rate_human_pct 2022-10     84.9434    82.4730  -2.4704       True
+   merge_rate_human_pct 2023-06     86.2391    82.7693  -3.4698      False
+   merge_rate_human_pct 2024-01     85.7491    82.9881  -2.7610      False
+   merge_rate_human_pct 2024-06     83.0925    78.1109  -4.9816      False
+   merge_rate_human_pct 2024-10     82.6128    77.1745  -5.4383      False
+   merge_rate_human_pct 2025-03     81.7071    75.2726  -6.4345      False
+   merge_rate_human_pct 2025-06     83.9177    73.0054 -10.9123      False
+   merge_rate_human_pct 2025-08     81.5603    76.9946  -4.5657      False
+   merge_rate_human_pct 2025-09     82.3608    76.3755  -5.9853      False
+           pr_agent_pct 2021-06      0.0000     0.0000   0.0000       True
+           pr_agent_pct 2022-01      0.0000     0.0000   0.0000       True
+           pr_agent_pct 2022-06      0.0000     0.0000   0.0000       True
+           pr_agent_pct 2022-10      0.0000     0.0000   0.0000       True
+           pr_agent_pct 2023-06      0.0000     0.0000   0.0000       True
+           pr_agent_pct 2024-01      0.0000     0.0000   0.0000       True
+           pr_agent_pct 2024-06      0.0060     0.0046  -0.0014       True
+           pr_agent_pct 2024-10      0.0093     0.0019  -0.0074       True
+           pr_agent_pct 2025-03      0.1071     0.0309  -0.0762      False
+           pr_agent_pct 2025-06      8.1063     5.0373  -3.0690      False
+           pr_agent_pct 2025-08      8.5637     7.5131  -1.0506       True
+           pr_agent_pct 2025-09      6.6746     6.1000  -0.5746       True
+  trailer_or_author_pct 2021-06      0.0000     0.0000   0.0000        NaN
+  trailer_or_author_pct 2022-01      0.0000     0.0000   0.0000        NaN
+  trailer_or_author_pct 2022-06      0.0000     0.0000   0.0000        NaN
+  trailer_or_author_pct 2022-10      0.0000     0.0000   0.0000        NaN
+  trailer_or_author_pct 2023-06      0.0000     0.0003   0.0003        NaN
+  trailer_or_author_pct 2024-01      0.0014     0.0016   0.0002        NaN
+  trailer_or_author_pct 2024-06      0.0161     0.0129  -0.0032        NaN
+  trailer_or_author_pct 2024-10      0.0074     0.0096   0.0022        NaN
+  trailer_or_author_pct 2025-03      0.1652     0.1762   0.0110        NaN
+  trailer_or_author_pct 2025-06      0.5448     0.6739   0.1291        NaN
+  trailer_or_author_pct 2025-08      1.2129     1.2776   0.0647        NaN
+  trailer_or_author_pct 2025-09      1.2470     1.1419  -0.1051        NaN
+            trailer_pct 2021-06      0.0000     0.0000   0.0000       True
+            trailer_pct 2022-01      0.0000     0.0000   0.0000       True
+            trailer_pct 2022-06      0.0000     0.0000   0.0000       True
+            trailer_pct 2022-10      0.0000     0.0000   0.0000       True
+            trailer_pct 2023-06      0.0000     0.0003   0.0003       True
+            trailer_pct 2024-01      0.0014     0.0016   0.0002       True
+            trailer_pct 2024-06      0.0029     0.0013  -0.0016       True
+            trailer_pct 2024-10      0.0013     0.0010  -0.0003       True
+            trailer_pct 2025-03      0.0230     0.0250   0.0020       True
+            trailer_pct 2025-06      0.2072     0.3633   0.1561      False
+            trailer_pct 2025-08      0.6106     0.6905   0.0799       True
+            trailer_pct 2025-09      0.5870     0.6384   0.0514       True
+exit done

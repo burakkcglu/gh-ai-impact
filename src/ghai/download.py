@@ -1,7 +1,8 @@
 """Örneklem dosyalarını indirir: paralel, yeniden denemeli, kaldığı yerden devam eder.
 
-Kullanım: python -m ghai.download [--day YYYY-MM-DD] [--workers 6] [--extension]
+Kullanım: python -m ghai.download [--day YYYY-MM-DD] [--workers 6] [--extension | --alt]
 --extension: configs/sampling.yaml extension bloğu (Ekim 2025 – Aralık 2026), data/raw_ext/ altına.
+--alt: alt_sample bloğu (ikinci örnekleme kuralı, 12 ay), data/raw_alt/ altına.
 """
 from __future__ import annotations
 
@@ -15,18 +16,21 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 import requests
+import urllib3
 from tqdm import tqdm
 
 from .sampling import ROOT, Sample, load_config, sample_list
 
 RAW = ROOT / "data" / "raw"
 RAW_EXT = ROOT / "data" / "raw_ext"
+RAW_ALT = ROOT / "data" / "raw_alt"
+ALT = False  # --alt ile True: tüm dosyalar RAW_ALT altına
 EXT_FIRST = "2025-10-01"  # bu tarihten sonraki dosyalar uzatma örneklemi
 LOG = ROOT / "results" / "logs" / "download_log.csv"
 
 
 def target(s: Sample) -> Path:
-    root = RAW_EXT if s.day.isoformat() >= EXT_FIRST else RAW
+    root = RAW_ALT if ALT else RAW_EXT if s.day.isoformat() >= EXT_FIRST else RAW
     return root / f"{s.day:%Y}" / f"{s.day:%m}" / f"{s.key}.json.gz"
 
 
@@ -63,7 +67,7 @@ def fetch(s: Sample, retries: int = 4) -> dict[str, object]:
                 part.rename(dst)
                 return row | {"status": "ok", "bytes": expected, "seconds": round(time.time() - start, 1)}
             row["status"] = "corrupt"
-        except (requests.RequestException, OSError, KeyError) as exc:
+        except (requests.RequestException, urllib3.exceptions.HTTPError, OSError, KeyError) as exc:
             row["status"] = f"error:{type(exc).__name__}"
         time.sleep(2 ** attempt)
     part.unlink(missing_ok=True)
@@ -75,12 +79,19 @@ def main() -> None:
     ap.add_argument("--day", help="yalnızca bu günün dosyaları")
     ap.add_argument("--workers", type=int, default=6)
     ap.add_argument("--extension", action="store_true")
+    ap.add_argument("--alt", action="store_true")
     args = ap.parse_args()
     cfg = load_config()
+    if args.alt:
+        global ALT
+        ALT = True
+        cfg = cfg | cfg["alt_sample"]
     if args.extension:
         ext = cfg["extension"]
         cfg = cfg | {"start_month": ext["start_month"], "end_month": ext["end_month"]}
     samples = sample_list(cfg)
+    if args.alt and len(samples) != cfg["expected_files"]:
+        raise SystemExit(f"alt: beklenen {cfg['expected_files']}, üretilen {len(samples)}")
     if args.extension and len(samples) != cfg["extension"]["expected_files"]:
         raise SystemExit(f"uzatma: beklenen {cfg['extension']['expected_files']}, üretilen {len(samples)}")
     if args.day:
