@@ -25,3 +25,6 @@ credentials*.json
 report/**/*.aux
 report/**/*.out
 report/**/p-*.png
+
+# yerel oturum notları — commit edilmez
+NEXT_SESSION.md
