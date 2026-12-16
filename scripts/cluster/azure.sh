@@ -39,6 +39,8 @@ mkvm() {  # mkvm <ad> <boyut> <özel IP> <disk sku> <disk GB>
 }
 
 wait_ready() {  # cloud-init bitene kadar bekle (en fazla ~15 dk)
+  # Azure aynı public IP'yi yeni VM'e verebilir: eski host anahtarı kalırsa ssh reddeder
+  ssh-keygen -f data/cluster/known_hosts -R "$(ip_of "$1")" >/dev/null 2>&1 || true
   for _ in $(seq 90); do
     if rsh "$1" test -f /opt/ghai/READY 2>/dev/null; then echo "$1 hazır"; return 0; fi
     sleep 10
