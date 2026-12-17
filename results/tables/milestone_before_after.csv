@@ -17,6 +17,9 @@ GPT-4,2023-03,new_repos_human,56374.833,49717.833,-11.8
 GPT-4,2023-03,merge_rate_human_pct,84.143,85.26,1.3
 GPT-4,2023-03,trailer_pct,0.0,0.001,
 GPT-4,2023-03,pr_agent_pct,0.0,0.0,
+Copilot agent mode,2025-02,merge_rate_human_pct,82.532,81.488,-1.3
+Copilot agent mode,2025-02,trailer_pct,0.002,0.221,11530.7
+Copilot agent mode,2025-02,pr_agent_pct,0.027,3.834,14134.9
 Claude Code research preview,2025-02,merge_rate_human_pct,82.532,81.488,-1.3
 Claude Code research preview,2025-02,trailer_pct,0.002,0.221,11530.7
 Claude Code research preview,2025-02,pr_agent_pct,0.027,3.834,14134.9

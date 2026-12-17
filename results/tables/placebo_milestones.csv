@@ -11,16 +11,20 @@ new_repos_human,pct,GPT-4,2023-03,-11.808,30,-10.633,4.251,34.439,1.7
 merge_rate_human_pct,pp,Copilot GA,2022-06,0.035,45,-2.597,-0.172,1.163,54.4
 merge_rate_human_pct,pp,ChatGPT,2022-11,-0.142,45,-2.597,-0.172,1.163,52.2
 merge_rate_human_pct,pp,GPT-4,2023-03,1.117,45,-2.597,-0.172,1.163,92.2
+merge_rate_human_pct,pp,Copilot agent mode,2025-02,-1.043,45,-2.597,-0.172,1.163,23.3
 merge_rate_human_pct,pp,Claude Code research preview,2025-02,-1.043,45,-2.597,-0.172,1.163,23.3
 trailer_pct,pp,Copilot GA,2022-06,0.0,45,-0.0,0.0,0.105,31.1
 trailer_pct,pp,ChatGPT,2022-11,0.0,45,-0.0,0.0,0.105,51.1
 trailer_pct,pp,GPT-4,2023-03,0.001,45,-0.0,0.0,0.105,72.2
+trailer_pct,pp,Copilot agent mode,2025-02,0.219,45,-0.0,0.0,0.105,96.7
 trailer_pct,pp,Claude Code research preview,2025-02,0.219,45,-0.0,0.0,0.105,96.7
 pr_agent_pct,pp,Copilot GA,2022-06,0.0,45,0.0,0.0,2.202,30.0
 pr_agent_pct,pp,ChatGPT,2022-11,0.0,45,0.0,0.0,2.202,30.0
 pr_agent_pct,pp,GPT-4,2023-03,0.0,45,0.0,0.0,2.202,30.0
+pr_agent_pct,pp,Copilot agent mode,2025-02,3.807,45,0.0,0.0,2.202,96.7
 pr_agent_pct,pp,Claude Code research preview,2025-02,3.807,45,0.0,0.0,2.202,96.7
 ai_review_pct,pp,Copilot GA,2022-06,-0.003,45,-0.008,0.08,5.767,14.4
 ai_review_pct,pp,ChatGPT,2022-11,-0.006,45,-0.008,0.08,5.767,12.2
 ai_review_pct,pp,GPT-4,2023-03,0.04,45,-0.008,0.08,5.767,43.3
+ai_review_pct,pp,Copilot agent mode,2025-02,7.794,45,-0.008,0.08,5.767,96.7
 ai_review_pct,pp,Claude Code research preview,2025-02,7.794,45,-0.008,0.08,5.767,96.7
