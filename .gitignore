@@ -28,3 +28,7 @@ report/**/p-*.png
 
 # yerel oturum notları — commit edilmez
 NEXT_SESSION.md
+
+# ders teslim dosyaları — yalnız yerel
+/proposal/
+/progress report/
