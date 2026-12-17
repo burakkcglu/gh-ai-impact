@@ -2,7 +2,7 @@
 
 Kullanım: python -m ghai.plots [--tables results/tables] [--out results/figures]
 Çıktı: fig_trends.pdf (a: insan hesaplarının aktivitesi endeksli, b: AI payları), fig_bench.pdf (bench CSV'leri varsa; caching.csv varsa 4. pano)
-        fig_ablation_style.pdf (ablation_style_monthly.csv varsa), fig_model_versions.pdf (control_model_mentions.csv varsa),
+        fig_pr_metrics.pdf (merge oranı, PR boyutu, revert payı), fig_ablation_style.pdf (ablation_style_monthly.csv varsa), fig_model_versions.pdf (control_model_mentions.csv varsa),
         fig_review_bots.pdf (search_review_bots.csv varsa), fig_agent_files.pdf (agent_files_adoption.csv varsa)
 """
 from __future__ import annotations
@@ -65,7 +65,9 @@ def month_range(a: str, z: str) -> list[str]:
 
 
 def trends(tables: Path, out: Path) -> None:
-    cnt = {r["month"]: r for r in rd(tables / "monthly_counts.csv") if r["scope"] == "human"}
+    """Üst pano: yüksek hacimli hesaplar (script_accounts, main eşiği) çıkarılmış; ince çizgi çıkarılmadan önce."""
+    raw = {r["month"]: r for r in rd(tables / "monthly_counts.csv") if r["scope"] == "human"}
+    cnt = {r["month"]: r for r in rd(tables / "script_monthly.csv") if r["threshold"] == "main"}
     ai = rd(tables / "monthly_ai.csv")
     fig, (a, b) = plt.subplots(2, 1, figsize=(3.5, 3.5))
     months = month_range(min(cnt), max(cnt))
@@ -73,6 +75,9 @@ def trends(tables: Path, out: Path) -> None:
         base = sum(float(cnt[m][col]) for m in months[:6]) / 6
         ys = [100 * float(cnt[m][col]) / base if m in cnt else float("nan") for m in months]
         a.plot([d(m) for m in months], ys, color=c, lw=1.5, label=lab)
+        b0 = sum(float(raw[m][col]) for m in months[:6]) / 6
+        a.plot([d(m) for m in months], [100 * float(raw[m][col]) / b0 if m in raw else float("nan") for m in months],
+               color=c, lw=0.7, alpha=0.45, zorder=1)
     a.set_ylabel("Index\n(Jan-Jun 2021 = 100)")
     a.set_ylim(0, 300)
     a.set_xlim(date(2020, 12, 20), date(2025, 10, 5))
@@ -97,6 +102,30 @@ def trends(tables: Path, out: Path) -> None:
     fig.tight_layout(pad=0.4, h_pad=0.8)
     fig.savefig(out / "fig_trends.pdf")
     fig.savefig(out / "fig_trends.png", dpi=200)
+
+
+def pr_metrics(tables: Path, out: Path) -> None:
+    """İnsan PR'larında merge oranı, medyan boyut; insan commit'lerinde revert payı. İnce çizgi: yüksek hacimli hesaplar dahil."""
+    mg, rv = rd(tables / "monthly_merge_filtered.csv"), rd(tables / "monthly_reverts.csv")
+    al = {r["month"]: r for r in rd(tables / "monthly_ratios.csv") if r["group"] == "human"}
+    fig, axes = plt.subplots(1, 3, figsize=(7.16, 1.9))
+    for ax, rows, col, full, lab, top, c in (
+            (axes[0], mg, "merge_rate_filtered_pct", lambda r: r["merge_rate_pct"], "Merge rate (%)", 100, C[0]),
+            (axes[1], mg, "median_pr_lines_filtered", lambda r: al[r["month"]]["median_pr_lines"], "Median PR size (lines)", 80, C[1]),
+            (axes[2], rv, "revert_filtered_pct", lambda r: r["revert_pct"], "Revert commits (%)", 0.4, C[2])):
+        x = [d(r["month"]) for r in rows]
+        ax.plot(x, [float(full(r)) for r in rows], color=c, lw=0.7, alpha=0.45)
+        ax.plot(x, [float(r[col]) for r in rows], color=c, lw=1.5)
+        ax.set_title(lab, fontsize=8, pad=13)
+        ax.set_ylim(0, top)
+        ax.grid(axis="y", color=GRID, lw=0.5)
+        ax.axvline(date(2025, 5, 24), color="#b3261e", lw=1.1, ls=":")
+        milestones(ax, date(2021, 1, 1), date(2025, 4, 30))
+        ax.xaxis.set_major_locator(mdates.YearLocator())
+        ax.xaxis.set_major_formatter(mdates.DateFormatter("%Y"))
+    fig.tight_layout(pad=0.4, w_pad=0.8)
+    fig.savefig(out / "fig_pr_metrics.pdf")
+    fig.savefig(out / "fig_pr_metrics.png", dpi=200)
 
 
 def ablation(tables: Path, out: Path, min_n: int = 500) -> None:
@@ -391,12 +420,14 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--tables", type=Path, default=ROOT / "results" / "tables")
     ap.add_argument("--out", type=Path, default=ROOT / "results" / "figures")
-    ap.add_argument("--only", choices=("all", "bench", "models", "reviews", "agentfiles", "copilot"), default="all")
+    ap.add_argument("--only", choices=("all", "bench", "models", "reviews", "agentfiles", "copilot", "trends"), default="all")
     a = ap.parse_args()
     a.out.mkdir(parents=True, exist_ok=True)
     bench_dir = a.tables.parent / "bench"
-    if a.only == "all":
+    if a.only in ("all", "trends"):
         trends(a.tables, a.out)
+        pr_metrics(a.tables, a.out)
+    if a.only == "all":
         if (a.tables / "ablation_style_monthly.csv").exists():
             ablation(a.tables, a.out)
     if a.only in ("all", "models") and (a.tables / "control_model_mentions.csv").exists():

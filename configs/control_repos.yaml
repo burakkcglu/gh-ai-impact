@@ -17,7 +17,7 @@ repos:
     relaxed_date: "2026-12-04"                    # commit d16faf69
   - name: wine
     url: https://gitlab.winehq.org/wine/wine.git
-    group: unknown
+    group: unknown                                # 2026'da LLM kuralı eklenmiş; metni ve tarihi doğrulanmadı (control_policies.md)
     ban_date: null
   # Karşılaştırma: AI'ya beyanla izin veren ya da politikası olmayan projeler
   - name: linux

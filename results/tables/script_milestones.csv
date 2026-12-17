@@ -1,0 +1,37 @@
+threshold,metric,milestone,change_pct,placebo_n,placebo_p05,placebo_median,placebo_p95,percentile,index_FebApr2025_vs_JanJun2021
+none,pushes,Copilot GA,15.28,30,-17.23,8.02,50.39,58.3,175.0
+none,pushes,ChatGPT,15.44,30,-17.23,8.02,50.39,61.7,175.0
+none,pushes,GPT-4,-7.72,30,-17.23,8.02,50.39,21.7,175.0
+none,prs_opened,Copilot GA,15.59,30,-4.14,5.79,27.04,75.0,157.0
+none,prs_opened,ChatGPT,16.95,30,-4.14,5.79,27.04,81.7,157.0
+none,prs_opened,GPT-4,-5.3,30,-4.14,5.79,27.04,1.7,157.0
+none,new_repos,Copilot GA,25.24,30,-10.63,4.25,34.44,88.3,156.3
+none,new_repos,ChatGPT,3.48,30,-10.63,4.25,34.44,41.7,156.3
+none,new_repos,GPT-4,-11.81,30,-10.63,4.25,34.44,1.7,156.3
+loose,pushes,Copilot GA,13.27,30,-2.1,7.98,24.68,75.0,167.7
+loose,pushes,ChatGPT,17.89,30,-2.1,7.98,24.68,85.0,167.7
+loose,pushes,GPT-4,-3.11,30,-2.1,7.98,24.68,5.0,167.7
+loose,prs_opened,Copilot GA,17.92,30,-2.29,6.03,27.96,81.7,153.6
+loose,prs_opened,ChatGPT,17.05,30,-2.29,6.03,27.96,78.3,153.6
+loose,prs_opened,GPT-4,-3.77,30,-2.29,6.03,27.96,1.7,153.6
+loose,new_repos,Copilot GA,12.28,30,-0.88,6.78,23.11,78.3,162.9
+loose,new_repos,ChatGPT,14.66,30,-0.88,6.78,23.11,85.0,162.9
+loose,new_repos,GPT-4,-1.55,30,-0.88,6.78,23.11,5.0,162.9
+main,pushes,Copilot GA,13.01,30,-2.99,7.57,24.42,75.0,165.3
+main,pushes,ChatGPT,17.63,30,-2.99,7.57,24.42,85.0,165.3
+main,pushes,GPT-4,-4.14,30,-2.99,7.57,24.42,5.0,165.3
+main,prs_opened,Copilot GA,18.45,30,-2.28,5.67,28.02,85.0,148.8
+main,prs_opened,ChatGPT,17.3,30,-2.28,5.67,28.02,78.3,148.8
+main,prs_opened,GPT-4,-3.52,30,-2.28,5.67,28.02,1.7,148.8
+main,new_repos,Copilot GA,11.84,30,-1.23,7.4,22.52,78.3,162.7
+main,new_repos,ChatGPT,14.15,30,-1.23,7.4,22.52,85.0,162.7
+main,new_repos,GPT-4,-2.26,30,-1.23,7.4,22.52,1.7,162.7
+strict,pushes,Copilot GA,12.7,30,-2.84,7.15,25.26,71.7,164.3
+strict,pushes,ChatGPT,18.82,30,-2.84,7.15,25.26,85.0,164.3
+strict,pushes,GPT-4,-3.71,30,-2.84,7.15,25.26,5.0,164.3
+strict,prs_opened,Copilot GA,18.43,30,-3.58,5.76,27.54,85.0,147.5
+strict,prs_opened,ChatGPT,16.99,30,-3.58,5.76,27.54,78.3,147.5
+strict,prs_opened,GPT-4,-2.97,30,-3.58,5.76,27.54,8.3,147.5
+strict,new_repos,Copilot GA,10.94,30,-0.97,7.25,22.48,75.0,161.7
+strict,new_repos,ChatGPT,14.42,30,-0.97,7.25,22.48,85.0,161.7
+strict,new_repos,GPT-4,-2.35,30,-0.97,7.25,22.48,1.7,161.7

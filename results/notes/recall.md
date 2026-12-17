@@ -55,5 +55,6 @@ Kaynak: `tables/recall_aidev.csv`, `recall_gharchive.csv`, `recall_author_names.
   Bu 100 commit `ai_aider` olarak da işaretli; `ai_any`, `trailer`, `trailer_pct` değişmez. Yalnız araç başına
   `monthly_ai.csv` `trailer_gemini` sütunu fazla: toplam 341 distinct commit, doğrusu 241 (100'ü aider).
   Raporda Gemini commit sayısı kullanılmadı.
-- Düzeltme: `configs/ai_signatures.yaml`, `co-authored-by:(?!\s*aider\b)…`. ETL yeniden koşulmadı;
+- Düzeltme: `configs/ai_signatures.yaml`, `co-authored-by:(?!\s*aider\b)…`. 2026-12-17'de
+  `ghai.aggregate` yeniden koşuldu (bayrakları mesajdan üretir): `trailer_gemini` toplamı artık 241. ETL çıktısı eski;
   `ghai.tool_couse trailers` Gemini'yi güncel kalıpla yeniden süzüyor.

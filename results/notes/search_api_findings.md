@@ -23,8 +23,8 @@ search_vs_gharchive.csv, search_vs_gharchive_summary.csv. Code: ghai.search_prob
 - Copilot agent PRs fall from 309,806 (Mar 2026) to 18,652 (Nov 2026); Jules falls sharply in Feb 2026.
   GitHub changelog 2026-06-18 ("Copilot-authored pull requests now included in author searches") says
   `author:<user>` searches now include PRs Copilot opened on the user's behalf (UI first, REST/GraphQL on
-  July 16). It does not say the PR author field changed. Cause of the drop is not established.
-- All-PR volume rises from 4.8 M (Jan 2025) to 37.5 M (Nov 2026); not yet checked for spam/automation.
+  July 16). It does not say the PR author field changed. Explained on 2026-12-16, see copilot_drop.md.
+- All-PR volume rises from 4.8 M (Jan 2025) to 37.5 M (Nov 2026); see pr_explosion.md for its composition.
 - Search reflects today's state: deleted repos/accounts and spam removals are not counted.
 - merged counts are right-censored for recent months.
 

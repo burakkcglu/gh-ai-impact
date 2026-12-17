@@ -1,0 +1,20 @@
+eksik: {'freebsd-src': 0, 'gentoo': 0, 'linux': 0, 'llvm-project': 0, 'netbsd-src': 0, 'nixpkgs': 0, 'qemu': 0, 'wine': 0}
+half          2021H1  2021H2  2022H1  2022H2  2023H1  2023H2  2024H1  2024H2  2025H1  2025H2  2026H1  2026H2
+repo                                                                                                        
+freebsd-src     14.0    14.0    13.0    11.0    16.0    13.0    12.0    10.0    15.5    13.0    15.0    20.0
+gentoo           6.0     4.0     4.0     6.5     7.5    13.5     8.0    16.5     4.0    14.0     8.0    10.0
+linux           10.0    12.0    13.0    14.5    13.0    11.0    13.0    13.0    16.0    14.0    12.0    12.0
+llvm-project    58.0    41.5    39.5    41.0    46.5    38.0    30.5    46.5    41.0    42.0    54.5    77.0
+netbsd-src      17.0    19.0    14.0    12.0    18.0    12.0    14.5    14.0    14.0    11.0    14.0    14.0
+nixpkgs          6.0     5.0     6.0     4.0     6.0     6.0     6.0     6.0     6.0     6.0     6.0     6.0
+qemu            21.0    16.5    18.0    17.0    21.5    18.5    16.0    17.0    17.0    17.5    18.0    18.0
+wine            30.5    38.5    38.0    28.0    29.5    26.0    32.0    30.5    30.0    26.0    29.0    22.5
+        repo                group   n  median_lines ci95_low ci95_high  median_additions  median_deletions  p90_lines  median_files  ge_100_lines_pct
+ freebsd-src            ai_marked 195          20.0     15.0      32.0              16.0               2.0      377.6           2.0              30.3
+ freebsd-src unmarked_same_months 469          20.0                                 14.0               2.0      156.4           1.0              18.3
+       linux            ai_marked 643          12.0     10.0      13.0               8.0               2.0      130.4           1.0              13.4
+       linux unmarked_same_months 610          13.0                                  8.0               2.0      114.0           1.0              10.5
+llvm-project            ai_marked 668          94.0     79.0  109.5125              72.0               9.0      731.9           3.0              48.7
+llvm-project unmarked_same_months 768          80.0                                 56.0               9.0      551.0           3.0              46.7
+     nixpkgs            ai_marked 614          13.0     11.0      17.0               8.0               2.0      118.4           1.0              12.5
+     nixpkgs unmarked_same_months 585           6.0                                  3.0               2.0       47.0           1.0               4.4
