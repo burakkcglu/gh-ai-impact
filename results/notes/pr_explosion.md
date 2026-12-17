@@ -43,7 +43,7 @@ Büyümenin bileşenlere dağılımı (`search_pr_growth.csv`, `share_of_growth_
   Artış kısa öneklerde: `feat/` 2.10% → 10.18%, `fix/` 1.49% → 11.04%, `docs/` 0.17% → 3.02%, `chore/` 0.52% →
   2.15% (Eylül 2025 → Kasım 2026). Eski tarz önekler değişmiyor ya da düşüyor: `feature/` 4.35% → 4.50%,
   `bugfix/` 0.14% → 0.09%, `hotfix/` 0.12% → 0.05%.
-  Kısa öneklerin ajanların dal adlandırma alışkanlığından gelip gelmediği bu veriyle doğrulanamıyor.
+  Bu öneklerdeki PR'ların ne kadarında AI imzası olduğu aşağıda ("feat/ ve fix/ dallarında AI imzası").
 
 ## PR durumu
 | | Ocak 2025 | Eylül 2025 | Mayıs 2026 | Kasım 2026 |
@@ -85,6 +85,30 @@ Büyümenin bileşenlere dağılımı (`search_pr_growth.csv`, `share_of_growth_
 - Search API sayıları GitHub'ın kendi indeksi; silinmiş repolar ve spam olarak kaldırılan hesaplar sayılmaz.
   Innovation Graph push serisi aynı yönde (bkz. `notes/innovation_graph.md`).
 - Ajan dalı öneki alt sınır: Claude Code ve Cursor kullanıcı adına yerel çalıştığında dal adı kullanıcının seçimi.
+
+## feat/ ve fix/ dallarında AI imzası
+Kaynak: `tables/search_branch_body.csv`, `logs/search_branch_body.log`. Kod: `ghai.search_branch_body`. 17 Aralık 2026'da
+çekildi; 182 sorgunun hiçbiri eksik dönmedi. İmza: PR gövdesinde "Generated with Claude Code", `claude.ai/code` ya da
+`claude.com/claude-code`.
+
+| Gövdesinde Claude Code imzası olan PR | Eyl 2025 | Mar 2026 | Tem 2026 | Kas 2026 |
+|---|---|---|---|---|
+| `feat/` | 1.9% | 20.3% | 32.1% | 29.6% |
+| `fix/` | 3.2% | 22.2% | 26.4% | 26.1% |
+| `docs/` | 3.8% | 23.1% | 33.4% | 31.7% |
+| `chore/` | 1.0% | 13.5% | 25.9% | 30.7% |
+| `feature/` | 2.0% | 11.4% | 13.4% | 17.2% |
+| Tüm PR'lar | 0.4% | 7.0% | 14.0% | 21.0% |
+
+- Eylül 2025 – Kasım 2026 arasında `feat/` PR'ları 3.64 M arttı; artışın 30.8%'i imzalı. `fix/` için 4.01 M ve 26.8%.
+  Tüm PR'larda 29.84 M ve 26.2%.
+- Kısa önekler imzayı eski tarz `feature/`'dan daha sık taşıyor (Kasım 2026: 26–32%'ye karşı 17.2%).
+- Kalan yaklaşık yüzde 70'in AI ile yazılıp yazılmadığı bilinmiyor.
+- **İmza alt sınır ve zamanla değişiyor.** `claude/` dallarında bile imza payı Kasım 2025'te 1.6%, Eylül 2026'da 89.5%, Kasım
+  2026'da 32.3%. Aydan aya düz çizgi gibi okunmamalı. Codex imzası 2026'da neredeyse hiç bırakılmadığı için ölçülmedi.
+- İmzalı ya da `claude/` dalından açılan PR'lar birlikte Kasım 2026'da tüm PR'ların 26.7%'si.
+- Aşağıdaki örneklemde aynı ay için Claude Code payı daha yüksek (29.3%; pencere düzeyinde bootstrap 27.3–31.6). Search API
+  21.0% veriyor. Farkın nedeni bulunmadı; raporda Search API değeri alt sınır olarak verilmeli.
 
 ## PR örneklemi: PR'ları kim, nereye açıyor?
 Kaynak: `tables/search_pr_sample.csv`, `logs/search_pr_sample.log`. Kod: `ghai.search_pr_sample` (seed 411).

@@ -91,3 +91,5 @@ Rapordaki her sayı bu klasördeki bir dosyadan gelir.
 | Figür: merge oranı, PR boyutu, revert payı | `figures/fig_pr_metrics.pdf` | `ghai.plots --only trends` |
 | Kontrol repoları: commit başına değişen satır (yarıyıl), AI izli ve izsiz | `tables/control_edits_halfyear.csv`, `control_edits_ai.csv`, `logs/control_edits_*.log`, `notes/control_edits.md` | `ghai.control_edits` (ham veri `data/control_edits`, git dışı) |
 | Ekip etiketlemesi: örnek ve Excel dosyaları | `data/labels` (git dışı) | `ghai.label_sheet make` |
+| Dal önekine göre PR gövdesinde Claude Code imzası (2025-01 – 2026-11) | `tables/search_branch_body.csv`, `logs/search_branch_body.log`, `notes/pr_explosion.md` | `ghai.search_branch_body` |
+| Çekirdek x veri boyutu: özet işi ve JSON.gz -> Parquet | `bench/cores_scale.csv`, `bench/etl_scale.csv`, `logs/bench_cores.log` | `scripts/05_bench_cores.sh` |

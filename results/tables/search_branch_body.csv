@@ -1,0 +1,183 @@
+month,prefix,signature,query,count,incomplete,fetched_utc
+2026-11,all,total,is:pr created:2026-11-01..2026-11-30,37352586,False,2026-12-17T18:36:18+00:00
+2026-11,all,claude_code,"is:pr (""Generated with Claude Code"" OR ""claude.ai/code"" OR ""claude.com/claude-code"") in:body created:2026-11-01..2026-11-30",7841713,False,2026-12-17T18:36:22+00:00
+2026-11,feat/,total,is:pr head:feat/ created:2026-11-01..2026-11-30,3801716,False,2026-12-17T18:36:26+00:00
+2026-11,feat/,claude_code,"is:pr head:feat/ (""Generated with Claude Code"" OR ""claude.ai/code"" OR ""claude.com/claude-code"") in:body created:2026-11-01..2026-11-30",1125960,False,2026-12-17T18:36:29+00:00
+2026-11,fix/,total,is:pr head:fix/ created:2026-11-01..2026-11-30,4123842,False,2026-12-17T18:36:32+00:00
+2026-11,fix/,claude_code,"is:pr head:fix/ (""Generated with Claude Code"" OR ""claude.ai/code"" OR ""claude.com/claude-code"") in:body created:2026-11-01..2026-11-30",1077641,False,2026-12-17T18:37:27+00:00
+2026-11,docs/,total,is:pr head:docs/ created:2026-11-01..2026-11-30,1126668,False,2026-12-17T18:37:30+00:00
+2026-11,docs/,claude_code,"is:pr head:docs/ (""Generated with Claude Code"" OR ""claude.ai/code"" OR ""claude.com/claude-code"") in:body created:2026-11-01..2026-11-30",357432,False,2026-12-17T18:37:34+00:00
+2026-11,chore/,total,is:pr head:chore/ created:2026-11-01..2026-11-30,804460,False,2026-12-17T18:37:36+00:00
+2026-11,chore/,claude_code,"is:pr head:chore/ (""Generated with Claude Code"" OR ""claude.ai/code"" OR ""claude.com/claude-code"") in:body created:2026-11-01..2026-11-30",246939,False,2026-12-17T18:37:39+00:00
+2026-11,feature/,total,is:pr head:feature/ created:2026-11-01..2026-11-30,1682843,False,2026-12-17T18:37:43+00:00
+2026-11,feature/,claude_code,"is:pr head:feature/ (""Generated with Claude Code"" OR ""claude.ai/code"" OR ""claude.com/claude-code"") in:body created:2026-11-01..2026-11-30",290003,False,2026-12-17T18:37:46+00:00
+2026-11,claude/,total,is:pr head:claude/ created:2026-11-01..2026-11-30,3133973,False,2026-12-17T18:37:49+00:00
+2026-11,claude/,claude_code,"is:pr head:claude/ (""Generated with Claude Code"" OR ""claude.ai/code"" OR ""claude.com/claude-code"") in:body created:2026-11-01..2026-11-30",1011590,False,2026-12-17T18:38:29+00:00
+2026-10,all,total,is:pr created:2026-10-01..2026-10-31,31713511,False,2026-12-17T18:38:32+00:00
+2026-10,all,claude_code,"is:pr (""Generated with Claude Code"" OR ""claude.ai/code"" OR ""claude.com/claude-code"") in:body created:2026-10-01..2026-10-31",7238318,False,2026-12-17T18:38:36+00:00
+2026-10,feat/,total,is:pr head:feat/ created:2026-10-01..2026-10-31,3097727,False,2026-12-17T18:38:40+00:00
+2026-10,feat/,claude_code,"is:pr head:feat/ (""Generated with Claude Code"" OR ""claude.ai/code"" OR ""claude.com/claude-code"") in:body created:2026-10-01..2026-10-31",980130,False,2026-12-17T18:38:44+00:00
+2026-10,fix/,total,is:pr head:fix/ created:2026-10-01..2026-10-31,3545610,False,2026-12-17T18:39:32+00:00
+2026-10,fix/,claude_code,"is:pr head:fix/ (""Generated with Claude Code"" OR ""claude.ai/code"" OR ""claude.com/claude-code"") in:body created:2026-10-01..2026-10-31",955276,False,2026-12-17T18:39:35+00:00
+2026-10,docs/,total,is:pr head:docs/ created:2026-10-01..2026-10-31,908713,False,2026-12-17T18:39:39+00:00
+2026-10,docs/,claude_code,"is:pr head:docs/ (""Generated with Claude Code"" OR ""claude.ai/code"" OR ""claude.com/claude-code"") in:body created:2026-10-01..2026-10-31",307995,False,2026-12-17T18:39:42+00:00
+2026-10,chore/,total,is:pr head:chore/ created:2026-10-01..2026-10-31,697315,False,2026-12-17T18:39:45+00:00
+2026-10,chore/,claude_code,"is:pr head:chore/ (""Generated with Claude Code"" OR ""claude.ai/code"" OR ""claude.com/claude-code"") in:body created:2026-10-01..2026-10-31",223518,False,2026-12-17T18:39:49+00:00
+2026-10,feature/,total,is:pr head:feature/ created:2026-10-01..2026-10-31,1403289,False,2026-12-17T18:40:34+00:00
+2026-10,feature/,claude_code,"is:pr head:feature/ (""Generated with Claude Code"" OR ""claude.ai/code"" OR ""claude.com/claude-code"") in:body created:2026-10-01..2026-10-31",267219,False,2026-12-17T18:40:37+00:00
+2026-10,claude/,total,is:pr head:claude/ created:2026-10-01..2026-10-31,2525300,False,2026-12-17T18:40:41+00:00
+2026-10,claude/,claude_code,"is:pr head:claude/ (""Generated with Claude Code"" OR ""claude.ai/code"" OR ""claude.com/claude-code"") in:body created:2026-10-01..2026-10-31",1513786,False,2026-12-17T18:40:44+00:00
+2026-09,all,total,is:pr created:2026-09-01..2026-09-30,22048084,False,2026-12-17T18:42:36+00:00
+2026-09,all,claude_code,"is:pr (""Generated with Claude Code"" OR ""claude.ai/code"" OR ""claude.com/claude-code"") in:body created:2026-09-01..2026-09-30",4110693,False,2026-12-17T18:42:40+00:00
+2026-09,feat/,total,is:pr head:feat/ created:2026-09-01..2026-09-30,1812276,False,2026-12-17T18:42:44+00:00
+2026-09,feat/,claude_code,"is:pr head:feat/ (""Generated with Claude Code"" OR ""claude.ai/code"" OR ""claude.com/claude-code"") in:body created:2026-09-01..2026-09-30",519540,False,2026-12-17T18:42:47+00:00
+2026-09,fix/,total,is:pr head:fix/ created:2026-09-01..2026-09-30,2265763,False,2026-12-17T18:42:52+00:00
+2026-09,fix/,claude_code,"is:pr head:fix/ (""Generated with Claude Code"" OR ""claude.ai/code"" OR ""claude.com/claude-code"") in:body created:2026-09-01..2026-09-30",594165,False,2026-12-17T18:43:39+00:00
+2026-09,docs/,total,is:pr head:docs/ created:2026-09-01..2026-09-30,527971,False,2026-12-17T18:43:42+00:00
+2026-09,docs/,claude_code,"is:pr head:docs/ (""Generated with Claude Code"" OR ""claude.ai/code"" OR ""claude.com/claude-code"") in:body created:2026-09-01..2026-09-30",176646,False,2026-12-17T18:43:46+00:00
+2026-09,chore/,total,is:pr head:chore/ created:2026-09-01..2026-09-30,482924,False,2026-12-17T18:43:49+00:00
+2026-09,chore/,claude_code,"is:pr head:chore/ (""Generated with Claude Code"" OR ""claude.ai/code"" OR ""claude.com/claude-code"") in:body created:2026-09-01..2026-09-30",137690,False,2026-12-17T18:43:52+00:00
+2026-09,feature/,total,is:pr head:feature/ created:2026-09-01..2026-09-30,928855,False,2026-12-17T18:43:57+00:00
+2026-09,feature/,claude_code,"is:pr head:feature/ (""Generated with Claude Code"" OR ""claude.ai/code"" OR ""claude.com/claude-code"") in:body created:2026-09-01..2026-09-30",140850,False,2026-12-17T18:44:41+00:00
+2026-09,claude/,total,is:pr head:claude/ created:2026-09-01..2026-09-30,1257695,False,2026-12-17T18:44:45+00:00
+2026-09,claude/,claude_code,"is:pr head:claude/ (""Generated with Claude Code"" OR ""claude.ai/code"" OR ""claude.com/claude-code"") in:body created:2026-09-01..2026-09-30",1126099,False,2026-12-17T18:44:48+00:00
+2026-07,all,total,is:pr created:2026-07-01..2026-07-31,16794794,False,2026-12-17T18:44:51+00:00
+2026-07,all,claude_code,"is:pr (""Generated with Claude Code"" OR ""claude.ai/code"" OR ""claude.com/claude-code"") in:body created:2026-07-01..2026-07-31",2358166,False,2026-12-17T18:44:54+00:00
+2026-07,feat/,total,is:pr head:feat/ created:2026-07-01..2026-07-31,1269364,False,2026-12-17T18:44:58+00:00
+2026-07,feat/,claude_code,"is:pr head:feat/ (""Generated with Claude Code"" OR ""claude.ai/code"" OR ""claude.com/claude-code"") in:body created:2026-07-01..2026-07-31",407919,False,2026-12-17T18:45:43+00:00
+2026-07,fix/,total,is:pr head:fix/ created:2026-07-01..2026-07-31,1245719,False,2026-12-17T18:45:47+00:00
+2026-07,fix/,claude_code,"is:pr head:fix/ (""Generated with Claude Code"" OR ""claude.ai/code"" OR ""claude.com/claude-code"") in:body created:2026-07-01..2026-07-31",328973,False,2026-12-17T18:45:51+00:00
+2026-07,docs/,total,is:pr head:docs/ created:2026-07-01..2026-07-31,287506,False,2026-12-17T18:45:54+00:00
+2026-07,docs/,claude_code,"is:pr head:docs/ (""Generated with Claude Code"" OR ""claude.ai/code"" OR ""claude.com/claude-code"") in:body created:2026-07-01..2026-07-31",95880,False,2026-12-17T18:45:57+00:00
+2026-07,chore/,total,is:pr head:chore/ created:2026-07-01..2026-07-31,317556,False,2026-12-17T18:46:00+00:00
+2026-07,chore/,claude_code,"is:pr head:chore/ (""Generated with Claude Code"" OR ""claude.ai/code"" OR ""claude.com/claude-code"") in:body created:2026-07-01..2026-07-31",82238,False,2026-12-17T18:46:44+00:00
+2026-07,feature/,total,is:pr head:feature/ created:2026-07-01..2026-07-31,764090,False,2026-12-17T18:46:49+00:00
+2026-07,feature/,claude_code,"is:pr head:feature/ (""Generated with Claude Code"" OR ""claude.ai/code"" OR ""claude.com/claude-code"") in:body created:2026-07-01..2026-07-31",102548,False,2026-12-17T18:46:53+00:00
+2026-07,claude/,total,is:pr head:claude/ created:2026-07-01..2026-07-31,936226,False,2026-12-17T18:46:56+00:00
+2026-07,claude/,claude_code,"is:pr head:claude/ (""Generated with Claude Code"" OR ""claude.ai/code"" OR ""claude.com/claude-code"") in:body created:2026-07-01..2026-07-31",645134,False,2026-12-17T18:47:47+00:00
+2026-05,all,total,is:pr created:2026-05-01..2026-05-31,13628576,False,2026-12-17T18:47:50+00:00
+2026-05,all,claude_code,"is:pr (""Generated with Claude Code"" OR ""claude.ai/code"" OR ""claude.com/claude-code"") in:body created:2026-05-01..2026-05-31",1423886,False,2026-12-17T18:47:53+00:00
+2026-05,feat/,total,is:pr head:feat/ created:2026-05-01..2026-05-31,942119,False,2026-12-17T18:47:57+00:00
+2026-05,feat/,claude_code,"is:pr head:feat/ (""Generated with Claude Code"" OR ""claude.ai/code"" OR ""claude.com/claude-code"") in:body created:2026-05-01..2026-05-31",259798,False,2026-12-17T18:48:00+00:00
+2026-05,fix/,total,is:pr head:fix/ created:2026-05-01..2026-05-31,783012,False,2026-12-17T18:48:04+00:00
+2026-05,fix/,claude_code,"is:pr head:fix/ (""Generated with Claude Code"" OR ""claude.ai/code"" OR ""claude.com/claude-code"") in:body created:2026-05-01..2026-05-31",186295,False,2026-12-17T18:48:49+00:00
+2026-05,docs/,total,is:pr head:docs/ created:2026-05-01..2026-05-31,162640,False,2026-12-17T18:48:52+00:00
+2026-05,docs/,claude_code,"is:pr head:docs/ (""Generated with Claude Code"" OR ""claude.ai/code"" OR ""claude.com/claude-code"") in:body created:2026-05-01..2026-05-31",45692,False,2026-12-17T18:48:55+00:00
+2026-05,chore/,total,is:pr head:chore/ created:2026-05-01..2026-05-31,254679,False,2026-12-17T18:48:58+00:00
+2026-05,chore/,claude_code,"is:pr head:chore/ (""Generated with Claude Code"" OR ""claude.ai/code"" OR ""claude.com/claude-code"") in:body created:2026-05-01..2026-05-31",64357,False,2026-12-17T18:49:01+00:00
+2026-05,feature/,total,is:pr head:feature/ created:2026-05-01..2026-05-31,690479,False,2026-12-17T18:49:06+00:00
+2026-05,feature/,claude_code,"is:pr head:feature/ (""Generated with Claude Code"" OR ""claude.ai/code"" OR ""claude.com/claude-code"") in:body created:2026-05-01..2026-05-31",77412,False,2026-12-17T18:49:51+00:00
+2026-05,claude/,total,is:pr head:claude/ created:2026-05-01..2026-05-31,607921,False,2026-12-17T18:49:54+00:00
+2026-05,claude/,claude_code,"is:pr head:claude/ (""Generated with Claude Code"" OR ""claude.ai/code"" OR ""claude.com/claude-code"") in:body created:2026-05-01..2026-05-31",378366,False,2026-12-17T18:49:58+00:00
+2026-03,all,total,is:pr created:2026-03-01..2026-03-31,12117505,False,2026-12-17T18:50:00+00:00
+2026-03,all,claude_code,"is:pr (""Generated with Claude Code"" OR ""claude.ai/code"" OR ""claude.com/claude-code"") in:body created:2026-03-01..2026-03-31",843217,False,2026-12-17T18:50:04+00:00
+2026-03,feat/,total,is:pr head:feat/ created:2026-03-01..2026-03-31,562674,False,2026-12-17T18:50:08+00:00
+2026-03,feat/,claude_code,"is:pr head:feat/ (""Generated with Claude Code"" OR ""claude.ai/code"" OR ""claude.com/claude-code"") in:body created:2026-03-01..2026-03-31",114432,False,2026-12-17T18:50:53+00:00
+2026-03,fix/,total,is:pr head:fix/ created:2026-03-01..2026-03-31,538267,False,2026-12-17T18:50:58+00:00
+2026-03,fix/,claude_code,"is:pr head:fix/ (""Generated with Claude Code"" OR ""claude.ai/code"" OR ""claude.com/claude-code"") in:body created:2026-03-01..2026-03-31",119248,False,2026-12-17T18:51:01+00:00
+2026-03,docs/,total,is:pr head:docs/ created:2026-03-01..2026-03-31,71003,False,2026-12-17T18:51:04+00:00
+2026-03,docs/,claude_code,"is:pr head:docs/ (""Generated with Claude Code"" OR ""claude.ai/code"" OR ""claude.com/claude-code"") in:body created:2026-03-01..2026-03-31",16398,False,2026-12-17T18:51:07+00:00
+2026-03,chore/,total,is:pr head:chore/ created:2026-03-01..2026-03-31,132060,False,2026-12-17T18:51:10+00:00
+2026-03,chore/,claude_code,"is:pr head:chore/ (""Generated with Claude Code"" OR ""claude.ai/code"" OR ""claude.com/claude-code"") in:body created:2026-03-01..2026-03-31",17839,False,2026-12-17T18:51:55+00:00
+2026-03,feature/,total,is:pr head:feature/ created:2026-03-01..2026-03-31,598123,False,2026-12-17T18:51:59+00:00
+2026-03,feature/,claude_code,"is:pr head:feature/ (""Generated with Claude Code"" OR ""claude.ai/code"" OR ""claude.com/claude-code"") in:body created:2026-03-01..2026-03-31",67981,False,2026-12-17T18:52:03+00:00
+2026-03,claude/,total,is:pr head:claude/ created:2026-03-01..2026-03-31,410338,False,2026-12-17T18:52:06+00:00
+2026-03,claude/,claude_code,"is:pr head:claude/ (""Generated with Claude Code"" OR ""claude.ai/code"" OR ""claude.com/claude-code"") in:body created:2026-03-01..2026-03-31",276945,False,2026-12-17T18:52:57+00:00
+2026-01,all,total,is:pr created:2026-01-01..2026-01-31,8790303,False,2026-12-17T18:53:00+00:00
+2026-01,all,claude_code,"is:pr (""Generated with Claude Code"" OR ""claude.ai/code"" OR ""claude.com/claude-code"") in:body created:2026-01-01..2026-01-31",186439,False,2026-12-17T18:53:02+00:00
+2026-01,feat/,total,is:pr head:feat/ created:2026-01-01..2026-01-31,245868,False,2026-12-17T18:53:06+00:00
+2026-01,feat/,claude_code,"is:pr head:feat/ (""Generated with Claude Code"" OR ""claude.ai/code"" OR ""claude.com/claude-code"") in:body created:2026-01-01..2026-01-31",21139,False,2026-12-17T18:53:09+00:00
+2026-01,fix/,total,is:pr head:fix/ created:2026-01-01..2026-01-31,209466,False,2026-12-17T18:53:14+00:00
+2026-01,fix/,claude_code,"is:pr head:fix/ (""Generated with Claude Code"" OR ""claude.ai/code"" OR ""claude.com/claude-code"") in:body created:2026-01-01..2026-01-31",26212,False,2026-12-17T18:53:59+00:00
+2026-01,docs/,total,is:pr head:docs/ created:2026-01-01..2026-01-31,31177,False,2026-12-17T18:54:02+00:00
+2026-01,docs/,claude_code,"is:pr head:docs/ (""Generated with Claude Code"" OR ""claude.ai/code"" OR ""claude.com/claude-code"") in:body created:2026-01-01..2026-01-31",4911,False,2026-12-17T18:54:05+00:00
+2026-01,chore/,total,is:pr head:chore/ created:2026-01-01..2026-01-31,60371,False,2026-12-17T18:54:08+00:00
+2026-01,chore/,claude_code,"is:pr head:chore/ (""Generated with Claude Code"" OR ""claude.ai/code"" OR ""claude.com/claude-code"") in:body created:2026-01-01..2026-01-31",3730,False,2026-12-17T18:54:11+00:00
+2026-01,feature/,total,is:pr head:feature/ created:2026-01-01..2026-01-31,376569,False,2026-12-17T18:54:16+00:00
+2026-01,feature/,claude_code,"is:pr head:feature/ (""Generated with Claude Code"" OR ""claude.ai/code"" OR ""claude.com/claude-code"") in:body created:2026-01-01..2026-01-31",33243,False,2026-12-17T18:55:01+00:00
+2026-01,claude/,total,is:pr head:claude/ created:2026-01-01..2026-01-31,193554,False,2026-12-17T18:55:05+00:00
+2026-01,claude/,claude_code,"is:pr head:claude/ (""Generated with Claude Code"" OR ""claude.ai/code"" OR ""claude.com/claude-code"") in:body created:2026-01-01..2026-01-31",30520,False,2026-12-17T18:55:08+00:00
+2025-11,all,total,is:pr created:2025-11-01..2025-11-30,8165236,False,2026-12-17T18:55:11+00:00
+2025-11,all,claude_code,"is:pr (""Generated with Claude Code"" OR ""claude.ai/code"" OR ""claude.com/claude-code"") in:body created:2025-11-01..2025-11-30",55181,False,2026-12-17T18:55:14+00:00
+2025-11,feat/,total,is:pr head:feat/ created:2025-11-01..2025-11-30,193807,False,2026-12-17T18:55:18+00:00
+2025-11,feat/,claude_code,"is:pr head:feat/ (""Generated with Claude Code"" OR ""claude.ai/code"" OR ""claude.com/claude-code"") in:body created:2025-11-01..2025-11-30",5670,False,2026-12-17T18:56:03+00:00
+2025-11,fix/,total,is:pr head:fix/ created:2025-11-01..2025-11-30,141991,False,2026-12-17T18:56:07+00:00
+2025-11,fix/,claude_code,"is:pr head:fix/ (""Generated with Claude Code"" OR ""claude.ai/code"" OR ""claude.com/claude-code"") in:body created:2025-11-01..2025-11-30",7104,False,2026-12-17T18:56:11+00:00
+2025-11,docs/,total,is:pr head:docs/ created:2025-11-01..2025-11-30,17922,False,2026-12-17T18:56:14+00:00
+2025-11,docs/,claude_code,"is:pr head:docs/ (""Generated with Claude Code"" OR ""claude.ai/code"" OR ""claude.com/claude-code"") in:body created:2025-11-01..2025-11-30",1576,False,2026-12-17T18:56:16+00:00
+2025-11,chore/,total,is:pr head:chore/ created:2025-11-01..2025-11-30,42303,False,2026-12-17T18:56:19+00:00
+2025-11,chore/,claude_code,"is:pr head:chore/ (""Generated with Claude Code"" OR ""claude.ai/code"" OR ""claude.com/claude-code"") in:body created:2025-11-01..2025-11-30",981,False,2026-12-17T18:57:04+00:00
+2025-11,feature/,total,is:pr head:feature/ created:2025-11-01..2025-11-30,351563,False,2026-12-17T18:57:10+00:00
+2025-11,feature/,claude_code,"is:pr head:feature/ (""Generated with Claude Code"" OR ""claude.ai/code"" OR ""claude.com/claude-code"") in:body created:2025-11-01..2025-11-30",12596,False,2026-12-17T18:57:13+00:00
+2025-11,claude/,total,is:pr head:claude/ created:2025-11-01..2025-11-30,254455,False,2026-12-17T18:57:17+00:00
+2025-11,claude/,claude_code,"is:pr head:claude/ (""Generated with Claude Code"" OR ""claude.ai/code"" OR ""claude.com/claude-code"") in:body created:2025-11-01..2025-11-30",4056,False,2026-12-17T18:58:07+00:00
+2025-09,all,total,is:pr created:2025-09-01..2025-09-30,7509718,False,2026-12-17T18:58:09+00:00
+2025-09,all,claude_code,"is:pr (""Generated with Claude Code"" OR ""claude.ai/code"" OR ""claude.com/claude-code"") in:body created:2025-09-01..2025-09-30",29692,False,2026-12-17T18:58:12+00:00
+2025-09,feat/,total,is:pr head:feat/ created:2025-09-01..2025-09-30,157985,False,2026-12-17T18:58:17+00:00
+2025-09,feat/,claude_code,"is:pr head:feat/ (""Generated with Claude Code"" OR ""claude.ai/code"" OR ""claude.com/claude-code"") in:body created:2025-09-01..2025-09-30",2987,False,2026-12-17T18:58:21+00:00
+2025-09,fix/,total,is:pr head:fix/ created:2025-09-01..2025-09-30,112223,False,2026-12-17T18:58:25+00:00
+2025-09,fix/,claude_code,"is:pr head:fix/ (""Generated with Claude Code"" OR ""claude.ai/code"" OR ""claude.com/claude-code"") in:body created:2025-09-01..2025-09-30",3566,False,2026-12-17T18:59:10+00:00
+2025-09,docs/,total,is:pr head:docs/ created:2025-09-01..2025-09-30,13126,False,2026-12-17T18:59:13+00:00
+2025-09,docs/,claude_code,"is:pr head:docs/ (""Generated with Claude Code"" OR ""claude.ai/code"" OR ""claude.com/claude-code"") in:body created:2025-09-01..2025-09-30",495,False,2026-12-17T18:59:16+00:00
+2025-09,chore/,total,is:pr head:chore/ created:2025-09-01..2025-09-30,39316,False,2026-12-17T18:59:19+00:00
+2025-09,chore/,claude_code,"is:pr head:chore/ (""Generated with Claude Code"" OR ""claude.ai/code"" OR ""claude.com/claude-code"") in:body created:2025-09-01..2025-09-30",372,False,2026-12-17T18:59:22+00:00
+2025-09,feature/,total,is:pr head:feature/ created:2025-09-01..2025-09-30,326312,False,2026-12-17T18:59:27+00:00
+2025-09,feature/,claude_code,"is:pr head:feature/ (""Generated with Claude Code"" OR ""claude.ai/code"" OR ""claude.com/claude-code"") in:body created:2025-09-01..2025-09-30",6470,False,2026-12-17T19:00:13+00:00
+2025-09,claude/,total,is:pr head:claude/ created:2025-09-01..2025-09-30,1940,False,2026-12-17T19:00:17+00:00
+2025-09,claude/,claude_code,"is:pr head:claude/ (""Generated with Claude Code"" OR ""claude.ai/code"" OR ""claude.com/claude-code"") in:body created:2025-09-01..2025-09-30",1646,False,2026-12-17T19:00:20+00:00
+2025-07,all,total,is:pr created:2025-07-01..2025-07-31,6489032,False,2026-12-17T19:02:14+00:00
+2025-07,all,claude_code,"is:pr (""Generated with Claude Code"" OR ""claude.ai/code"" OR ""claude.com/claude-code"") in:body created:2025-07-01..2025-07-31",33578,False,2026-12-17T19:02:17+00:00
+2025-07,feat/,total,is:pr head:feat/ created:2025-07-01..2025-07-31,152059,False,2026-12-17T19:02:21+00:00
+2025-07,feat/,claude_code,"is:pr head:feat/ (""Generated with Claude Code"" OR ""claude.ai/code"" OR ""claude.com/claude-code"") in:body created:2025-07-01..2025-07-31",3029,False,2026-12-17T19:02:25+00:00
+2025-07,fix/,total,is:pr head:fix/ created:2025-07-01..2025-07-31,107235,False,2026-12-17T19:02:29+00:00
+2025-07,fix/,claude_code,"is:pr head:fix/ (""Generated with Claude Code"" OR ""claude.ai/code"" OR ""claude.com/claude-code"") in:body created:2025-07-01..2025-07-31",4240,False,2026-12-17T19:03:17+00:00
+2025-07,docs/,total,is:pr head:docs/ created:2025-07-01..2025-07-31,10396,False,2026-12-17T19:03:20+00:00
+2025-07,docs/,claude_code,"is:pr head:docs/ (""Generated with Claude Code"" OR ""claude.ai/code"" OR ""claude.com/claude-code"") in:body created:2025-07-01..2025-07-31",518,False,2026-12-17T19:03:23+00:00
+2025-07,chore/,total,is:pr head:chore/ created:2025-07-01..2025-07-31,30590,False,2026-12-17T19:03:26+00:00
+2025-07,chore/,claude_code,"is:pr head:chore/ (""Generated with Claude Code"" OR ""claude.ai/code"" OR ""claude.com/claude-code"") in:body created:2025-07-01..2025-07-31",273,False,2026-12-17T19:03:29+00:00
+2025-07,feature/,total,is:pr head:feature/ created:2025-07-01..2025-07-31,269000,False,2026-12-17T19:03:34+00:00
+2025-07,feature/,claude_code,"is:pr head:feature/ (""Generated with Claude Code"" OR ""claude.ai/code"" OR ""claude.com/claude-code"") in:body created:2025-07-01..2025-07-31",9111,False,2026-12-17T19:04:19+00:00
+2025-07,claude/,total,is:pr head:claude/ created:2025-07-01..2025-07-31,3477,False,2026-12-17T19:04:23+00:00
+2025-07,claude/,claude_code,"is:pr head:claude/ (""Generated with Claude Code"" OR ""claude.ai/code"" OR ""claude.com/claude-code"") in:body created:2025-07-01..2025-07-31",2945,False,2026-12-17T19:04:26+00:00
+2025-05,all,total,is:pr created:2025-05-01..2025-05-31,5662957,False,2026-12-17T19:04:29+00:00
+2025-05,all,claude_code,"is:pr (""Generated with Claude Code"" OR ""claude.ai/code"" OR ""claude.com/claude-code"") in:body created:2025-05-01..2025-05-31",4519,False,2026-12-17T19:04:31+00:00
+2025-05,feat/,total,is:pr head:feat/ created:2025-05-01..2025-05-31,136765,False,2026-12-17T19:04:36+00:00
+2025-05,feat/,claude_code,"is:pr head:feat/ (""Generated with Claude Code"" OR ""claude.ai/code"" OR ""claude.com/claude-code"") in:body created:2025-05-01..2025-05-31",459,False,2026-12-17T19:05:21+00:00
+2025-05,fix/,total,is:pr head:fix/ created:2025-05-01..2025-05-31,92514,False,2026-12-17T19:05:25+00:00
+2025-05,fix/,claude_code,"is:pr head:fix/ (""Generated with Claude Code"" OR ""claude.ai/code"" OR ""claude.com/claude-code"") in:body created:2025-05-01..2025-05-31",398,False,2026-12-17T19:05:29+00:00
+2025-05,docs/,total,is:pr head:docs/ created:2025-05-01..2025-05-31,9049,False,2026-12-17T19:05:32+00:00
+2025-05,docs/,claude_code,"is:pr head:docs/ (""Generated with Claude Code"" OR ""claude.ai/code"" OR ""claude.com/claude-code"") in:body created:2025-05-01..2025-05-31",113,False,2026-12-17T19:05:35+00:00
+2025-05,chore/,total,is:pr head:chore/ created:2025-05-01..2025-05-31,28072,False,2026-12-17T19:06:23+00:00
+2025-05,chore/,claude_code,"is:pr head:chore/ (""Generated with Claude Code"" OR ""claude.ai/code"" OR ""claude.com/claude-code"") in:body created:2025-05-01..2025-05-31",39,False,2026-12-17T19:06:26+00:00
+2025-05,feature/,total,is:pr head:feature/ created:2025-05-01..2025-05-31,248530,False,2026-12-17T19:06:30+00:00
+2025-05,feature/,claude_code,"is:pr head:feature/ (""Generated with Claude Code"" OR ""claude.ai/code"" OR ""claude.com/claude-code"") in:body created:2025-05-01..2025-05-31",892,False,2026-12-17T19:06:34+00:00
+2025-05,claude/,total,is:pr head:claude/ created:2025-05-01..2025-05-31,802,False,2026-12-17T19:06:37+00:00
+2025-05,claude/,claude_code,"is:pr head:claude/ (""Generated with Claude Code"" OR ""claude.ai/code"" OR ""claude.com/claude-code"") in:body created:2025-05-01..2025-05-31",692,False,2026-12-17T19:07:25+00:00
+2025-03,all,total,is:pr created:2025-03-01..2025-03-31,5636168,False,2026-12-17T19:07:27+00:00
+2025-03,all,claude_code,"is:pr (""Generated with Claude Code"" OR ""claude.ai/code"" OR ""claude.com/claude-code"") in:body created:2025-03-01..2025-03-31",1118,False,2026-12-17T19:07:30+00:00
+2025-03,feat/,total,is:pr head:feat/ created:2025-03-01..2025-03-31,115308,False,2026-12-17T19:07:34+00:00
+2025-03,feat/,claude_code,"is:pr head:feat/ (""Generated with Claude Code"" OR ""claude.ai/code"" OR ""claude.com/claude-code"") in:body created:2025-03-01..2025-03-31",52,False,2026-12-17T19:07:38+00:00
+2025-03,fix/,total,is:pr head:fix/ created:2025-03-01..2025-03-31,83552,False,2026-12-17T19:07:42+00:00
+2025-03,fix/,claude_code,"is:pr head:fix/ (""Generated with Claude Code"" OR ""claude.ai/code"" OR ""claude.com/claude-code"") in:body created:2025-03-01..2025-03-31",78,False,2026-12-17T19:08:27+00:00
+2025-03,docs/,total,is:pr head:docs/ created:2025-03-01..2025-03-31,7943,False,2026-12-17T19:08:30+00:00
+2025-03,docs/,claude_code,"is:pr head:docs/ (""Generated with Claude Code"" OR ""claude.ai/code"" OR ""claude.com/claude-code"") in:body created:2025-03-01..2025-03-31",22,False,2026-12-17T19:08:33+00:00
+2025-03,chore/,total,is:pr head:chore/ created:2025-03-01..2025-03-31,27933,False,2026-12-17T19:08:36+00:00
+2025-03,chore/,claude_code,"is:pr head:chore/ (""Generated with Claude Code"" OR ""claude.ai/code"" OR ""claude.com/claude-code"") in:body created:2025-03-01..2025-03-31",3,False,2026-12-17T19:08:39+00:00
+2025-03,feature/,total,is:pr head:feature/ created:2025-03-01..2025-03-31,208490,False,2026-12-17T19:08:44+00:00
+2025-03,feature/,claude_code,"is:pr head:feature/ (""Generated with Claude Code"" OR ""claude.ai/code"" OR ""claude.com/claude-code"") in:body created:2025-03-01..2025-03-31",229,False,2026-12-17T19:09:30+00:00
+2025-03,claude/,total,is:pr head:claude/ created:2025-03-01..2025-03-31,4,False,2026-12-17T19:09:33+00:00
+2025-03,claude/,claude_code,"is:pr head:claude/ (""Generated with Claude Code"" OR ""claude.ai/code"" OR ""claude.com/claude-code"") in:body created:2025-03-01..2025-03-31",2,False,2026-12-17T19:09:36+00:00
+2025-01,all,total,is:pr created:2025-01-01..2025-01-31,4768261,False,2026-12-17T19:09:39+00:00
+2025-01,all,claude_code,"is:pr (""Generated with Claude Code"" OR ""claude.ai/code"" OR ""claude.com/claude-code"") in:body created:2025-01-01..2025-01-31",16,False,2026-12-17T19:09:42+00:00
+2025-01,feat/,total,is:pr head:feat/ created:2025-01-01..2025-01-31,96289,False,2026-12-17T19:09:46+00:00
+2025-01,feat/,claude_code,"is:pr head:feat/ (""Generated with Claude Code"" OR ""claude.ai/code"" OR ""claude.com/claude-code"") in:body created:2025-01-01..2025-01-31",2,False,2026-12-17T19:10:32+00:00
+2025-01,fix/,total,is:pr head:fix/ created:2025-01-01..2025-01-31,71342,False,2026-12-17T19:10:36+00:00
+2025-01,fix/,claude_code,"is:pr head:fix/ (""Generated with Claude Code"" OR ""claude.ai/code"" OR ""claude.com/claude-code"") in:body created:2025-01-01..2025-01-31",0,False,2026-12-17T19:10:39+00:00
+2025-01,docs/,total,is:pr head:docs/ created:2025-01-01..2025-01-31,6501,False,2026-12-17T19:10:42+00:00
+2025-01,docs/,claude_code,"is:pr head:docs/ (""Generated with Claude Code"" OR ""claude.ai/code"" OR ""claude.com/claude-code"") in:body created:2025-01-01..2025-01-31",0,False,2026-12-17T19:11:32+00:00
+2025-01,chore/,total,is:pr head:chore/ created:2025-01-01..2025-01-31,23529,False,2026-12-17T19:11:35+00:00
+2025-01,chore/,claude_code,"is:pr head:chore/ (""Generated with Claude Code"" OR ""claude.ai/code"" OR ""claude.com/claude-code"") in:body created:2025-01-01..2025-01-31",1,False,2026-12-17T19:11:38+00:00
+2025-01,feature/,total,is:pr head:feature/ created:2025-01-01..2025-01-31,173066,False,2026-12-17T19:11:43+00:00
+2025-01,feature/,claude_code,"is:pr head:feature/ (""Generated with Claude Code"" OR ""claude.ai/code"" OR ""claude.com/claude-code"") in:body created:2025-01-01..2025-01-31",3,False,2026-12-17T19:11:47+00:00
+2025-01,claude/,total,is:pr head:claude/ created:2025-01-01..2025-01-31,4,False,2026-12-17T19:12:35+00:00
+2025-01,claude/,claude_code,"is:pr head:claude/ (""Generated with Claude Code"" OR ""claude.ai/code"" OR ""claude.com/claude-code"") in:body created:2025-01-01..2025-01-31",0,False,2026-12-17T19:12:39+00:00
