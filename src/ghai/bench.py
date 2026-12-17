@@ -2,6 +2,8 @@
 
 Kullanım: python -m ghai.bench partitions|shuffle|caching|cores|python|scale [--year 2024] [--month 2024-06]
   shuffle_heavy: commit tablosunda countDistinct (büyük shuffle), AQE x shuffle partitions.
+  cores_scale: scale işi, 1/2/4/8 thread x 1/6/12 ay ve 'full' (342 dosya).
+  etl: JSON.gz -> Parquet (events tablosu), Spark 1/2/4/8 thread ve Pandas.
   scale: aynı iş (ham json.gz -> 4 olay tipi -> tip/PR/commit özeti + en aktif 100 repo) 1/6/12 ayda;
          Spark local[12], Spark local[1] ve Pandas (dosya dosya). Süre, olay/sn, tepe bellek (süreç ağacı RSS).
 Çıktı: results/bench/<deney>.csv
@@ -300,15 +302,185 @@ def shuffle_heavy(year: int) -> None:
             write("shuffle_heavy", rows)
 
 
+def load_rows(name: str) -> list[dict]:
+    f = BENCH / f"{name}.csv"
+    if not f.exists():
+        return []
+    with open(f, newline="") as fh:
+        return list(csv.DictReader(fh))
+
+
+def all_raw() -> list[str]:
+    return sorted(str(x) for x in (ROOT / "data" / "raw").glob("*/*/*.json.gz"))
+
+
+def files_for(year: int, size: str) -> list[str]:
+    """size: '1' / '6' / '12' ay ya da 'full' (342 dosyanın tamamı)."""
+    return all_raw() if size == "full" else [f for m in months_of(year, int(size)) for f in raw_files(m)]
+
+
+def timed(name: str, rows: list[dict], key: dict[str, object], files: list[str], fn: Callable[[], dict], warm: bool) -> None:
+    """REPS koşu; medyan, tepe bellek ve sonuç özeti. Her satırdan sonra yazar."""
+    if warm:
+        fn()
+    times, peaks, res = [], [], {}
+    for _ in range(REPS):
+        with PeakRSS() as pk:
+            t = time.time()
+            res = fn()
+            times.append(time.time() - t)
+        peaks.append(pk.peak)
+    med = statistics.median(times)
+    rows.append({**key, "files": len(files), "input_gz_gb": round(sum(Path(f).stat().st_size for f in files) / 1e9, 2),
+                 "median_s": round(med, 1), "min_s": round(min(times), 1), "max_s": round(max(times), 1),
+                 "events_per_s": round(int(res["events"]) / med), "peak_rss_gb": round(statistics.median(peaks) / 1e9, 2),
+                 **res, **machine()})
+    print(rows[-1], flush=True)
+    write(name, rows)
+
+
+def cores_scale(year: int, sizes: tuple[str, ...], cores: tuple[int, ...], pandas_too: bool) -> None:
+    """scale ile aynı iş; 1/2/4/8 (ve 12) thread x veri boyutu. Var olan satırlar atlanır (kaldığı yerden devam)."""
+    rows = load_rows("cores_scale")
+    have = {(r["engine"], str(r["cores"]), r["size"]) for r in rows}
+    for size in sizes:
+        files = files_for(year, size)
+        for n in cores:
+            if ("spark", str(n), size) in have:
+                continue
+            spark = session(f"local[{n}]")
+            timed("cores_scale", rows, {"engine": "spark", "cores": n, "size": size}, files,
+                  lambda: spark_pipeline(spark, files), warm=(size == "1"))
+            spark.stop()
+        if pandas_too and ("pandas", "1", size) not in have:
+            timed("cores_scale", rows, {"engine": "pandas", "cores": 1, "size": size}, files,
+                  lambda: pandas_pipeline(files), warm=False)
+
+
+def spark_etl(spark: SparkSession, files: list[str], out: Path) -> dict[str, object]:
+    """Gerçek ETL'in events tablosu (ghai.etl.build_events), aynı sıkıştırma ve bölümleme."""
+    build_events(read_raw(spark, files), 1000).write.mode("overwrite").partitionBy("year", "month").parquet(str(out))
+    return {}
+
+
+def pandas_etl(files: list[str], out: Path) -> dict[str, object]:
+    """Aynı süzme ve alanlar, dosya dosya; year/month klasörlerine Parquet. Hesap sınıfı sütunları da hesaplanır."""
+    import shutil
+
+    import pandas as pd
+
+    from . import signals
+    bots, sig = signals.load("bots.yaml"), signals.load("ai_signatures.yaml")
+    agent = {n.lower(): t for t, ns in bots["ai_agents"].items() for n in ns}
+    auto, suf = {n.lower() for n in bots["automation"]}, bots["other_bot_suffix"]
+    pre = [(p, t) for t, ps in sig["pr_branch_prefixes"].items() for p in ps]
+
+    def cls(x: str | None) -> str | None:
+        if x is None:
+            return None
+        x = x.lower()
+        return "ai_agent" if x in agent else "automation" if x in auto else "other_bot" if x.endswith(suf) else "human"
+    shutil.rmtree(out, ignore_errors=True)
+    for k, f in enumerate(files):
+        recs = []
+        with gzip.open(f, "rb") as fh:
+            for line in fh:
+                o = json.loads(line)
+                if o["type"] not in TYPES:
+                    continue
+                p = o.get("payload") or {}
+                pr = p.get("pull_request") or {}
+                a, u, ref = (o.get("actor") or {}).get("login"), (pr.get("user") or {}).get("login"), (pr.get("head") or {}).get("ref")
+                ds_, cm = p.get("distinct_size"), p.get("commits")
+                recs.append((o["id"], o["type"], o["created_at"], a, cls(a), o["repo"]["id"], o["repo"]["name"], p.get("action"),
+                             p.get("ref"), p.get("ref_type"), p.get("size"), ds_, None if ds_ is None else min(ds_, 1000),
+                             None if cm is None else len(cm), pr.get("id"), p.get("number"), pr.get("merged"), pr.get("additions"),
+                             pr.get("deletions"), pr.get("changed_files"), pr.get("commits"), pr.get("created_at"), pr.get("closed_at"),
+                             pr.get("merged_at"), pr.get("draft"), pr.get("title"), u, cls(u), agent.get((u or "").lower()), ref,
+                             next((t for q, t in pre if (ref or "").lower().startswith(q)), None),
+                             ((pr.get("base") or {}).get("repo") or {}).get("language")))
+        df = pd.DataFrame.from_records(recs, columns=EVENT_COLS)
+        for c in ("created_at", "pr_created_at", "pr_closed_at", "pr_merged_at"):
+            df[c] = pd.to_datetime(df[c], utc=True)
+        for c in INT_COLS:
+            df[c] = df[c].astype("Int64")
+        for c in ("pr_merged", "pr_draft"):
+            df[c] = df[c].astype("boolean")
+        for c in set(EVENT_COLS) - set(INT_COLS) - {"created_at", "pr_created_at", "pr_closed_at", "pr_merged_at", "pr_merged", "pr_draft"}:
+            df[c] = df[c].astype("string")  # tamamı boş sütun tipsiz yazılmasın
+        for (y, m), g in df.groupby([df.created_at.dt.year, df.created_at.dt.month]):
+            d = out / f"year={y}" / f"month={m}"
+            d.mkdir(parents=True, exist_ok=True)
+            g.to_parquet(d / f"part-{k:05d}.parquet", index=False, compression="snappy")
+    return {}
+
+
+EVENT_COLS = ["event_id", "type", "created_at", "actor", "actor_class", "repo_id", "repo", "action", "ref", "ref_type", "push_size",
+              "push_distinct_size", "push_commits_capped", "commits_listed", "pr_id", "pr_number", "pr_merged", "pr_additions",
+              "pr_deletions", "pr_changed_files", "pr_commits", "pr_created_at", "pr_closed_at", "pr_merged_at", "pr_draft", "pr_title",
+              "pr_author", "pr_author_class", "pr_agent_login_tool", "pr_head_ref", "pr_branch_tool", "pr_language"]
+INT_COLS = ["repo_id", "push_size", "push_distinct_size", "push_commits_capped", "commits_listed", "pr_id", "pr_number",
+            "pr_additions", "pr_deletions", "pr_changed_files", "pr_commits"]
+
+
+def etl_bench(year: int, sizes: tuple[str, ...], cores: tuple[int, ...]) -> None:
+    """JSON.gz -> Parquet (events tablosu): Spark 1/2/4/8 thread ve Pandas. Çıktı geçici klasöre; içerik özeti karşılaştırılır."""
+    import shutil
+
+    import pyarrow.compute as pc
+    import pyarrow.dataset as pds
+    tmp = ROOT / "data" / "bench_tmp"
+    rows = load_rows("etl_scale")
+    have = {(r["engine"], str(r["cores"]), r["size"]) for r in rows}
+
+    def check() -> dict[str, object]:
+        d = pds.dataset(tmp, format="parquet", partitioning="hive")
+        t = d.to_table(columns=["type", "pr_merged", "push_commits_capped", "actor_class"])
+        return {"events": t.num_rows, "pr_merged": pc.sum(pc.cast(t["pr_merged"], "int64")).as_py(),
+                "commits": pc.sum(t["push_commits_capped"]).as_py(), "human": pc.sum(pc.cast(pc.equal(t["actor_class"], "human"), "int64")).as_py(),
+                "out_mb": round(sum(f.stat().st_size for f in tmp.rglob("*.parquet")) / 1e6, 1)}
+    for size in sizes:
+        files = files_for(year, size)
+        for eng, n in [("spark", c) for c in cores] + [("pandas", 1)]:
+            if (eng, str(n), size) in have:
+                continue
+            spark = session(f"local[{n}]") if eng == "spark" else None
+            fn = (lambda: spark_etl(spark, files, tmp)) if spark else (lambda: pandas_etl(files, tmp))
+            if spark and size == "1":
+                fn()
+            times, peaks = [], []
+            for _ in range(REPS):
+                with PeakRSS() as pk:
+                    t = time.time()
+                    fn()
+                    times.append(time.time() - t)
+                peaks.append(pk.peak)
+            if spark:
+                spark.stop()
+            res, med = check(), statistics.median(times)  # okuma kontrolü süreye girmez
+            rows.append({"engine": eng, "cores": n, "size": size, "files": len(files),
+                         "input_gz_gb": round(sum(Path(f).stat().st_size for f in files) / 1e9, 2), "median_s": round(med, 1),
+                         "min_s": round(min(times), 1), "max_s": round(max(times), 1), "events_per_s": round(res["events"] / med),
+                         "peak_rss_gb": round(statistics.median(peaks) / 1e9, 2), **res, **machine()})
+            print(rows[-1], flush=True)
+            write("etl_scale", rows)
+            shutil.rmtree(tmp, ignore_errors=True)
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("exp", choices=["partitions", "shuffle", "shuffle_heavy", "caching", "cores", "python", "scale"])
+    ap.add_argument("exp", choices=["partitions", "shuffle", "shuffle_heavy", "caching", "cores", "python", "scale", "cores_scale", "etl"])
     ap.add_argument("--sizes", default="1,6,12")
     ap.add_argument("--engines", default="spark12,spark1,pandas")
     ap.add_argument("--year", type=int, default=2024)
     ap.add_argument("--month", default="2024-06")
+    ap.add_argument("--cores", default="1,2,4,8")
+    ap.add_argument("--no-pandas", action="store_true", help="cores_scale: Pandas satırı koşulmaz")
     a = ap.parse_args()
-    {"partitions": lambda: partitions(a.year), "shuffle": lambda: shuffle(a.year), "shuffle_heavy": lambda: shuffle_heavy(a.year), "caching": lambda: caching(a.month),
+    cs = tuple(map(int, a.cores.split(",")))
+    {"cores_scale": lambda: cores_scale(a.year, tuple(a.sizes.split(",")), cs, not a.no_pandas),
+     "etl": lambda: etl_bench(a.year, tuple(a.sizes.split(",")), cs),
+     "partitions": lambda: partitions(a.year), "shuffle": lambda: shuffle(a.year), "shuffle_heavy": lambda: shuffle_heavy(a.year), "caching": lambda: caching(a.month),
      "cores": lambda: cores(a.month), "python": lambda: pandas_base(a.month),
      "scale": lambda: scale(a.year, tuple(map(int, a.sizes.split(","))), tuple(a.engines.split(",")))}[a.exp]()
 
