@@ -92,6 +92,7 @@ Rapordaki her sayı bu klasördeki bir dosyadan gelir.
 | Kontrol repoları: commit başına değişen satır (yarıyıl), AI izli ve izsiz | `tables/control_edits_halfyear.csv`, `control_edits_ai.csv`, `logs/control_edits_*.log`, `notes/control_edits.md` | `ghai.control_edits` (ham veri `data/control_edits`, git dışı) |
 | Ekip etiketlemesi: örnek ve Excel dosyaları | `data/labels` (git dışı) | `ghai.label_sheet make` |
 | Ekip etiketleri (149 satır, 3 kişi): kural türü ve araç başına AI oranı, ağırlıklı oran, etiketçi uyumu | `tables/label_team_precision.csv`, `tables/label_team_agreement.csv`, `notes/labels.md` | `ghai.label_sheet score` |
+| Kontrol repoları PR/MR: Wine (GitLab, tüm MR'lar), Gentoo, FreeBSD, LLVM, nixpkgs (çeyreklik sayı, merge, Claude Code imzası, örnek PR boyutu) | `tables/control_prs_quarterly.csv`, `logs/control_prs.log`, `logs/control_prs_summary.log`, `notes/control_prs.md` | `ghai.control_prs wine/github/summarize` (ham veri `data/control_prs`, git dışı) |
 | Dal önekine göre PR gövdesinde Claude Code imzası (2025-01 – 2026-11) | `tables/search_branch_body.csv`, `logs/search_branch_body.log`, `notes/pr_explosion.md` | `ghai.search_branch_body` |
 | Çekirdek x veri boyutu (1/2/4/8 thread, 1/6/12/57 ay, Pandas): özet işi ve JSON.gz -> Parquet | `bench/cores_scale.csv`, `bench/etl_scale.csv`, `logs/bench_cores.log`, `notes/bench_cores.md` | `scripts/05_bench_cores.sh` |
 | Figür: çekirdek x veri boyutu (süre, hızlanma) | `figures/fig_cores.pdf` | `ghai.plots --only bench` |

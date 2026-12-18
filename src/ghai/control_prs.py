@@ -88,8 +88,12 @@ def github() -> None:
                     gq = ('query($q:String!){search(query:$q,type:ISSUE,first:100){nodes{... on PullRequest{number createdAt mergedAt '
                           'closedAt additions deletions changedFiles author{login __typename}}}}}')
                     for t in range(5):
-                        r = sess.post("https://api.github.com/graphql", timeout=90,
-                                      json={"query": gq, "variables": {"q": f"repo:{full} is:pr created:{day}"}})
+                        try:
+                            r = sess.post("https://api.github.com/graphql", timeout=90,
+                                          json={"query": gq, "variables": {"q": f"repo:{full} is:pr created:{day}"}})
+                        except requests.RequestException:  # bağlantı koptu: bekle, yeniden dene
+                            time.sleep(15 * (t + 1))
+                            continue
                         j = r.json() if r.status_code == 200 else {}
                         if j.get("data"):
                             break
