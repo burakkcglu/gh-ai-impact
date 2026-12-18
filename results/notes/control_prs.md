@@ -19,7 +19,7 @@ Politikalar: `notes/control_policies.md`.
 - Son çeyreklerin merge oranı kesin değil: veri çekildiğinde bu PR'ların bir kısmı hâlâ açıktı. Düşüş kısmen bundan.
 - AI imzası yalnız Claude Code'un varsayılan gövde satırı; diğer araçlar ve imzayı silenler sayılmaz (alt sınır).
 
-## Wine (merge request, GitLab)
+## Wine (LLM kodu yasak, 2026; merge request, GitLab)
 | Yıl | Açılan | Merge % | Hâlâ açık % | Merge'siz kapanan % | AI aracı adı geçen |
 |---|---|---|---|---|---|
 | 2022 (Nis–Ara) | 1,894 | 85.3 | 3.1 | 11.6 | 0 |

@@ -12,7 +12,7 @@ Kaynak: `tables/control_edits_halfyear.csv`, `control_edits_ai.csv`, `logs/contr
 |---|---|---|---|---|---|---|
 | Gentoo | yasak | 6 | 6.5 | 16.5 | 14 | 10 (4–35) |
 | NetBSD | yasak | 17 | 12 | 14 | 11 | 14 (11–18) |
-| Wine | bkz. politika notu | 30.5 | 28 | 30.5 | 26 | 22.5 (17–30) |
+| Wine | yasak (2026, tarih kesin değil) | 30.5 | 28 | 30.5 | 26 | 22.5 (17–30) |
 | QEMU | yasak, Aralık 2026'da gevşedi | 21 | 17 | 17 | 17.5 | 18 (15–22) |
 | Linux | beyanla serbest | 10 | 14.5 | 13 | 14 | 12 (10–14) |
 | nixpkgs | beyanla serbest | 6 | 4 | 6 | 6 | 6 (5–6) |
