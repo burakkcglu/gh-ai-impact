@@ -24,6 +24,7 @@ PEOPLE = ("burak", "hasan", "ahmet")
 N_SHARED = 30
 OUT = ROOT / "data" / "labels"
 TOOLS = ("claude", "copilot", "cursor", "codex", "gemini", "devin", "jules", "aider", "lovable", "diger")
+ALIAS = {"google-labs": "jules", "google labs": "jules"}  # Jules bir Google Labs aracı (google-labs-jules[bot])
 # (tür, araç) -> örnek sayısı; popülasyon küçükse eldeki kadar alınır
 QUOTA = {
     "trailer": {"claude": 16, "copilot": 10, "cursor": 8, "codex": 4, "gemini": 6, "devin": 6, "jules": 4, "aider": 6},
@@ -184,13 +185,17 @@ def read_labels() -> dict[str, dict[int, tuple[str, str]]]:
             continue
         ws = load_workbook(f, read_only=True)["Etiketler"]
         got = {}
-        for r in ws.iter_rows(min_row=2, max_col=3, values_only=True):
+        for r in ws.iter_rows(min_row=2, max_col=4, values_only=True):
             if r[0] is None or r[1] is None:
                 continue
             v = str(r[1]).strip().removesuffix(".0")
             if v not in ("1", "0", "?"):
                 raise SystemExit(f"{f.name} satır id={r[0]}: geçersiz değer {v!r}")
-            got[int(r[0])] = (v, str(r[2] or "").strip().lower())
+            tool, note = str(r[2] or "").strip().lower(), str(r[3] or "").strip().lower() if len(r) > 3 else ""
+            note = ALIAS.get(note, note)
+            if tool == "diger" and note in TOOLS:  # bazı etiketçiler aracı "diger" seçip adını nota yazdı
+                tool = note
+            got[int(r[0])] = (v, tool)
         out[who] = got
         print(who, len(got), "etiket")
     return out
@@ -229,6 +234,14 @@ def score() -> None:
                      if k["stratum"] == s and t in ("all", k["tool"])}.values()),
                      "n": c["n"], "ai": c["1"], "not_ai": c["0"], "uncertain": c["?"], "tool_correct": c["tool"],
                      "ai_pct": round(100 * c["1"] / max(1, c["n"] - c["?"]), 1), "ci95_low": round(lo, 1), "ci95_high": round(hi, 1)})
+    # araç katmanları popülasyon payıyla tartılır (nadir araçlar örnekte fazla temsil edildi); belirsizler paydadan çıkar
+    for s in sorted({r["stratum"] for r in rows}):
+        part = [r for r in rows if r["stratum"] == s and r["tool"] != "all" and r["n"] > r["uncertain"]]
+        pop = sum(r["population"] for r in part)
+        if part and pop:
+            rows.append({"stratum": s, "tool": "weighted", "population": pop, "n": sum(r["n"] for r in part),
+                         "ai": "", "not_ai": "", "uncertain": "", "tool_correct": "",
+                         "ai_pct": round(sum(r["population"] * r["ai_pct"] for r in part) / pop, 1), "ci95_low": "", "ci95_high": ""})
     write(ROOT / "results" / "tables", "label_team_precision.csv", rows)
     ag = []
     for a, b in combinations(lab, 2):

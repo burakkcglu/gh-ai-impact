@@ -91,5 +91,6 @@ Rapordaki her sayı bu klasördeki bir dosyadan gelir.
 | Figür: merge oranı, PR boyutu, revert payı | `figures/fig_pr_metrics.pdf` | `ghai.plots --only trends` |
 | Kontrol repoları: commit başına değişen satır (yarıyıl), AI izli ve izsiz | `tables/control_edits_halfyear.csv`, `control_edits_ai.csv`, `logs/control_edits_*.log`, `notes/control_edits.md` | `ghai.control_edits` (ham veri `data/control_edits`, git dışı) |
 | Ekip etiketlemesi: örnek ve Excel dosyaları | `data/labels` (git dışı) | `ghai.label_sheet make` |
+| Ekip etiketleri (149 satır, 3 kişi): kural türü ve araç başına AI oranı, ağırlıklı oran, etiketçi uyumu | `tables/label_team_precision.csv`, `tables/label_team_agreement.csv`, `notes/labels.md` | `ghai.label_sheet score` |
 | Dal önekine göre PR gövdesinde Claude Code imzası (2025-01 – 2026-11) | `tables/search_branch_body.csv`, `logs/search_branch_body.log`, `notes/pr_explosion.md` | `ghai.search_branch_body` |
 | Çekirdek x veri boyutu: özet işi ve JSON.gz -> Parquet | `bench/cores_scale.csv`, `bench/etl_scale.csv`, `logs/bench_cores.log` | `scripts/05_bench_cores.sh` |
