@@ -416,6 +416,45 @@ def cluster(bench_dir: Path, out: Path) -> None:
     fig.savefig(out / "fig_cluster.png", dpi=200)
 
 
+def cores(bench_dir: Path, out: Path) -> None:
+    """Yerel makine, çekirdek x veri boyutu (cores_scale.csv, etl_scale.csv; medyan, 3 koşu).
+    (a) özet işi: süre ve girdi boyutu (Spark 1 ve 8 thread, Pandas); (b) 1 thread'e göre hızlanma,
+    özet işi en büyük veride (57 ay) ve JSON.gz -> Parquet en büyük veride (12 ay); kesikli: ideal doğrusal."""
+    cs, et = rd(bench_dir / "cores_scale.csv"), rd(bench_dir / "etl_scale.csv")
+    fig, (a, b) = plt.subplots(1, 2, figsize=(7.16, 2.0))
+    for (eng, n), c, lab in ((("spark", "8"), C[0], "Spark, 8 threads"), (("spark", "1"), C[1], "Spark, 1 thread"),
+                             (("pandas", "1"), C[2], "Pandas, 1 process")):
+        rs = sorted((r for r in cs if r["engine"] == eng and r["cores"] == n), key=lambda r: float(r["input_gz_gb"]))
+        x, y = [float(r["input_gz_gb"]) for r in rs], [float(r["median_s"]) / 60 for r in rs]
+        a.plot(x, y, color=c, lw=1.3, marker="o", ms=2.6, label=lab)
+        a.annotate(f"{y[-1]:.1f} min", (x[-1], y[-1]), xytext=(-4, 4), textcoords="offset points", ha="right", fontsize=6.5, color=INK)
+    a.set_xlabel("Input (GB, gzip)")
+    a.set_ylabel("Median time (min)")
+    a.set_title("Summary job, 1 to 57 months", fontsize=8)
+    a.set_ylim(bottom=0)
+    a.grid(axis="y", color=GRID, lw=0.5)
+    a.legend(frameon=False, loc="upper left", handlelength=1.2)
+    th = [1, 2, 4, 8]
+    b.plot(th, th, color=MUTED, lw=0.9, ls="--", label="Ideal (linear)")
+    for rows, size, mk, lab in ((cs, "full", "o", "Summary job, 57 months (36.4 GB)"),
+                                (et, "12", "s", "JSON.gz to Parquet, 12 months (9.1 GB)")):
+        t = {int(r["cores"]): float(r["median_s"]) for r in rows if r["engine"] == "spark" and r["size"] == size}
+        sp = [t[1] / t[k] for k in th]
+        b.plot(th, sp, color=INK if mk == "o" else C[0], lw=1.3, marker=mk, ms=3, label=lab)
+        b.annotate(f"{sp[-1]:.2f}×", (8, sp[-1]), xytext=(4, -3), textcoords="offset points", fontsize=6.5, color=INK)
+    b.set_xlabel("Spark threads (local mode, 6 cores / 12 threads CPU)")
+    b.set_ylabel("Speed-up vs 1 thread")
+    b.set_xticks(th)
+    b.set_xlim(0.6, 9.2)
+    b.set_ylim(0, 8.6)
+    b.set_title("Thread scaling", fontsize=8)
+    b.grid(axis="y", color=GRID, lw=0.5)
+    b.legend(frameon=False, loc="upper left", handlelength=1.4)
+    fig.tight_layout(pad=0.4, w_pad=1.2)
+    fig.savefig(out / "fig_cores.pdf")
+    fig.savefig(out / "fig_cores.png", dpi=200)
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--tables", type=Path, default=ROOT / "results" / "tables")
@@ -442,6 +481,8 @@ def main() -> None:
         cluster(bench_dir, a.out)
     if a.only in ("all", "bench") and (bench_dir / "scale.csv").exists():
         bench(bench_dir, a.out)
+    if a.only in ("all", "bench") and (bench_dir / "cores_scale.csv").exists() and (bench_dir / "etl_scale.csv").exists():
+        cores(bench_dir, a.out)
 
 
 if __name__ == "__main__":
